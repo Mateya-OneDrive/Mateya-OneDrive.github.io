@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mateya Lazarevic · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: technicien systèmes & réseaux, net, sérieux, lisible par un jury
+   IDEA: une baie réseau / schéma de topologie
+   PICTURE: schéma réseau animé (routeur, switch, serveurs, postes) dans le hero
+   COLOUR and TYPE: fond encre profonde, bleu signal, vert "lien actif"; Space Grotesk + Inter
+   LAYOUT: page continue, sections numérotées 01–16, nav d'ancres fixe */
+:root{color-scheme:light;
+--bg:#fffaf5;--bg2:#ffffff;--line:#f1e2d4;
+--ink:#2b1d14;--mut:#7a6355;
+--acc:#c9602f;--ok:#e8a03a;
+--grad:linear-gradient(120deg,#e07a4f,#f2b45a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+a{color:var(--acc)}p{max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);border-top:1px solid var(--line)}
+.band{background:transparent;border-top:0;padding-block:clamp(14px,2vw,24px)}.band:nth-of-type(even){background:transparent}
+/* chaque section = un bloc opaque : le fond ne passe jamais derrière le texte */
+.band>.wrap,.hero>div:first-child{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,44px);box-shadow:0 18px 40px -28px rgb(120 70 30/.35)}
+footer{background:var(--bg2)}
+.num{display:block;font:700 clamp(64px,9vw,112px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin-bottom:10px}
+.kick{display:block;font:700 15px "Space Grotesk";color:var(--acc);margin-bottom:6px}
+.lead{color:var(--mut);font-size:18px;margin-bottom:28px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);height:60px}
+.logo{font:700 18px "Space Grotesk";color:var(--ink);text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--mut);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px}
+.links a:hover,.links a.on{color:var(--ink);background:var(--line)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(40px,7vw,96px) max(5vw,16px);max-width:1240px;margin:0 auto;min-height:calc(100vh - 60px)}
+.hero h1{font-size:clamp(40px,6vw,68px);margin-bottom:14px;letter-spacing:-.02em}
+.hero{position:relative}
+/* fond animé fixe : formes nettes en haut, floues dès la présentation */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.bg .fx{position:absolute;inset:-15%;filter:blur(var(--b,6px)) saturate(1.15);opacity:var(--o,1);transition:filter .5s ease-out,opacity .5s}
+.bg .s{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;opacity:.85}
+.bg .s1{width:46vmax;height:46vmax;left:52%;top:-6%;background:#ffd3b8;animation:d1 26s ease-in-out infinite alternate}
+.bg .s2{width:38vmax;height:38vmax;left:-8%;top:38%;background:#ffe6a8;animation:d2 32s ease-in-out infinite alternate}
+.bg .s3{width:30vmax;height:30vmax;left:40%;top:60%;background:#f7c6b0;animation:d3 22s ease-in-out infinite alternate}
+.bg .s4{width:18vmax;height:18vmax;left:18%;top:4%;background:#ffc59e;animation:d2 18s ease-in-out infinite alternate-reverse}
+.bg .s5{width:22vmax;height:22vmax;left:78%;top:62%;background:#fbe0c4;animation:d1 28s ease-in-out infinite alternate-reverse}
+.bg .grid{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1px,transparent 1.4px);background-size:26px 26px;opacity:var(--go,.5);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);transition:opacity .5s}
+.bg .grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes d1{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(-14vw,10vh) rotate(70deg) scale(1.12)}100%{transform:translate(-6vw,22vh) rotate(140deg) scale(.92)}}
+@keyframes d2{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(16vw,-12vh) rotate(-60deg) scale(1.15)}100%{transform:translate(26vw,6vh) rotate(-130deg) scale(.95)}}
+@keyframes d3{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-20vw,-26vh) rotate(110deg) scale(1.2)}}
+
+.hero .sub{font-size:20px;color:var(--mut);margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--acc);cursor:pointer;font-size:15px}
+.btn.p{background:var(--grad);border-color:transparent;color:#fff}.btn.s{color:var(--acc);background:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);margin-bottom:18px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.net{width:100%;aspect-ratio:6/5;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
+.net text{font:600 12px Inter;fill:var(--mut)}
+.term{width:100%;height:clamp(340px,42vw,460px);border-radius:16px;overflow:hidden;background:#1e1611;border:1px solid #3b2a1f;box-shadow:0 30px 60px -25px rgb(201 96 47/.45);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.term:hover{transform:translateY(-4px);box-shadow:0 36px 70px -25px rgb(224 122 79/.6)}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#2a1f18;border-bottom:1px solid #3b2a1f}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{flex:1;text-align:center;font:500 13px ui-monospace,Menlo,monospace;color:#c9b2a2;margin-right:52px}
+.tbody{flex:1;margin:0;padding:16px 18px;font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#f6e9dd;overflow:hidden;white-space:pre-wrap;word-break:break-word;display:flex;flex-direction:column;justify-content:flex-end}
+.tbody .u{color:#ff9b6b;font-weight:700}.tbody .p{color:#f2b45a;font-weight:700}.tbody .o{color:#dccabd}.tbody .g{color:#5eead4}.tbody .y{color:#fcd34d}
+.cur{display:inline-block;width:9px;height:1.1em;background:#ff9b6b;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:600px){.tbody{font-size:12.5px;padding:12px}}
+
+.down{display:block;margin-top:36px;color:var(--mut);text-decoration:none;font-size:14px}
+/* composants */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+
+.card p{margin:.3em 0;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px;margin:24px 0}
+.stat b{display:block;font:700 clamp(34px,5vw,48px)/1 "Space Grotesk";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.stat span{color:var(--mut);font-size:15px;display:block}
+.sstats{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.sstats .stat{background:var(--bg);border:1px solid var(--line);padding:20px}.sstats .stat b{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.schoolhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-bottom:8px}
+.slogo{width:clamp(180px,26vw,280px);height:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;transition:transform .3s,box-shadow .3s}
+.slogo:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 28px -16px rgb(120 70 30/.45)}
+.rlink{font:inherit;font-size:14px;font-weight:600;color:var(--acc);cursor:pointer}
+.real.pop{z-index:5;animation:pop 1.6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes pop{0%{transform:scale(1)}22%{transform:scale(1.32);border-color:var(--acc);box-shadow:0 40px 80px -20px rgb(201 96 47/.55),0 0 0 6px rgb(242 180 90/.45)}62%{transform:scale(1.32);border-color:var(--acc);box-shadow:0 40px 80px -20px rgb(201 96 47/.55),0 0 0 6px rgb(242 180 90/.45)}100%{transform:scale(1);box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.real.pop{animation:none;outline:4px solid var(--ok)}}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--line)}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--grad);border-radius:0 4px 4px 0;transition:width .12s linear}
+.prog i::after{content:"";position:absolute;right:-5px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#f2b45a;box-shadow:0 0 0 4px rgb(242 180 90/.3),0 0 12px #e07a4f}
+.slink{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--acc)}
+.src{display:inline-block;margin-top:8px;font-size:13px;color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+ul.clean{padding-left:1.1em;margin:.4em 0}ul.clean li{margin:.25em 0}
+/* frise */
+.tl{position:relative;padding-left:28px;border-left:2px solid var(--line);margin-left:6px}
+.tl div{position:relative;margin-bottom:26px}
+.tl div::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl time{font-weight:600;color:var(--acc);font-size:15px;white-space:nowrap}
+.tl p{margin:.2em 0;color:var(--mut)}
+/* réalisations */
+.real{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.code{display:inline-block;font:700 13px "Space Grotesk";background:var(--grad);color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+/* tableau */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}
+th{background:var(--line);font-weight:600}
+td.x{text-align:center;color:var(--ok);font-weight:700}
+/* lexique */
+.lex input{width:100%;max-width:420px;font:16px Inter;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:20px}
+.lex dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}
+.lex dl div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lex dt{font-weight:600}.lex dd{margin:4px 0 0;color:var(--mut);font-size:16px}
+/* modal */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);max-width:620px;width:calc(100% - 32px);padding:28px}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.x{float:right;background:none;border:0;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;width:44px;height:44px;margin:-12px -12px 0 0}
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.top.v{opacity:1;pointer-events:auto}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+/* ===== animations au survol ===== */
+.card,.chip,.btn,.stat,.lex dl div,.tl div,.links a,.net rect,tr,.top{transition:transform .25s cubic-bezier(.2,.8,.3,1.2),box-shadow .25s,border-color .25s,background-color .25s,color .25s}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:var(--ok);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--ok) 50%,transparent)}
+.card:hover::after{transform:translateX(100%)}
+.card h3{transition:color .25s}.card:hover h3{color:var(--acc)}
+.card .code{transition:transform .25s}.card:hover .code{transform:scale(1.08) rotate(-2deg)}
+.chip:hover{transform:translateY(-3px) scale(1.06);border-color:transparent;background:var(--grad);color:#fff}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px var(--acc)}
+.btn.s:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.btn:active{transform:translateY(0) scale(.97)}
+.stat{padding:14px;border-radius:12px}
+.stat:hover{transform:scale(1.06);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.tl div{padding:6px 10px;margin-left:-10px;border-radius:10px}
+.tl div::before{transition:transform .25s,background .25s;left:-26px}
+.tl div:hover{transform:translateX(8px);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.tl div:hover::before{transform:scale(1.4);background:var(--acc)}
+.lex dl div:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 10px 22px -14px var(--acc)}
+.links a:hover{transform:translateY(-2px)}
+tr:not(:first-child):hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+td.x{transition:transform .2s}tr:hover td.x{transform:scale(1.3)}
+.net rect{transform-box:fill-box;transform-origin:center;cursor:pointer}
+.net rect:hover{transform:scale(1.1);fill:color-mix(in srgb,var(--acc) 18%,var(--bg))}
+.top:hover{transform:translateY(-4px) scale(1.08)}
+.real:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.bg .s{animation:none}*,*::before,*::after{transition:none!important}.card:hover,.chip:hover,.btn:hover,.stat:hover,.tl div:hover,.lex dl div:hover,.net rect:hover{transform:none}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pkt{display:none}}
+@media print{nav,.top,.hero .btns{display:none}.band{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="fx"><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i><i class="s s5"></i></div><div class="grid"></div><div class="grain"></div></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#accueil">M. Lazarevic</a>
+  <div class="links" id="links">
+    <a href="#parcours">Parcours</a><a href="#bts">BTS SIO</a><a href="#profil">Stage recherché</a><a href="#cv">CV</a>
+    <a href="#entreprise">Expériences</a><a href="#ecole">École</a><a href="#realisations">Réalisations</a>
+    <a href="#competences">Compétences</a><a href="#tableau">Tableau</a><a href="#lexique">Lexique</a><a href="#contact">Contact</a>
+  </div>
+</div><div class="prog" aria-hidden="true"><i id="pbar"></i></div></nav>
+
+<header class="hero" id="accueil">
+  <div>
+    <span class="status"><i></i>Disponible en stage du 7 déc. 2026 au 20 janv. 2027</span>
+    <h1>Mateya Lazarevic</h1>
+    <p class="sub">Technicien informatique stagiaire, BTS SIO option SISR à H3 Hitema Montparnasse. Postes de travail, virtualisation, câblage et réseaux.</p>
+    <div class="btns">
+      <a class="btn p" href="#parcours">Découvrir mon parcours</a>
+      <a class="btn s" href="#tableau">Tableau de synthèse</a>
+    </div>
+    <a class="down" href="#presentation">↓ Faire défiler</a>
+  </div>
+  <div class="term" aria-label="Terminal Linux animé">
+    <div class="tbar"><i></i><i></i><i></i><span>mateya@sisr: ~</span></div>
+    <pre class="tbody" id="term" aria-hidden="true"></pre>
+  </div>
+</header>
+
+<section class="band" id="presentation"><div class="wrap two">
+  <div><span class="kick">Présentation</span><h2>Qui suis-je ?</h2></div>
+  <div>
+    <p>Je suis étudiant en <b>BTS SIO option SISR</b> à H3 Hitema Montparnasse (2025–2027), après un baccalauréat général spécialités mathématiques et LLCE anglais.</p>
+    <p>J'ai acquis une expérience concrète du terrain lors de mon stage chez <b>KOLO</b> à Montreuil : câblage réseau, paramétrage de routeur et travaux électriques. En formation, je travaille l'installation de postes et la virtualisation.</p>
+    <p>Persévérant, curieux, efficace, avec un très bon relationnel.</p>
+    <div class="chips"><span class="chip">Windows 11</span><span class="chip">Windows Server</span><span class="chip">Debian / Ubuntu</span><span class="chip">Machines virtuelles</span><span class="chip">RJ45 / RJ11</span><span class="chip">Routeur</span><span class="chip">Python</span><span class="chip">Anglais B2</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap">
+  <span class="num">01</span><h2>Mon parcours</h2><p class="lead">Du premier stage en maintenance jusqu'au BTS SIO.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="bts"><div class="wrap">
+  <span class="num">02</span><h2>Le BTS SIO</h2>
+  <p class="lead">Le BTS Services Informatiques aux Organisations forme en deux ans des techniciens capables d'assurer le support, l'administration et le développement de solutions informatiques.</p>
+  <div class="grid">
+    <div class="card"><h3>Option SISR (mon option)</h3><p>Solutions d'Infrastructure, Systèmes et Réseaux : postes et serveurs, réseaux, sécurité, virtualisation.</p></div>
+    <div class="card"><h3>Option SLAM</h3><p>Solutions Logicielles et Applications Métiers : développement, bases de données, applications.</p></div>
+    <div class="card"><h3>Trois blocs de compétences</h3><p>Bloc 1 : support et mise à disposition de services. Bloc 2 : administration des systèmes et réseaux. Bloc 3 : cybersécurité.</p></div>
+    <div class="card"><h3>Métiers visés</h3><p>Technicien support, technicien systèmes et réseaux, technicien d'infrastructure.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="profil"><div class="wrap two">
+  <div><span class="num">03</span><h2>Stage recherché</h2></div>
+  <div>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>1 mois</b><span>Durée du stage</span></div>
+      <div class="stat"><b>Temps plein</b><span>Rythme</span></div>
+    </div>
+    <p><b>Période :</b> du 7 décembre 2026 au 20 janvier 2027 uniquement.</p>
+    <p><b>Poste :</b> technicien informatique. Missions recherchées :</p>
+    <ul class="clean">
+      <li>Installation et déploiement de systèmes d'exploitation</li>
+      <li>Gestion du ticketing et support utilisateur</li>
+      <li>Réparation et maintenance de matériel informatique</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="cv"><div class="wrap">
+  <span class="num">04</span><h2>CV et contact</h2>
+  <div class="btns" style="margin-bottom:28px"><a class="btn p" href="cv.pdf">Télécharger mon CV (PDF)</a></div>
+  <div class="grid">
+    <div class="card"><h3>Coordonnées</h3><p>lazarevic2007@gmail.com<br>Montreuil (93100)</p></div>
+    <div class="card"><h3>Compétences techniques</h3><div class="chips"><span class="chip">Windows 11</span><span class="chip">Windows Server</span><span class="chip">Debian</span><span class="chip">Ubuntu</span><span class="chip">Virtualisation</span><span class="chip">Câblage RJ45 / RJ11</span><span class="chip">Routeur</span><span class="chip">Terminal</span><span class="chip">Python</span><span class="chip">Électricité</span></div></div>
+    <div class="card"><h3>Expériences</h3><p>Stage, KOLO, Montreuil (2025–2026) : réseaux, infrastructures et électricité<br>Stage, Mairie de Paris (2022) : maintenance industrielle</p></div>
+    <div class="card"><h3>Formation</h3><p>BTS SIO SISR, H3 Hitema Montparnasse (2025–2027)<br>Bac général, spécialités maths et LLCE anglais, Lycée Jean Jaurès, Montreuil (2025)</p></div>
+    <div class="card"><h3>GitHub</h3><p>Mes projets et scripts :<br><a href="https://github.com/Mateya-OneDrive">github.com/Mateya-OneDrive</a></p></div>
+    <div class="card"><h3>Langues et savoir-être</h3><p>Anglais niveau B2<br>Persévérant, curieux, très bon relationnel, efficace</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="entreprise"><div class="wrap">
+  <span class="num">05</span><h2>Expériences en entreprise</h2>
+  <div class="grid">
+    <div class="card"><span class="code">2025–2026</span><h3>KOLO, Montreuil : réseaux, infrastructures et électricité</h3>
+      <ul class="clean"><li>Création et confection de câbles RJ45 et RJ11</li><li>Pose et réalisation de chemins de câbles</li><li>Paramétrage de routeur (configuration d'accès / login, redémarrage)</li><li>Branchement filaire sur tableau électrique</li><li>Lecture et interprétation de plans</li></ul></div>
+    <div class="card"><span class="code">2025–2026</span><h3>KOLO : support administratif et relation client</h3>
+      <ul class="clean"><li>Assistance et support auprès du dirigeant de la société</li><li>Explication claire des travaux à effectuer aux clients (devis)</li></ul></div>
+    <div class="card"><span class="code">2022</span><h3>Mairie de Paris : maintenance industrielle</h3>
+      <p>Stage en maintenance industrielle au sein de la Mairie de Paris.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ecole"><div class="wrap">
+  <div class="schoolhead">
+    <div><span class="num">06</span><h2>L'école : H3 Hitema</h2></div>
+    <img class="slogo" src="data:image/webp;base64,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" alt="Logo H3 Hitema" width="455" height="208">
+  </div>
+  <p class="lead">H3 Hitema est une école d'informatique en alternance qui forme aux métiers du numérique depuis 2005, du BTS jusqu'au Bac+5. Elle appartient au groupe H3 Campus et se trouve dans le 15e arrondissement de Paris, à 5 minutes de Montparnasse (34 bis rue du Cotentin). L'école a aussi un campus à Mérignac, près de Bordeaux. C'est là que je prépare mon BTS SIO option SISR, de 2025 à 2027.</p>
+  <div class="stats sstats">
+    <div class="stat"><b>97 %</b><span>Des étudiants en poste 6 mois après leur diplôme (chiffre annoncé par l'école)</span><a class="src" href="https://diplomeo.com/diplomes/210953">Source</a></div>
+    <div class="stat"><b>92 %</b><span>De taux de réussite en 2025 (chiffre annoncé par l'école)</span><a class="src" href="https://diplomeo.com/diplomes/210953">Source</a></div>
+    <div class="stat"><b>2 000</b><span>Entreprises partenaires annoncées par l'école</span><a class="src" href="https://diplomeo.com/diplomes/210953">Source</a></div>
+    <div class="stat"><b>2 j + 3 j</b><span>Rythme du BTS en alternance : 2 jours à l'école, 3 jours en entreprise</span><a class="src" href="https://www.h3hitema.fr/wp-content/uploads/2023/09/livret-accueil-H3-Hitema-v3-2.pdf">Source</a></div>
+    <div class="stat"><b>Bac → Bac+5</b><span>Parcours complet : BTS, Bachelor, puis Mastère</span><a class="src" href="https://www.cidj.com/s-orienter/les-ecoles-se-presentent/h3-hitema">Source</a></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Formations proposées</h3><ul class="clean"><li>BTS SIO option SISR ou SLAM</li><li>BTS CIEL option IR</li><li>Bachelor : systèmes, réseaux et cybersécurité, ou développement</li><li>Mastère : systèmes, réseaux, cloud et cybersécurité, développement, data et IA</li></ul></div>
+    <div class="card"><h3>Ce que j'y apprends</h3><ul class="clean"><li>Support et mise à disposition de services informatiques</li><li>Administration des systèmes et des réseaux</li><li>Cybersécurité des services informatiques</li><li>Culture générale, anglais, mathématiques, culture économique, juridique et managériale</li></ul></div>
+    <div class="card"><h3>Entreprises partenaires</h3><p>Exemples cités par l'école :</p><div class="chips"><span class="chip">Orange</span><span class="chip">SFR</span><span class="chip">Thales</span><span class="chip">Dassault Systèmes</span><span class="chip">Crédit Agricole</span><span class="chip">Fnac Darty</span><span class="chip">La Poste</span></div></div>
+    <div class="card"><h3>Le lien avec mes projets</h3><p>À l'école, je pratique l'installation de postes Windows 11, les procédures de boot, le déploiement de machines virtuelles (Debian, Ubuntu, Windows Server), le terminal et Python. Mon stage chez KOLO m'a permis de mettre en pratique le câblage et la configuration réseau.</p></div>
+  </div>
+  <p class="note">Chiffres publiés par H3 Hitema et repris par Diplomeo, le CIDJ et le livret d'accueil de l'école.</p>
+</div></section>
+
+<section class="band" id="realisations"><div class="wrap">
+  <span class="num">07</span><h2>Réalisations</h2>
+  <p class="lead">Cliquez sur une réalisation pour voir le détail et les compétences associées.</p>
+  <div class="grid" id="reals"></div>
+</div></section>
+
+<section class="band" id="competences"><div class="wrap">
+  <span class="num">08</span><h2>Compétences du bloc 1</h2>
+  <p class="lead">Chaque compétence avec les réalisations qui la justifient.</p>
+  <div class="grid" id="comps"></div>
+</div></section>
+
+<section class="band" id="tableau"><div class="wrap">
+  <span class="num">09</span><h2>Tableau de synthèse</h2>
+  <p class="lead">Réalisations croisées avec les compétences du bloc 1.</p>
+  <div class="scroll"><table id="synth"></table></div>
+  <div class="btns" style="margin-top:18px"><button class="btn s" id="print" type="button">Imprimer le tableau</button></div>
+</div></section>
+
+<section class="band lex" id="lexique"><div class="wrap">
+  <span class="num">10</span><h2>Lexique</h2>
+  <label for="q" class="note" style="display:block">Rechercher un terme</label>
+  <input id="q" type="search" placeholder="Ex. : RJ45, VM, boot…" autocomplete="off">
+  <dl id="lex"></dl>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <span class="num">11</span><h2>Contact</h2>
+  <div class="grid">
+    <div class="card"><h3>E-mail</h3><p><a href="mailto:lazarevic2007@gmail.com">lazarevic2007@gmail.com</a></p></div>
+    <div class="card"><h3>GitHub</h3><p><a href="https://github.com/Mateya-OneDrive">github.com/Mateya-OneDrive</a></p></div>
+    <div class="card"><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/in/mateya-lazarevic-bb00ba387/">linkedin.com/in/mateya-lazarevic</a></p></div>
+    <div class="card"><h3>Localisation</h3><p>Montreuil (93100)</p></div>
+  </div>
+</div></section>
+
+<footer>© 2026 Mateya Lazarevic · Portfolio BTS SIO SISR</footer>
+<a class="top" id="top" href="#accueil" aria-label="Retour en haut">↑</a>
+
+<dialog id="dlg"><button class="x" id="close" type="button" aria-label="Fermer">×</button><div id="dlgc"></div></dialog>
+
+<script>
+{
+/* ====== VOS DONNÉES : modifiez ici ====== */
+const parcours=[
+  ["2022","Stage, Mairie de Paris","Stage en maintenance industrielle."],
+  ["2025","Baccalauréat général","Spécialités mathématiques et LLCE anglais, Lycée Jean Jaurès, Montreuil."],
+  ["2025–2026","Stage, KOLO (Montreuil)","Câblage RJ45 / RJ11, chemins de câbles, paramétrage de routeur, électricité et support au dirigeant."],
+  ["2025–2027","BTS SIO option SISR","H3 Hitema Montparnasse."],
+  ["Déc. 2026 – janv. 2027","Stage de technicien informatique","Stage d'un mois recherché, du 7 décembre au 20 janvier."]
+];
+const competences=["Gérer le patrimoine informatique","Répondre aux incidents et demandes","Développer la présence en ligne","Travailler en mode projet","Mettre à disposition un service","Organiser son développement professionnel"];
+const reals=[
+  ["R1","Câblage RJ45 et RJ11","Chez KOLO : création et confection de câbles RJ45 et RJ11, pose et réalisation de chemins de câbles.",[0,4]],
+  ["R2","Paramétrage de routeur","Chez KOLO : configuration des accès et du login d'un routeur, redémarrage de l'équipement.",[0,4]],
+  ["R3","Électricité et lecture de plans","Chez KOLO : branchement filaire sur tableau électrique, lecture et interprétation de plans techniques.",[0,3]],
+  ["R4","Installation de postes Windows 11","En formation : mise en place et configuration de postes, installation du système et procédures de boot.",[0,1,4]],
+  ["R5","Machines virtuelles","En formation : déploiement et utilisation de VM Debian, Ubuntu, Windows et Windows Server.",[4,5]],
+  ["R6","Terminal et Python","En formation : utilisation du terminal et notions de programmation en Python.",[5]],
+  ["R7","Support au dirigeant et relation client","Chez KOLO : assistance au dirigeant de la société et explication claire des travaux aux clients.",[1,3]],
+  ["R8","Portfolio en ligne","Conception et mise en ligne de ce portfolio.",[2,5]],
+  ["R9","Pixel Pause : site de jeux en ligne","Contribution à Pixel Pause, un site de 52 mini-jeux jouables dans le navigateur (seul, sur le même clavier ou en ligne avec un code de salon), mené avec des camarades de classe et porté par Anis Marzouk. Le site est statique, hébergé sur GitHub Pages avec le domaine pixelpause.fr en HTTPS ; les parties en ligne passent en pair à pair (WebRTC) et les comptes par Firebase.",[2,3,4],"https://pixelpause.fr/",["HTML / CSS / JavaScript","three.js (3D)","WebRTC","Firebase","GitHub Pages","DNS / HTTPS","Git / GitHub"]]
+];
+const lexique=[
+  ["Boot","Démarrage d'un ordinateur ; la procédure de boot permet d'installer ou de lancer un système."],
+  ["Chemin de câbles","Support (goulotte, dalle) qui guide et protège les câbles le long d'un bâtiment."],
+  ["Debian","Distribution Linux libre et stable, très utilisée sur les serveurs."],
+  ["Hyperviseur","Logiciel qui exécute des machines virtuelles (VirtualBox, VMware, Proxmox, Hyper-V)."],
+  ["Machine virtuelle","Ordinateur simulé par logiciel, qui fonctionne sur une machine physique."],
+  ["RJ11","Connecteur utilisé pour les lignes téléphoniques."],
+  ["RJ45","Connecteur des câbles Ethernet, utilisé pour relier les équipements réseau."],
+  ["Routeur","Équipement qui relie des réseaux entre eux et achemine les données, par exemple vers Internet."],
+  ["Switch","Commutateur qui relie les équipements d'un même réseau local."],
+  ["Terminal","Interface en ligne de commande pour piloter un système."],
+  ["Ticketing","Gestion des demandes et incidents des utilisateurs sous forme de tickets suivis."],
+  ["Ubuntu","Distribution Linux basée sur Debian, courante sur les postes et serveurs."],
+  ["Windows Server","Système d'exploitation serveur de Microsoft (Active Directory, DNS, DHCP…)."]
+];
+/* ======================================== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+$("tl").innerHTML=parcours.map(([d,t,p])=>`<div><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("");
+$("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">${esc(r[0])}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
+$("comps").innerHTML=competences.map((c,ci)=>{
+  const just=reals.filter(r=>r[3].includes(ci)).map(r=>r[0]);
+  return `<div class="card"><h3>${esc(c)}</h3><div class="chips">${just.map(j=>`<button class="chip rlink" type="button" data-r="${esc(j)}" title="Voir la réalisation ${esc(j)}">${esc(j)} ↗</button>`).join("")||'<span class="chip">À compléter</span>'}</div></div>`}).join("");
+$("synth").innerHTML=`<tr><th>Réalisation</th>${competences.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+
+  reals.map(r=>`<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}</td>${competences.map((_,ci)=>`<td class="x">${r[3].includes(ci)?"✓":""}</td>`).join("")}</tr>`).join("");
+
+const renderLex=q=>{q=q.trim().toLowerCase();
+  const l=lexique.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));
+  $("lex").innerHTML=l.length?l.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join(""):"<p>Aucun terme trouvé.</p>"};
+renderLex("");$("q").addEventListener("input",e=>renderLex(e.target.value));
+
+const dlg=$("dlg");
+$("reals").addEventListener("click",e=>{const b=e.target.closest(".real");if(!b)return;const r=reals[b.dataset.i];
+  $("dlgc").innerHTML=`<span class="code">${esc(r[0])}</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<p><a class="btn p" href="${esc(r[4])}" target="_blank" rel="noopener">Voir le site ↗</a></p>`:""}<h3>Compétences mobilisées</h3><ul class="clean">${r[3].map(ci=>`<li>${esc(competences[ci])}</li>`).join("")}</ul>`;
+  try{dlg.showModal()}catch(_){dlg.setAttribute("open","")}});
+$("close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("print").addEventListener("click",()=>{try{window.print()}catch(_){}});
+
+const top=$("top"),navLinks=[...document.querySelectorAll("#links a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
+addEventListener("scroll",()=>top.classList.toggle("v",scrollY>600),{passive:true});
+
+const T=$("term");
+const P='<span class="u">mateya@sisr</span>:<span class="p">~$</span> ';
+const script=[
+ ["whoami",'<span class="o">mateya — technicien informatique, BTS SIO SISR</span>'],
+ ["sudo apt update && sudo apt upgrade -y",'<span class="o">[sudo] Mot de passe de mateya : ********\nAtteint :1 http://deb.debian.org/debian bookworm InRelease\nLecture des listes de paquets... </span><span class="g">Fait</span>\n<span class="o">0 mis à jour, 0 nouvellement installés.</span>'],
+ ["ip a | grep inet",'<span class="o">    inet 127.0.0.1/8 scope host lo\n    inet </span><span class="y">192.168.1.42/24</span><span class="o"> brd 192.168.1.255 scope global eth0</span>'],
+ ["ping -c 3 8.8.8.8",'<span class="o">64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=12.4 ms\n64 bytes from 8.8.8.8: icmp_seq=2 ttl=117 time=11.9 ms\n64 bytes from 8.8.8.8: icmp_seq=3 ttl=117 time=12.1 ms\n--- 3 packets transmitted, 3 received, </span><span class="g">0% packet loss</span>'],
+ ["ls ~/competences",'<span class="p">windows11/  vm_debian/  vm_ubuntu/  windows_server/</span>\n<span class="o">cablage_rj45.txt  routeur.conf  python/</span>'],
+ ["cat dispo.txt",'<span class="o">Stage recherché : </span><span class="y">07/12/2026 → 20/01/2027</span><span class="o">\nContact : lazarevic2007@gmail.com</span>'],
+ ["python3 -c \"print('Hello, recruteur !')\"",'<span class="g">Hello, recruteur !</span>'],
+ ["systemctl status motivation",'<span class="g">● motivation.service - Persévérant, curieux, efficace\n   Active: active (running) since 2025</span>'],
+ ["clear",null]
+];
+let hist="",reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=(cmd,cursor)=>{T.innerHTML="<div>"+hist+P+cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+(cursor?'<span class="cur"></span>':"")+"</div>"};
+const run=async()=>{
+  for(;;){
+    for(const [cmd,out] of script){
+      if(cmd==="clear"){await wait(1800);hist="";show("",true);await wait(600);continue}
+      if(reduce){show(cmd,false)}else{for(let i=0;i<=cmd.length;i++){show(cmd.slice(0,i),true);await wait(45+Math.random()*60)}}
+      await wait(350);
+      hist+=P+cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"\n"+(out?out+"\n":"");
+      show("",true);
+      await wait(reduce?2500:900);
+    }
+  }
+};
+run();
+$("comps").addEventListener("click",e=>{const b=e.target.closest(".rlink");if(!b)return;
+  const c=document.getElementById("real-"+b.dataset.r);if(!c)return;
+  c.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  c.classList.remove("pop");
+  setTimeout(()=>{void c.offsetWidth;c.classList.add("pop");c.focus({preventScroll:true})},reduce?0:550);
+  c.addEventListener("animationend",()=>c.classList.remove("pop"),{once:true});
+  if(reduce)setTimeout(()=>c.classList.remove("pop"),2000);
+});
+const bgr=document.documentElement.style;let tk=false;
+const pbar=$("pbar");
+const upd=()=>{tk=false;const mx=document.documentElement.scrollHeight-innerHeight,pr=mx>0?Math.min(1,scrollY/mx):0;pbar.style.width=(pr*100).toFixed(2)+"%";const h=innerHeight,p=Math.min(1,Math.max(0,(scrollY-h*.15)/(h*.6)));
+  bgr.setProperty("--b",(6+p*64).toFixed(1)+"px");bgr.setProperty("--o",(1-p*.3).toFixed(2));bgr.setProperty("--go",(.5*(1-p)).toFixed(2))};
+addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();}
+</script>
+</body>
+</html>
