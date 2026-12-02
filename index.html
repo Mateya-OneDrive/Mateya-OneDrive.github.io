@@ -19,9 +19,9 @@
 --grad:linear-gradient(120deg,#e07a4f,#f2b45a)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
-h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
 a{color:var(--acc)}p{max-width:70ch}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px);border-top:1px solid var(--line)}
@@ -31,7 +31,7 @@ a{color:var(--acc)}p{max-width:70ch}
 footer{background:var(--bg2)}
 .num{display:block;font:700 clamp(64px,9vw,112px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin-bottom:10px}
 .kick{display:block;font:700 15px "Space Grotesk";color:var(--acc);margin-bottom:6px}
-.lead{color:var(--mut);font-size:18px;margin-bottom:28px}
+.lead{color:var(--mut);font-size:17px;margin-bottom:28px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);height:60px}
@@ -58,7 +58,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);heigh
 @keyframes d2{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(16vw,-12vh) rotate(-60deg) scale(1.15)}100%{transform:translate(26vw,6vh) rotate(-130deg) scale(.95)}}
 @keyframes d3{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-20vw,-26vh) rotate(110deg) scale(1.2)}}
 
-.hero .sub{font-size:20px;color:var(--mut);margin-bottom:28px}
+.hero .sub{font-size:19px;color:var(--mut);margin-bottom:28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--acc);cursor:pointer;font-size:15px}
 .btn.p{background:var(--grad);border-color:transparent;color:#fff}.btn.s{color:var(--acc);background:none}
@@ -81,14 +81,14 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);heigh
 .down{display:block;margin-top:36px;color:var(--mut);text-decoration:none;font-size:14px}
 /* composants */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{font-size:14px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.chip{font-size:13.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
 
 .card p{margin:.3em 0;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px;margin:24px 0}
 .stat b{display:block;font:700 clamp(34px,5vw,48px)/1 "Space Grotesk";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
-.stat span{color:var(--mut);font-size:15px;display:block}
+.stat span{color:var(--mut);font-size:14px;display:block}
 .sstats{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.sstats .stat{background:var(--bg);border:1px solid var(--line);padding:20px}.sstats .stat b{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
 .schoolhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-bottom:8px}
 .slogo{width:clamp(180px,26vw,280px);height:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;transition:transform .3s,box-shadow .3s}
@@ -121,7 +121,7 @@ ul.clean{padding-left:1.1em;margin:.4em 0}ul.clean li{margin:.25em 0}
 .code{display:inline-block;font:700 13px "Space Grotesk";background:var(--grad);color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:10px}
 /* tableau */
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}
 th{background:var(--line);font-weight:600}
 td.x{text-align:center;color:var(--ok);font-weight:700}
@@ -129,7 +129,7 @@ td.x{text-align:center;color:var(--ok);font-weight:700}
 .lex input{width:100%;max-width:420px;font:16px Inter;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:20px}
 .lex dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}
 .lex dl div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.lex dt{font-weight:600}.lex dd{margin:4px 0 0;color:var(--mut);font-size:16px}
+.lex dt{font-weight:600}.lex dd{margin:4px 0 0;color:var(--mut);font-size:15px}
 /* modal */
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);max-width:620px;width:calc(100% - 32px);padding:28px}
 dialog::backdrop{background:rgb(0 0 0/.55)}
