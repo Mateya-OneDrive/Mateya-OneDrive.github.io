@@ -45,7 +45,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);heigh
 .hero{position:relative}
 /* fond animé fixe : formes nettes en haut, floues dès la présentation */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
-.bg .fx{position:absolute;inset:-15%;filter:blur(var(--b,6px)) saturate(1.15);opacity:var(--o,1);transition:filter .5s ease-out,opacity .5s}
+.bg .fx{position:absolute;inset:-4%;filter:blur(var(--b,0px)) saturate(1.15);opacity:var(--o,1);transition:filter .5s ease-out,opacity .5s}
 .bg .s{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;opacity:.85}
 .bg .s1{width:46vmax;height:46vmax;left:52%;top:-6%;background:#ffd3b8;animation:d1 26s ease-in-out infinite alternate}
 .bg .s2{width:38vmax;height:38vmax;left:-8%;top:38%;background:#ffe6a8;animation:d2 32s ease-in-out infinite alternate}
@@ -53,6 +53,18 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);heigh
 .bg .s4{width:18vmax;height:18vmax;left:18%;top:4%;background:#ffc59e;animation:d2 18s ease-in-out infinite alternate-reverse}
 .bg .s5{width:22vmax;height:22vmax;left:78%;top:62%;background:#fbe0c4;animation:d1 28s ease-in-out infinite alternate-reverse}
 .bg .grid{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1px,transparent 1.4px);background-size:26px 26px;opacity:var(--go,.5);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);transition:opacity .5s}
+.bg .land{position:absolute;inset:0;width:100%;height:100%}
+.bg .ly{transform:translateY(calc(var(--sp,0) * var(--k,0) * 1px));will-change:transform}
+.bg .l1{--k:-20}.bg .l2{--k:-45}.bg .l3{--k:-75}.bg .l4{--k:-110}
+.bg .sun{animation:sun 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.bg .sunglow{animation:glow 6s ease-in-out infinite alternate}
+.bg .c{animation:cloud linear infinite}.bg .c1{animation-duration:90s}.bg .c2{animation-duration:130s;animation-delay:-40s}.bg .c3{animation-duration:110s;animation-delay:-70s}
+.bg .birds{animation:birds 40s linear infinite}
+@keyframes sun{to{transform:scale(1.06)}}
+@keyframes glow{from{opacity:.8}to{opacity:1}}
+@keyframes cloud{from{transform:translateX(-500px)}to{transform:translateX(1900px)}}
+@keyframes birds{from{transform:translate(-700px,40px)}to{transform:translate(1300px,-60px)}}
+@media(prefers-reduced-motion:reduce){.bg .sun,.bg .sunglow,.bg .c,.bg .birds{animation:none}}
 .bg .grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes d1{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(-14vw,10vh) rotate(70deg) scale(1.12)}100%{transform:translate(-6vw,22vh) rotate(140deg) scale(.92)}}
 @keyframes d2{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(16vw,-12vh) rotate(-60deg) scale(1.15)}100%{transform:translate(26vw,6vh) rotate(-130deg) scale(.95)}}
@@ -181,7 +193,29 @@ td.x{transition:transform .2s}tr:hover td.x{transform:scale(1.3)}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="fx"><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i><i class="s s5"></i></div><div class="grid"></div><div class="grain"></div></div>
+<div class="bg" aria-hidden="true"><div class="fx"><svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3cf"/><stop offset=".45" stop-color="#ffd9b8"/><stop offset=".75" stop-color="#ffc79a"/><stop offset="1" stop-color="#f7b58a"/></linearGradient>
+<radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 150) scale(560 380)"><stop offset="0" stop-color="#fff6e0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe2b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd2a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2bf9e"/><stop offset="1" stop-color="#f6cdb0"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a07a"/><stop offset="1" stop-color="#efb08d"/></linearGradient>
+<linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27d55"/><stop offset="1" stop-color="#dc8c64"/></linearGradient>
+<linearGradient id="m4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5603c"/><stop offset="1" stop-color="#9e5232"/></linearGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3e6" stop-opacity="0"/><stop offset=".5" stop-color="#fff3e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3e6" stop-opacity="0"/></linearGradient>
+<g id="cl"><ellipse cx="0" cy="0" rx="90" ry="22"/><ellipse cx="-50" cy="6" rx="60" ry="16"/><ellipse cx="55" cy="8" rx="70" ry="15"/><ellipse cx="10" cy="-14" rx="50" ry="20"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<rect width="1600" height="900" fill="url(#glow)" class="sunglow"/>
+<circle cx="1180" cy="150" r="64" fill="#fff4dc" class="sun"/>
+<g fill="#fff8ee" opacity=".75"><use href="#cl" class="c c1" x="200" y="170"/><use href="#cl" class="c c2" x="760" y="110" transform="scale(.8)"/><use href="#cl" class="c c3" x="1300" y="300"/></g>
+<g class="ly l1"><path fill="url(#m1)" d="M0 560 L120 500 L230 530 L360 440 L470 500 L600 430 L720 495 L860 410 L990 480 L1120 420 L1250 490 L1380 430 L1500 480 L1600 450 V900 H0Z"/></g>
+<rect class="ly l1" y="500" width="1600" height="120" fill="url(#mist)"/>
+<g class="ly l2"><path fill="url(#m2)" d="M0 620 L140 560 L260 600 L400 520 L540 590 L680 540 L820 610 L960 545 L1100 600 L1230 530 L1380 600 L1500 560 L1600 590 V900 H0Z"/></g>
+<g class="ly l3"><path fill="url(#m3)" d="M0 700 C160 640 300 650 440 690 C600 735 720 650 880 660 C1040 670 1150 730 1300 700 C1420 678 1520 660 1600 670 V900 H0Z"/></g>
+<g class="ly l4"><path fill="url(#m4)" d="M0 790 C180 740 360 760 520 790 C700 822 860 760 1040 770 C1230 780 1380 820 1600 780 V900 H0Z"/>
+<g fill="#8a4428"><path d="M210 772 l14 -46 l14 46z"/><path d="M236 770 l10 -34 l10 34z"/><path d="M1320 790 l16 -54 l16 54z"/><path d="M1350 788 l11 -38 l11 38z"/><path d="M1290 792 l9 -30 l9 30z"/></g></g>
+<g fill="none" stroke="#a0563a" stroke-width="2.4" stroke-linecap="round" class="birds"><path d="M600 300 q8 -8 16 0 q8 -8 16 0"/><path d="M640 280 q6 -6 12 0 q6 -6 12 0"/><path d="M575 322 q5 -5 10 0 q5 -5 10 0"/></g>
+</svg></div><div class="grain"></div></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#accueil">M. Lazarevic</a>
@@ -461,7 +495,7 @@ $("comps").addEventListener("click",e=>{const b=e.target.closest(".rlink");if(!b
 const bgr=document.documentElement.style;let tk=false;
 const pbar=$("pbar");
 const upd=()=>{tk=false;const mx=document.documentElement.scrollHeight-innerHeight,pr=mx>0?Math.min(1,scrollY/mx):0;pbar.style.width=(pr*100).toFixed(2)+"%";const h=innerHeight,p=Math.min(1,Math.max(0,(scrollY-h*.15)/(h*.6)));
-  bgr.setProperty("--b",(6+p*64).toFixed(1)+"px");bgr.setProperty("--o",(1-p*.3).toFixed(2));bgr.setProperty("--go",(.5*(1-p)).toFixed(2))};
+  bgr.setProperty("--b",(p*14).toFixed(1)+"px");bgr.setProperty("--o",(1-p*.15).toFixed(2));bgr.setProperty("--sp",Math.min(1,scrollY/innerHeight).toFixed(3));bgr.setProperty("--go",(.5*(1-p)).toFixed(2))};
 addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();}
 </script>
 </body>
