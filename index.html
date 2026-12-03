@@ -418,7 +418,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 
 $("tl").innerHTML=parcours.map(([d,t,p])=>`<div><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("");
-$("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">Compétence ${esc(r[0].slice(1))}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
+$("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">Réalisation ${esc(r[0].slice(1))}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
 $("comps").innerHTML=competences.map((c,ci)=>{
   const just=reals.filter(r=>r[3].includes(ci)).map(r=>r[0]);
   return `<div class="card"><h3>${esc(c)}</h3><div class="chips">${just.map(j=>`<button class="chip rlink" type="button" data-r="${esc(j)}" title="Voir la réalisation ${esc(j)}">${esc(j)} ↗</button>`).join("")||'<span class="chip">À compléter</span>'}</div></div>`}).join("");
@@ -433,7 +433,7 @@ renderLex("");$("q").addEventListener("input",e=>renderLex(e.target.value));
 
 const dlg=$("dlg");
 $("reals").addEventListener("click",e=>{const b=e.target.closest(".real");if(!b)return;const r=reals[b.dataset.i];
-  $("dlgc").innerHTML=`<span class="code">Compétence ${esc(r[0].slice(1))}</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<p><a class="btn p" href="${esc(r[4])}" target="_blank" rel="noopener">Voir le site ↗</a></p>`:""}<h3>Compétences mobilisées</h3><ul class="clean">${r[3].map(ci=>`<li>${esc(competences[ci])}</li>`).join("")}</ul>`;
+  $("dlgc").innerHTML=`<span class="code">Réalisation ${esc(r[0].slice(1))}</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<p><a class="btn p" href="${esc(r[4])}" target="_blank" rel="noopener">Voir le site ↗</a></p>`:""}<h3>Compétences mobilisées</h3><ul class="clean">${r[3].map(ci=>`<li>${esc(competences[ci])}</li>`).join("")}</ul>`;
   try{dlg.showModal()}catch(_){dlg.setAttribute("open","")}});
 $("close").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
