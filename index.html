@@ -34,10 +34,10 @@ footer{background:var(--bg2)}
 .lead{color:var(--mut);font-size:17px;margin-bottom:28px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);height:60px}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:0 max(5vw,16px);height:60px}
 .logo{font:700 18px "Space Grotesk";color:var(--ink);text-decoration:none;flex:none}
 .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;color:var(--mut);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px}
+.links a{flex:none;color:var(--mut);text-decoration:none;font-size:14.5px;padding:8px 8px;border-radius:8px}
 .links a:hover,.links a.on{color:var(--ink);background:var(--line)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(40px,7vw,96px) max(5vw,16px);max-width:1240px;margin:0 auto;min-height:calc(100vh - 60px)}
@@ -129,6 +129,17 @@ table.e5 td.x{font-weight:700;color:var(--acc);font-size:17px}
 .lbx{position:fixed;top:10px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2b1d14;font-size:26px;line-height:1;cursor:pointer;z-index:101}
 .lbx:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
+.navcta{flex:none;margin-left:auto;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.navcta:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px #e07a4f}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;padding:inherit;border-radius:inherit;opacity:0;pointer-events:none}
+.glitch:hover{animation:gshake .35s steps(2) infinite;color:var(--ink)}
+.glitch:hover::before{opacity:.85;color:#00e5ff;animation:g1 .6s steps(2) infinite;clip-path:inset(0 0 55% 0)}
+.glitch:hover::after{opacity:.85;color:#ff2e88;animation:g2 .5s steps(2) infinite;clip-path:inset(50% 0 0 0)}
+@keyframes g1{0%{transform:translate(-2px,-1px);clip-path:inset(0 0 60% 0)}25%{transform:translate(2px,1px);clip-path:inset(20% 0 40% 0)}50%{transform:translate(-1px,0);clip-path:inset(5% 0 70% 0)}75%{transform:translate(3px,-1px);clip-path:inset(35% 0 30% 0)}100%{transform:translate(-2px,1px);clip-path:inset(0 0 55% 0)}}
+@keyframes g2{0%{transform:translate(2px,1px);clip-path:inset(55% 0 0 0)}25%{transform:translate(-3px,0);clip-path:inset(70% 0 5% 0)}50%{transform:translate(1px,-1px);clip-path:inset(40% 0 20% 0)}75%{transform:translate(-2px,1px);clip-path:inset(80% 0 0 0)}100%{transform:translate(2px,0);clip-path:inset(50% 0 10% 0)}}
+@keyframes gshake{0%{transform:translate(0)}50%{transform:translate(1px,-1px) skewX(-4deg)}100%{transform:translate(-1px,1px)}}
+@media(prefers-reduced-motion:reduce){.glitch:hover,.glitch:hover::before,.glitch:hover::after{animation:none}}
 .src{display:inline-block;margin-top:8px;font-size:13px;color:var(--acc)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 ul.clean{padding-left:1.1em;margin:.4em 0}ul.clean li{margin:.25em 0}
@@ -220,10 +231,11 @@ td.x{transition:transform .2s}tr:hover td.x{transform:scale(1.3)}
 <nav><div class="wrap">
   <a class="logo" href="#accueil">M. Lazarevic</a>
   <div class="links" id="links">
-    <a href="#parcours">Parcours</a><a href="#bts">BTS SIO</a><a href="#profil">Stage recherché</a><a href="#cv">CV</a>
-    <a href="#entreprise">Expériences</a><a href="#ecole">École</a><a href="#realisations">Réalisations</a>
-    <a href="#competences">Compétences</a><a href="#tableau">Tableau</a><a href="#lexique">Lexique</a><a href="#contact">Contact</a>
+    <a href="#parcours">Parcours</a><a href="#bts" class="glitch" data-text="BTS SIO">BTS SIO</a><a href="#profil">Stage recherché</a><a href="#cv">CV</a>
+    <a href="#entreprise">Expériences</a><a href="#ecole">École</a><a href="#realisations" class="glitch" data-text="Réalisations">Réalisations</a>
+    <a href="#competences">Compétences</a><a href="#tableau" class="glitch" data-text="Tableau">Tableau</a><a href="#lexique">Lexique</a>
   </div>
+  <a class="navcta" href="#contact">Contact</a>
 </div><div class="prog" aria-hidden="true"><i id="pbar"></i></div></nav>
 
 <header class="hero" id="accueil">
@@ -421,10 +433,10 @@ $("tl").innerHTML=parcours.map(([d,t,p])=>`<div><time>${esc(d)}</time><h3>${esc(
 $("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">Réalisation ${esc(r[0].slice(1))}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
 $("comps").innerHTML=competences.map((c,ci)=>{
   const just=reals.filter(r=>r[3].includes(ci)).map(r=>r[0]);
-  return `<div class="card"><h3>${esc(c)}</h3><div class="chips">${just.map(j=>`<button class="chip rlink" type="button" data-r="${esc(j)}" title="Voir la réalisation ${esc(j)}">${esc(j)} ↗</button>`).join("")||'<span class="chip">À compléter</span>'}</div></div>`}).join("");
+  return `<div class="card"><h3>${esc(c)}</h3><div class="chips">${just.map(j=>`<button class="chip rlink" type="button" data-r="${esc(j)}" title="Voir la réalisation ${esc(j.slice(1))}">Réalisation ${esc(j.slice(1))} ↗</button>`).join("")||'<span class="chip">À compléter</span>'}</div></div>`}).join("");
 const groups=[["Réalisations en cours de formation",["R4","R5","R6","R8","R9"]],["Réalisations en milieu professionnel en cours de première année",["R1","R2","R3","R7"]]];
 $("synth").innerHTML=`<thead><tr><th>Réalisations professionnelles</th>${competences.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
-  groups.map(([g,ids])=>`<tr class="grp"><td colspan="${competences.length+1}">${esc(g)}</td></tr>`+ids.map(id=>reals.find(r=>r[0]===id)).filter(Boolean).map(r=>`<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}</td>${competences.map((_,ci)=>`<td class="x">${r[3].includes(ci)?"X":""}</td>`).join("")}</tr>`).join("")).join("")+"</tbody>";
+  groups.map(([g,ids])=>`<tr class="grp"><td colspan="${competences.length+1}">${esc(g)}</td></tr>`+ids.map(id=>reals.find(r=>r[0]===id)).filter(Boolean).map(r=>`<tr><td><b>Réalisation ${esc(r[0].slice(1))}</b> – ${esc(r[1])}</td>${competences.map((_,ci)=>`<td class="x">${r[3].includes(ci)?"X":""}</td>`).join("")}</tr>`).join("")).join("")+"</tbody>";
 
 const renderLex=q=>{q=q.trim().toLowerCase();
   const l=lexique.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));
