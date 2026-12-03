@@ -389,7 +389,7 @@ const reals=[
   ["R5","Machines virtuelles","En formation : déploiement et utilisation de VM Debian, Ubuntu, Windows et Windows Server.",[4,5]],
   ["R6","Terminal et Python","En formation : utilisation du terminal et notions de programmation en Python.",[5]],
   ["R7","Support au dirigeant et relation client","Chez KOLO : assistance au dirigeant de la société et explication claire des travaux aux clients.",[1,3]],
-  ["R8","Pixel Pause : site de jeux en ligne","Contribution à Pixel Pause, un site de 52 mini-jeux jouables dans le navigateur (seul, sur le même clavier ou en ligne avec un code de salon), mené avec des camarades de classe et porté par Anis Marzouk. Le site est statique, hébergé sur GitHub Pages avec le domaine pixelpause.fr en HTTPS ; les parties en ligne passent en pair à pair (WebRTC) et les comptes par Firebase.",[2,3,4],"https://pixelpause.fr/",["HTML / CSS / JavaScript","three.js (3D)","WebRTC","Firebase","GitHub Pages","DNS / HTTPS","Git / GitHub"]]
+  ["R8","Pixel Pause : site de jeux en ligne","Contribution à Pixel Pause, un site de 52 mini-jeux jouables dans le navigateur (seul, sur le même clavier ou en ligne avec un code de salon), mené avec des camarades de classe et porté par Anis Marzouk. Le site est statique, hébergé sur GitHub Pages avec le domaine pixelpause.fr en HTTPS ; les parties en ligne passent en pair à pair (WebRTC) et les comptes par Firebase.",[2,3,4],"https://pixelpause.fr/",["HTML / CSS / JavaScript","three.js (3D)","WebRTC","Firebase","GitHub Pages","DNS / HTTPS","Git / GitHub"],"Contribution à Pixel Pause, un site de 52 mini-jeux jouables dans le navigateur, mené avec des camarades de classe."]
 ];
 const lexique=[
   ["Boot","Démarrage d'un ordinateur ; la procédure de boot permet d'installer ou de lancer un système."],
@@ -412,7 +412,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 
 $("tl").innerHTML=parcours.map(([d,t,p])=>`<div><time>${esc(d)}</time><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("");
-$("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">Réalisation ${esc(r[0].slice(1))}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[5]?`<div class="chips">${r[5].slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
+$("reals").innerHTML=reals.map((r,i)=>`<button class="card real" type="button" data-i="${i}" id="real-${esc(r[0])}"><span class="code">Réalisation ${esc(r[0].slice(1))}</span><h3>${esc(r[1])}</h3><p>${esc(r[6]||r[2])}</p>${r[4]?`<span class="slink">${esc(r[4].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</span>`:""}</button>`).join("");
 $("comps").innerHTML=competences.map((c,ci)=>{
   const just=reals.filter(r=>r[3].includes(ci)).map(r=>r[0]);
   return `<div class="card"><h3>${esc(c)}</h3><div class="chips">${just.map(j=>`<button class="chip rlink" type="button" data-r="${esc(j)}" title="Voir la réalisation ${esc(j.slice(1))}">Réalisation ${esc(j.slice(1))} ↗</button>`).join("")||'<span class="chip">À compléter</span>'}</div></div>`}).join("");
