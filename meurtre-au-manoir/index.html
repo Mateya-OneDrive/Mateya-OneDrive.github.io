@@ -691,11 +691,8 @@ function botStep(){
    L'hôte fait autorité sur la partie. Les messages passent par un relais
    public MQTT en WebSocket sécurisé, sur des sujets dérivés du code du
    salon : ne partagez le code qu'avec vos joueurs. */
-var MQTT_BROKERS=[
-  "wss://broker.emqx.io:8084/mqtt",
-  "wss://broker.hivemq.com:8884/mqtt",
-  "wss://test.mosquitto.org:8081/mqtt"
-];
+/* Un seul relais : hôte et invités doivent se retrouver au même endroit. */
+var MQTT_BROKERS=["wss://broker.hivemq.com:8884/mqtt"];
 var myClientId="", guestClients={}, guestLastSeen={}, netTimers=[];
 function genCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
@@ -867,8 +864,10 @@ function joinRoom(){
       });
     });
     netTimers.push(setInterval(function(){
-      if(role==="guest")hostConn.send({type:"ping"});
-    },10000));
+      if(role!=="guest")return;
+      /* réémettre le bonjour jusqu'à l'accueil : couvre les messages perdus */
+      hostConn.send(done?{type:"ping"}:{type:"hello",name:myName});
+    },3000));
     setTimeout(function(){
       if(!done&&role==="guest"){
         homeError("L'hôte ne répond pas. Vérifiez le code et qu'il garde la page ouverte.");
