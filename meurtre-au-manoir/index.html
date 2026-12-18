@@ -308,15 +308,15 @@
     <div class="hero">
       <div>
         <h1>Trois manches. Neuf questions. <em>Un coupable.</em></h1>
-        <p class="lead">Pas de dés, pas de plateau, pas de carnet : une enquête de pure déduction. Six suspects, six armes, six pièces — trois cartes sous scellé, les autres réparties entre les joueurs et un dossier secret. À chaque manche, trois questions publiques, un indice d'expertise, et des rôles cachés qui fouinent, volent et mélangent. Débattez, bluffez, puis accusez.</p>
+        <p class="lead">Pas de dés, pas de plateau, pas de carnet : une enquête de pure déduction. Six suspects, six armes, six pièces — trois cartes sous scellé, les autres réparties entre les joueurs et un dossier secret. À chaque manche, trois questions publiques, un indice d'expertise, et, à chaque manche, un événement spécial qui tombe sur un joueur : fouineur, voleur ou mélangeur. Débattez, bluffez, puis accusez.</p>
         <div class="suspect-strip" id="suspectStrip"></div>
         <div class="role-strip">
-          <div class="role-card"><span class="cap">Maximum 2 par partie</span><h3>Le Fouineur</h3>
-            <p>Une fois, il fouine chez un joueur et voit en secret une de ses cartes de la catégorie de son choix — ou apprend qu'il n'en a aucune.</p></div>
-          <div class="role-card"><span class="cap">Maximum 2 par partie</span><h3>Le Voleur</h3>
-            <p>Une fois, il dérobe une carte au hasard à un joueur. Il la garde ; la victime sait ce qu'elle a perdu, pas ce qu'il en fera.</p></div>
-          <div class="role-card"><span class="cap">Maximum 1 par partie</span><h3>Le Mélangeur</h3>
-            <p>Une fois, il mélange toutes les mains et les redistribue. Tout ce qu'on savait des emplacements devient caduc.</p></div>
+          <div class="role-card"><span class="cap">Événement spécial · 2 fois max, jamais le même joueur</span><h3>Le Fouineur</h3>
+            <p>Il choisit un joueur et voit en secret <b>toutes ses cartes</b>. Un même joueur ne peut pas être le fouineur deux fois dans la même partie.</p></div>
+          <div class="role-card"><span class="cap">Événement spécial · 2 fois max par partie</span><h3>Le Voleur</h3>
+            <p>Il remplace une de ses cartes par celle d'un autre joueur : il choisit la carte qu'il donne et reçoit une carte au hasard de sa cible. Chacun découvre ce qu'il a reçu, la table ne voit rien.</p></div>
+          <div class="role-card"><span class="cap">Événement spécial · 1 fois max par partie</span><h3>Le Mélangeur</h3>
+            <p>Il choisit deux joueurs et mélange leurs cartes entre eux, <b>sans voir leurs cartes</b>. Leurs mains sont redistribuées à taille égale.</p></div>
         </div>
         <details class="rules">
           <summary>Comment jouer</summary>
@@ -326,7 +326,8 @@
             <li><b>Manches :</b> 3 manches de 3 questions. Au début de chaque manche, l'expertise innocente publiquement deux cartes d'une catégorie.</li>
             <li><b>Questions :</b> à votre tour, posez-en une, la réponse est publique et toujours vraie : <i>vérifier une carte</i> (est-elle dans une main ?), <i>interroger un joueur</i> (combien de cartes d'une catégorie détient-il ?), ou <i>sonder le dossier</i> (combien de cartes d'une catégorie y dorment ?).</li>
             <li><b>Introuvable ≠ coupable :</b> une carte absente des mains peut être sous scellé… ou simplement au dossier. C'est là que la logique — et le débat — commencent.</li>
-            <li><b>Rôles secrets :</b> fouineurs (max 2), voleurs (max 2), mélangeur (max 1), les autres sont de simples enquêteurs. Le pouvoir s'utilise une fois, à votre tour, avant votre question — et vous démasque.</li>
+            <li><b>Événements spéciaux :</b> le fouineur, le voleur et le mélangeur ne sont pas des rôles permanents. Au début de chaque manche, un événement est tiré d'un paquet (2 fouineurs, 2 voleurs, 1 mélangeur) et tombe sur un joueur désigné au hasard, qui peut l'utiliser tout de suite, avant les questions de la manche — ou y renoncer. <b>Un joueur ne peut pas être le fouineur deux fois dans la même partie.</b></li>
+            <li><b>Le fouineur</b> voit toutes les cartes d'un joueur de son choix, en secret. <b>Le voleur</b> remplace une de ses cartes par une carte au hasard d'un autre joueur. <b>Le mélangeur</b> mélange les cartes de deux joueurs entre eux sans les voir.</li>
             <li><b>Déclarations :</b> une fois par manche, déclarez publiquement une carte innocente. Vrai ou bluff : à la table de juger.</li>
             <li><b>En ligne :</b> l'hôte crée un salon et partage le code ; les invités rejoignent avec ce code, en ligne. L'hôte doit rester connecté pendant toute la partie.</li>
           </ul>
@@ -360,9 +361,9 @@
         <h3 class="sec">Choisissez votre portrait</h3>
         <p class="hint">Tête et haut du corps, un portrait par joueur : dès qu'il est pris, il est grisé et bloqué pour les autres. Il vous suivra pendant toute la partie.</p>
         <div class="avatar-grid" id="avatarGrid"></div>
-        <h3 class="sec">Les rôles de cette partie</h3>
+        <h3 class="sec">Les événements spéciaux</h3>
         <p class="hint" id="lobbyRoles"></p>
-        <p class="hint">Les rôles sont tirés en secret au lancement. On connaît leur nombre, jamais leurs détenteurs — jusqu'à ce qu'ils agissent.</p>
+        <p class="hint">Un événement au début de chaque manche, tiré au hasard et attribué à un joueur au hasard. Le fouineur ne peut jamais tomber deux fois sur le même joueur.</p>
       </div>
       <div class="card">
         <h2>Code du salon</h2>
@@ -459,21 +460,12 @@ var ROOMS=[
 var CATS={s:{label:"Suspects",one:"suspect",list:SUSPECTS},
           w:{label:"Armes",one:"arme",list:WEAPONS},
           r:{label:"Pièces",one:"pièce",list:ROOMS}};
-var ROLES={
- fouineur:{name:"Fouineur",cap:2,desc:"Une fois, à votre tour avant votre question, fouinez chez un joueur : vous voyez en secret une de ses cartes de la catégorie choisie, ou vous apprenez qu'il n'en a aucune."},
- voleur:{name:"Voleur",cap:2,desc:"Une fois, à votre tour avant votre question, dérobez une carte au hasard à un joueur et gardez-la. La victime saura ce qu'elle a perdu."},
- melangeur:{name:"Mélangeur",cap:1,desc:"Une fois, à votre tour avant votre question, mélangez toutes les mains et redistribuez-les. Les emplacements connus deviennent caducs."},
- enqueteur:{name:"Enquêteur",cap:99,desc:"Aucun pouvoir caché : votre arme, c'est la logique — et le débat."}
+var EVENTS={
+ fouineur:{name:"Fouineur",cap:2,desc:"Choisissez un joueur : vous voyez en secret toutes ses cartes. Un même joueur ne peut pas être le fouineur deux fois dans la même partie."},
+ voleur:{name:"Voleur",cap:2,desc:"Remplacez une de vos cartes par celle d'un autre joueur : vous choisissez la carte que vous donnez, vous recevez une carte au hasard de votre cible. Chacun découvre ce qu'il a reçu, la table ne voit rien."},
+ melangeur:{name:"Mélangeur",cap:1,desc:"Choisissez deux joueurs : leurs cartes sont mélangées entre eux et redistribuées à taille égale, sans que vous voyiez leurs cartes."}
 };
-function roleComp(n){
-  if(n<=2)return["fouineur","voleur"];
-  if(n===3)return["fouineur","voleur","melangeur"];
-  if(n===4)return["fouineur","voleur","melangeur","enqueteur"];
-  if(n===5)return["fouineur","fouineur","voleur","melangeur","enqueteur"];
-  if(n===6)return["fouineur","fouineur","voleur","voleur","melangeur","enqueteur"];
-  if(n===7)return["fouineur","fouineur","voleur","voleur","melangeur","enqueteur","enqueteur"];
-  return["fouineur","fouineur","voleur","voleur","melangeur","enqueteur","enqueteur","enqueteur"];
-}
+function eventDeckComp(){return["fouineur","fouineur","voleur","voleur","melangeur"];}
 function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
 function cardCat(cid){return cid.split(":")[0];}
 function cardObj(cid){var p=cid.split(":");return byId(CATS[p[0]].list,p[1]);}
@@ -493,14 +485,15 @@ var pidCounter=0, botCounter=0, noticeSeq=0, lastNoticeId=0, botTimer=null;
 function newGameState(){
   return {phase:"lobby",players:[],solution:null,reserve:[],reserveKnown:{},
     manche:0,q:0,turnIdx:0,clueOrder:[],clues:[],publicElim:[],introuvable:[],
-    declarations:[],log:[],chat:[],notices:{},winners:[]};
+    declarations:[],log:[],chat:[],notices:{},winners:[],
+    eventDeck:[],currentEvent:null,eventHistory:[]};
 }
 function playerById(id){if(!G)return null;for(var i=0;i<G.players.length;i++)if(G.players[i].id===id)return G.players[i];return null;}
 function log(text,kind){G.log.push({text:text,kind:kind||""});if(G.log.length>140)G.log.shift();}
 function notify(pid,text){if(!G.notices[pid])G.notices[pid]=[];G.notices[pid].push({id:++noticeSeq,text:text});
   if(G.notices[pid].length>6)G.notices[pid].shift();}
 function addPlayer(name,isBot){
-  var p={id:"p"+(++pidCounter),name:name,isBot:!!isBot,connected:true,avatarId:freeAvatar(),role:null,powerUsed:false,
+  var p={id:"p"+(++pidCounter),name:name,isBot:!!isBot,connected:true,avatarId:freeAvatar(),wasFouineur:false,
     hand:[],known:[],declared:false,accusation:null,score:null};
   G.players.push(p);return p;
 }
@@ -516,14 +509,13 @@ function addKnown(p,cid){if(p.known.indexOf(cid)<0)p.known.push(cid);}
 function addPublicElim(cid){if(G.publicElim.indexOf(cid)<0)G.publicElim.push(cid);}
 function currentPlayer(){return G.players[G.turnIdx];}
 function questionsDone(){return (G.manche-1)*3+G.q;}
-function turnsLeftFor(pid){
-  /* tours restants (celui-ci inclus) où ce joueur posera une question */
-  var left=9-questionsDone(),count=0;
-  for(var i=0;i<left;i++){if(G.players[(G.turnIdx+i)%G.players.length].id===pid)count++;}
-  return count;
-}
 
 /* ================= Vues ================= */
+function eventRemainingCounts(){
+  var counts={fouineur:0,voleur:0,melangeur:0};
+  (G.eventDeck||[]).forEach(function(t){counts[t]++;});
+  return counts;
+}
 function makeView(pid){
   var meP=playerById(pid);
   var ended=G.phase==="ended";
@@ -531,14 +523,13 @@ function makeView(pid){
     clues:G.clues,publicElim:G.publicElim,introuvable:G.introuvable,reserveKnown:G.reserveKnown,
     declarations:G.declarations.map(function(d){return{pid:d.pid,card:d.card,manche:d.manche};}),
     log:G.log,chat:G.chat,notices:G.notices[pid]||[],winners:G.winners,
-    roleComp:roleComp(G.players.length),
-    myHand:meP?meP.hand:[],myRole:meP?meP.role:null,myKnown:meP?meP.known:[],
-    myPowerUsed:meP?meP.powerUsed:false,myDeclared:meP?meP.declared:false,
+    eventRemaining:eventRemainingCounts(),currentEvent:G.currentEvent,eventHistory:G.eventHistory,
+    myHand:meP?meP.hand:[],myKnown:meP?meP.known:[],
+    myDeclared:meP?meP.declared:false,
     myAccusation:meP?meP.accusation:null,
     solution:ended?G.solution:null,reserve:ended?G.reserve:null,
     players:G.players.map(function(p){return{id:p.id,name:p.name,isBot:p.isBot,connected:p.connected,avatarId:p.avatarId,
-      handCount:p.hand.length,powerUsed:p.powerUsed,declared:p.declared,
-      role:(p.id===pid||p.powerUsed||ended)?p.role:null,
+      handCount:p.hand.length,declared:p.declared,wasFouineur:p.wasFouineur,
       accusationSubmitted:!!p.accusation,
       accusation:ended?p.accusation:null,score:ended?p.score:null,
       hand:ended?p.hand:null};})};
@@ -567,33 +558,19 @@ function startGame(){
   G.reserve=innocent.slice(dealtCount);
   G.reserveKnown={};G.publicElim=[];G.introuvable=[];G.declarations=[];G.clues=[];G.winners=[];
   G.log=[];G.notices={};
-  /* rôles : en solo, l'humain reçoit toujours un pouvoir */
-  var roles=shuffle(roleComp(n).slice());
-  if(soloMode){
-    var hi=G.players.findIndex(function(p){return p.id===myId;});
-    if(roles[hi]==="enqueteur"){
-      var swap=roles.findIndex(function(r){return r!=="enqueteur";});
-      var t=roles[hi];roles[hi]=roles[swap];roles[swap]=t;
-    }
-  }
-  G.players.forEach(function(p,i){
-    p.role=roles[i];p.powerUsed=false;p.hand=[];p.known=[];p.declared=false;
+  /* événements spéciaux : paquet tiré une fois par manche */
+  G.eventDeck=shuffle(eventDeckComp());
+  G.currentEvent=null;G.eventHistory=[];
+  G.players.forEach(function(p){
+    p.wasFouineur=false;p.hand=[];p.known=[];p.declared=false;
     p.accusation=null;p.score=null;
   });
   dealt.forEach(function(c,i){var p=G.players[i%n];p.hand.push(c);addKnown(p,c);});
   G.clueOrder=shuffle(["s","w","r"]);
   G.manche=1;G.q=0;G.turnIdx=Math.floor(Math.random()*n);G.phase="playing";
-  var comp=roleComp(n),counts={};
-  comp.forEach(function(r){counts[r]=(counts[r]||0)+1;});
-  var compTxt=Object.keys(counts).map(function(r){return plural(counts[r],ROLES[r].name.toLowerCase());}).join(", ");
-  log("Le maître des lieux a été retrouvé sans vie. Trois cartes sont sous scellé : un suspect, une arme, une pièce. "+
-      plural(dealtCount,"carte")+" innocentes ont été distribuées, "+plural(G.reserve.length,"carte")+" dorment au dossier secret.","sys");
-  log("Rôles en jeu, tirés en secret : "+esc(compTxt)+". Trois manches, trois questions chacune — puis les accusations.","sys");
+  log("Événements spéciaux en jeu : 2 fouineurs (jamais deux fois le même joueur), 2 voleurs, 1 mélangeur — un événement tiré au début de chaque manche.","sys");
   revealClue();
-  log("<b>"+esc(currentPlayer().name)+"</b> pose la première question.");
-  G.players.forEach(function(p){
-    notify(p.id,"Votre rôle secret : "+ROLES[p.role].name+". "+(p.role==="enqueteur"?"À vous la logique et le débat.":"Pouvoir utilisable une fois, à votre tour, avant votre question."));
-  });
+  triggerEvent();
 }
 function revealClue(){
   var cat=G.clueOrder[G.manche-1];
@@ -609,44 +586,75 @@ function revealClue(){
   G.clues.push({manche:G.manche,cat:cat,text:text});
   log(text,"big");
 }
-function doPower(p,a){
-  if(p.powerUsed||p.role==="enqueteur")return false;
-  if(p.role==="fouineur"){
-    var target=playerById(a.targetId);
-    if(!target||target.id===p.id||!CATS[a.cat])return false;
-    var found=target.hand.filter(function(c){return cardCat(c)===a.cat;});
-    p.powerUsed=true;
-    log("<b>"+esc(p.name)+"</b> se démasque comme <b>Fouineur</b> et fouine chez <b>"+esc(target.name)+"</b>…","big");
-    if(found.length){
-      var card=found[Math.floor(Math.random()*found.length)];
-      addKnown(p,card);
-      notify(p.id,"Fouille chez "+target.name+" : vous apercevez la carte « "+cardName(card)+" » ("+CATS[cardCat(card)].one+"). Elle est innocente.");
-    }else{
-      notify(p.id,"Fouille chez "+target.name+" : aucune carte de la catégorie "+CATS[a.cat].label+" dans sa main.");
-    }
-    notify(target.id,p.name+" a fouiné chez vous.");
+function triggerEvent(){
+  if(!G.eventDeck.length){G.phase="playing";log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");return;}
+  var type=G.eventDeck.shift();
+  var eligible=G.players.filter(function(p){
+    if(type==="fouineur"&&p.wasFouineur)return false; /* jamais deux fois le fouineur */
+    if(type==="voleur"&&!p.hand.length)return false;
     return true;
+  });
+  if(!eligible.length)eligible=G.players.slice();
+  var p=eligible[Math.floor(Math.random()*eligible.length)];
+  if(type==="fouineur")p.wasFouineur=true;
+  G.currentEvent={type:type,pid:p.id,manche:G.manche};
+  G.eventHistory.push({type:type,pid:p.id,manche:G.manche});
+  G.phase="event";
+  log("Événement spécial, manche "+G.manche+" : <b>le "+esc(EVENTS[type].name)+"</b> tombe sur <b>"+esc(p.name)+"</b> ! "+esc(EVENTS[type].desc),"big");
+  notify(p.id,"Événement spécial : vous êtes le "+EVENTS[type].name+" de la manche "+G.manche+". "+EVENTS[type].desc);
+}
+function resolveEvent(){
+  G.currentEvent=null;
+  if(G.phase==="event")G.phase="playing";
+  log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");
+}
+function doEvent(p,a){
+  var ev=G.currentEvent;
+  if(!ev||ev.pid!==p.id)return false;
+  if(a.decline){
+    log("<b>"+esc(p.name)+"</b> renonce à son événement de "+esc(EVENTS[ev.type].name)+".","sys");
+    resolveEvent();return true;
   }
-  if(p.role==="voleur"){
+  if(ev.type==="fouineur"){
+    var target=playerById(a.targetId);
+    if(!target||target.id===p.id)return false;
+    target.hand.forEach(function(c){addKnown(p,c);});
+    log("<b>"+esc(p.name)+"</b>, le Fouineur, fouine chez <b>"+esc(target.name)+"</b> et voit toutes ses cartes…","big");
+    notify(p.id,target.hand.length?
+      "Fouille chez "+target.name+" : ses cartes sont "+target.hand.map(function(c){return "« "+cardName(c)+" » ("+CATS[cardCat(c)].one+")";}).join(", ")+". Elles sont innocentes.":
+      "Fouille chez "+target.name+" : sa main est vide.");
+    notify(target.id,p.name+", le Fouineur, a vu toutes vos cartes.");
+    resolveEvent();return true;
+  }
+  if(ev.type==="voleur"){
     var victim=playerById(a.targetId);
     if(!victim||victim.id===p.id||!victim.hand.length)return false;
-    var idx=Math.floor(Math.random()*victim.hand.length);
-    var stolen=victim.hand.splice(idx,1)[0];
-    p.hand.push(stolen);addKnown(p,stolen);p.powerUsed=true;
-    log("<b>"+esc(p.name)+"</b> se démasque comme <b>Voleur</b> et dérobe une carte à <b>"+esc(victim.name)+"</b> !","big");
-    notify(p.id,"Vous avez volé la carte « "+cardName(stolen)+" » ("+CATS[cardCat(stolen)].one+") à "+victim.name+". Elle est innocente, et elle est à vous.");
-    notify(victim.id,p.name+" vous a volé la carte « "+cardName(stolen)+" ».");
-    return true;
+    var giveIdx=p.hand.indexOf(a.ownCard);
+    if(giveIdx<0)return false;
+    var given=p.hand.splice(giveIdx,1)[0];
+    var takeIdx=Math.floor(Math.random()*victim.hand.length);
+    var received=victim.hand.splice(takeIdx,1)[0];
+    p.hand.push(received);addKnown(p,received);
+    victim.hand.push(given);addKnown(victim,given);
+    log("<b>"+esc(p.name)+"</b>, le Voleur, remplace une de ses cartes par une carte de <b>"+esc(victim.name)+"</b>. La table ne voit pas l'échange.","big");
+    notify(p.id,"Échange avec "+victim.name+" : vous avez donné « "+cardName(given)+" » et reçu « "+cardName(received)+" » ("+CATS[cardCat(received)].one+"), innocente.");
+    notify(victim.id,p.name+", le Voleur, a remplacé votre carte « "+cardName(received)+" » par sa carte « "+cardName(given)+" » ("+CATS[cardCat(given)].one+"), innocente.");
+    resolveEvent();return true;
   }
-  if(p.role==="melangeur"){
-    var sizes=G.players.map(function(q){return q.hand.length;});
-    var pool=[];G.players.forEach(function(q){pool=pool.concat(q.hand);q.hand=[];});
-    shuffle(pool);
-    G.players.forEach(function(q,i){q.hand=pool.splice(0,sizes[i]);q.hand.forEach(function(c){addKnown(q,c);});});
-    p.powerUsed=true;
-    log("<b>"+esc(p.name)+"</b> se démasque comme <b>Mélangeur</b> : toutes les mains sont mélangées et redistribuées ! Les emplacements connus ne valent plus rien.","big");
-    G.players.forEach(function(q){if(q.id!==p.id)notify(q.id,"Le Mélangeur a redistribué les mains. Regardez vos nouvelles cartes.");});
-    return true;
+  if(ev.type==="melangeur"){
+    var A=playerById(a.targetA),B=playerById(a.targetB);
+    if(!A||!B||A.id===B.id)return false;
+    if(G.players.length>2&&(A.id===p.id||B.id===p.id))return false; /* il ne doit pas voir les cartes */
+    var sizeA=A.hand.length;
+    var pool=shuffle(A.hand.concat(B.hand));
+    A.hand=pool.slice(0,sizeA);B.hand=pool.slice(sizeA);
+    A.hand.forEach(function(c){addKnown(A,c);});
+    B.hand.forEach(function(c){addKnown(B,c);});
+    log("<b>"+esc(p.name)+"</b>, le Mélangeur, mélange les cartes de <b>"+esc(A.name)+"</b> et de <b>"+esc(B.name)+"</b> entre eux, sans les voir.","big");
+    notify(A.id,"Le Mélangeur a mélangé vos cartes avec celles de "+B.name+". Regardez votre nouvelle main.");
+    notify(B.id,"Le Mélangeur a mélangé vos cartes avec celles de "+A.name+". Regardez votre nouvelle main.");
+    notify(p.id,"Vous avez mélangé les cartes de "+A.name+" et de "+B.name+" sans les voir.");
+    resolveEvent();return true;
   }
   return false;
 }
@@ -717,6 +725,8 @@ function advanceTurn(){
     }
     log("— Manche "+G.manche+" sur 3 —","sys");
     revealClue();
+    triggerEvent();
+    return;
   }
   if(G.phase==="playing")log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");
 }
@@ -772,11 +782,26 @@ function handleAction(pid,a){
   }
   if(G.phase==="ended"){
     if(pid===myId&&a.kind==="restart"){
-      G.phase="lobby";G.winners=[];
-      G.players.forEach(function(q){q.hand=[];q.known=[];q.accusation=null;q.score=null;q.role=null;q.powerUsed=false;});
+      G.phase="lobby";G.winners=[];G.currentEvent=null;G.eventHistory=[];G.eventDeck=[];
+      G.players.forEach(function(q){q.hand=[];q.known=[];q.accusation=null;q.score=null;q.wasFouineur=false;});
       log("Nouvelle partie en préparation…","sys");
     }
     broadcast();return;
+  }
+  if(G.phase==="event"){
+    if(a.kind==="declare"&&!p.declared&&cardObj(a.card||"")){
+      p.declared=true;
+      G.declarations.push({pid:p.id,card:a.card,manche:G.manche});
+      log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(a.card))+"</b> est innocente. Vrai ou bluff ?","decl");
+      broadcast();return;
+    }
+    if(a.kind==="event"){doEvent(p,a);broadcast();return;}
+    if(pid===myId&&a.kind==="skipEvent"){
+      var holder=playerById(G.currentEvent.pid);
+      log("L'hôte passe l'événement de <b>"+esc(holder?holder.name:"?")+"</b>.","sys");
+      resolveEvent();broadcast();return;
+    }
+    return;
   }
   if(G.phase==="accusation"){
     if(a.kind==="accuse"&&a.guess&&byId(SUSPECTS,a.guess.s)&&byId(WEAPONS,a.guess.w)&&byId(ROOMS,a.guess.r)){
@@ -802,7 +827,6 @@ function handleAction(pid,a){
     advanceTurn();broadcast();return;
   }
   if(currentPlayer().id!==pid)return;
-  if(a.kind==="power"){doPower(p,a);broadcast();return;}
   if(a.kind==="question"){
     if(doQuestion(p,a))advanceTurn();
     broadcast();return;
@@ -811,40 +835,56 @@ function handleAction(pid,a){
 
 /* ================= IA ================= */
 function scheduleBots(){
-  if(role!=="host"||!G||G.phase!=="playing")return;
+  if(role!=="host"||!G)return;
+  if(G.phase==="event"){
+    var holder=playerById(G.currentEvent.pid);
+    if(!holder||(!holder.isBot&&holder.connected))return;
+    clearTimeout(botTimer);
+    botTimer=setTimeout(botTurn,1300);
+    return;
+  }
+  if(G.phase!=="playing")return;
   var cp=currentPlayer();
   if(!cp||(!cp.isBot&&cp.connected))return;
   clearTimeout(botTimer);
   botTimer=setTimeout(botTurn,1100);
 }
+function botEvent(p){
+  var ev=G.currentEvent;if(!ev||ev.pid!==p.id)return;
+  var others=G.players.filter(function(q){return q.id!==p.id;});
+  if(ev.type==="fouineur"){
+    var targets=others.slice().sort(function(x,y){
+      var ux=x.hand.filter(function(c){return p.known.indexOf(c)<0;}).length;
+      var uy=y.hand.filter(function(c){return p.known.indexOf(c)<0;}).length;
+      return uy-ux;});
+    if(targets.length)doEvent(p,{targetId:targets[0].id});
+    else doEvent(p,{decline:true});
+  }else if(ev.type==="voleur"){
+    var victims=others.filter(function(q){return q.hand.length;})
+      .sort(function(x,y){return y.hand.length-x.hand.length;});
+    if(victims.length&&p.hand.length){
+      var give=p.hand.filter(function(c){return G.publicElim.indexOf(c)>=0;})[0]||p.hand[0];
+      doEvent(p,{targetId:victims[0].id,ownCard:give});
+    }else doEvent(p,{decline:true});
+  }else if(ev.type==="melangeur"){
+    var pool=(G.players.length>2?others:G.players).slice()
+      .sort(function(x,y){return y.hand.length-x.hand.length;});
+    if(pool.length>=2)doEvent(p,{targetA:pool[0].id,targetB:pool[1].id});
+    else doEvent(p,{decline:true});
+  }
+}
 function botTurn(){
-  if(role!=="host"||!G||G.phase!=="playing")return;
+  if(role!=="host"||!G)return;
+  if(G.phase==="event"){
+    var holder=playerById(G.currentEvent.pid);
+    if(!holder||(!holder.isBot&&holder.connected))return;
+    botEvent(holder);
+    broadcast();
+    return;
+  }
+  if(G.phase!=="playing")return;
   var p=currentPlayer();
   if(!p||(!p.isBot&&p.connected))return;
-  /* pouvoir */
-  if(!p.powerUsed&&p.role&&p.role!=="enqueteur"){
-    var lastChance=turnsLeftFor(p.id)<=1;
-    var prob=[0.25,0.6,0.9][G.manche-1]||0.9;
-    if(p.role==="melangeur"&&G.manche===1&&!lastChance)prob=0;
-    if(lastChance||Math.random()<prob){
-      if(p.role==="fouineur"){
-        var targets=G.players.filter(function(q){return q.id!==p.id&&q.hand.length;});
-        var cats=["s","w","r"].sort(function(x,y){return candidatesFor(p,y).length-candidatesFor(p,x).length;});
-        if(targets.length)doPower(p,{targetId:targets[Math.floor(Math.random()*targets.length)].id,cat:cats[0]});
-      }else if(p.role==="voleur"){
-        var victims=G.players.filter(function(q){return q.id!==p.id&&q.hand.length;})
-          .sort(function(x,y){return y.hand.length-x.hand.length;});
-        if(victims.length)doPower(p,{targetId:victims[0].id});
-      }else if(p.role==="melangeur"){
-        doPower(p,{});
-      }
-      broadcast();
-      /* la question suit après une pause, pour laisser lire l'annonce */
-      clearTimeout(botTimer);
-      botTimer=setTimeout(function(){if(G&&G.phase==="playing"&&currentPlayer()===p)botQuestion(p);},1200);
-      return;
-    }
-  }
   botQuestion(p);
 }
 function botQuestion(p){
@@ -1129,7 +1169,7 @@ function startSolo(){
 }
 
 /* ================= Rendu ================= */
-var ui={qtype:"verify",card:null,target:null,cat:"s",accuse:{s:null,w:null,r:null}};
+var ui={qtype:"verify",card:null,target:null,cat:"s",accuse:{s:null,w:null,r:null},ev:{target:null,ownCard:null,a:null,b:null},evKey:""};
 var lastLogLen=0,lastChatLen=0;
 function showScreen(name){
   ["home","lobby","game"].forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name);});
@@ -1152,9 +1192,9 @@ function render(){
   if(V.phase==="lobby"){showScreen("lobby");renderLobby();}
   else{showScreen("game");renderGame();}
 }
-function compText(comp){
-  var counts={};comp.forEach(function(r){counts[r]=(counts[r]||0)+1;});
-  return Object.keys(counts).map(function(r){return plural(counts[r],ROLES[r].name.toLowerCase());}).join(" · ");
+function compText(counts){
+  return ["fouineur","voleur","melangeur"].map(function(t){
+    return plural(counts[t]||0,EVENTS[t].name.toLowerCase());}).join(" · ");
 }
 function renderLobby(){
   $("lobbyCode").textContent=soloMode?"SOLO":roomCode;
@@ -1165,7 +1205,7 @@ function renderLobby(){
   $("startBtn").textContent=V.players.length<2?"En attente d'un deuxième joueur…":"Lancer l'enquête ("+V.players.length+" joueurs)";
   $("addBotBtn").disabled=V.players.length>=8;
   $("removeBotBtn").disabled=!V.players.some(function(p){return p.isBot;});
-  $("lobbyRoles").textContent="Composition pour "+V.players.length+" joueurs : "+compText(V.roleComp)+".";
+  $("lobbyRoles").textContent="Paquet d'événements de la partie : "+compText({fouineur:2,voleur:2,melangeur:1})+" — un événement tiré au début de chacune des 3 manches.";
   $("lobbyPlayers").innerHTML=V.players.map(function(p){
     return '<div class="prow">'+avatarSvg(p.avatarId,"avatar sm")+
       '<span class="nm">'+esc(p.name)+(p.id===V.myId?" (vous)":"")+'</span>'+
@@ -1194,7 +1234,11 @@ function renderGame(){
   var me=meView();
   /* statut */
   var where,turnTxt="";
-  if(V.phase==="playing"){
+  if(V.phase==="event"&&V.currentEvent){
+    var holder=null;V.players.forEach(function(p){if(p.id===V.currentEvent.pid)holder=p;});
+    where="Manche "+V.manche+" sur 3 · Événement spécial : le "+EVENTS[V.currentEvent.type].name;
+    turnTxt=holder?(holder.id===V.myId?"C'est à vous d'agir, avant les questions de la manche.":holder.name+" agit, avant les questions de la manche."):"";
+  }else if(V.phase==="playing"){
     where="Manche "+V.manche+" sur 3 · Question "+(V.q+1)+" sur 3";
     var cp=V.players[V.turnIdx];
     turnTxt=cp.id===V.myId?"À vous de poser une question.":"Au tour de "+cp.name+" de poser une question.";
@@ -1202,7 +1246,7 @@ function renderGame(){
   else{where="Enquête terminée";turnTxt="Le scellé est ouvert.";}
   $("statusWhere").textContent=where;
   $("statusTurn").textContent=turnTxt;
-  var done=V.phase==="playing"?(V.manche-1)*3+V.q:9;
+  var done=(V.phase==="playing"||V.phase==="event")?(V.manche-1)*3+V.q:9;
   var dots="";
   for(var i=0;i<9;i++){
     if(i===3||i===6)dots+='<span class="sep"></span>';
@@ -1220,10 +1264,10 @@ function renderGame(){
   /* joueurs */
   $("playersBar").innerHTML=V.players.map(function(p,i){
     var tags=[];
-    if(p.role)tags.push(ROLES[p.role].name+(p.powerUsed?" (pouvoir utilisé)":""));
-    else tags.push("rôle secret");
+    if(V.currentEvent&&V.currentEvent.pid===p.id)tags.push(EVENTS[V.currentEvent.type].name+" de la manche");
+    else if(p.wasFouineur)tags.push("déjà fouineur");
     tags.push(plural(p.handCount,"carte"));
-    if(p.declared&&V.phase==="playing")tags.push("déclaration faite");
+    if(p.declared&&(V.phase==="playing"||V.phase==="event"))tags.push("déclaration faite");
     if(V.phase==="accusation")tags.push(p.accusationSubmitted?"accusation déposée":"réfléchit…");
     if(!p.connected)tags.push("déconnecté");
     return '<span class="pchip'+(V.phase==="playing"&&i===V.turnIdx?" turn":"")+'">'+
@@ -1233,7 +1277,7 @@ function renderGame(){
   renderTurnPanel(me);
   renderBoard();
   renderHand();
-  renderRole(me);
+  renderEvents(me);
   /* journal + discussion */
   $("pane-log").innerHTML=V.log.map(function(l){
     return '<div class="logline '+esc(l.kind)+'">'+l.text+'</div>';}).join("")||
@@ -1280,20 +1324,25 @@ function renderHand(){
       '<span class="cname">'+esc(o.name)+'</span><small>'+esc(o.desc)+'</small></div>';
   }).join("");
 }
-function renderRole(me){
-  var r=V.myRole?ROLES[V.myRole]:null;
+function renderEvents(me){
   var declareBtn="";
-  if(V.phase==="playing"){
+  if(V.phase==="playing"||V.phase==="event"){
     declareBtn='<div style="height:12px"></div><button class="btn gold" id="declareBtn" type="button" style="width:100%" '+
       (V.myDeclared?"disabled":"")+'>'+(V.myDeclared?"Déclaration déjà faite cette manche":"Déclarer une carte innocente")+'</button>'+
       '<p class="sub" style="margin-top:8px">Une fois par manche. Vrai ou bluff : la table jugera.</p>';
   }
-  $("myRolePanel").innerHTML="<h3>Votre rôle secret</h3>"+
+  var history=(V.eventHistory||[]).map(function(ev){
+    var holder=null;V.players.forEach(function(p){if(p.id===ev.pid)holder=p;});
+    return '<div class="logline decl">Manche '+ev.manche+' : <b>le '+esc(EVENTS[ev.type].name)+'</b> — '+esc(holder?holder.name:"?")+'</div>';
+  }).join("");
+  $("myRolePanel").innerHTML="<h3>Événements spéciaux</h3>"+
     (me?avatarSvg(me.avatarId,"avatar md"):"")+
-    (r?'<div class="rolename">'+esc(r.name)+'</div><p class="sub">'+esc(r.desc)+'</p>'+
-      (V.myRole!=="enqueteur"?'<p class="sub"><b>'+(V.myPowerUsed?"Pouvoir déjà utilisé.":"Pouvoir disponible : à votre tour, avant votre question.")+'</b></p>':"")
-     :'<p class="sub">Tiré au lancement de la partie.</p>')+
-    '<div class="comp-line">'+V.roleComp.map(function(x){return '<span class="tag">'+esc(ROLES[x].name)+'</span>';}).join("")+'</div>'+
+    (V.currentEvent?'<div class="rolename">Le '+esc(EVENTS[V.currentEvent.type].name)+'</div><p class="sub">'+esc(EVENTS[V.currentEvent.type].desc)+'</p>'
+      :'<p class="sub">Un événement est tiré au début de chaque manche et tombe sur un joueur au hasard : fouineur, voleur ou mélangeur. Le fouineur ne peut jamais tomber deux fois sur le même joueur.</p>')+
+    '<div class="comp-line"><span class="tag">Restant dans le paquet</span>'+
+    ["fouineur","voleur","melangeur"].map(function(t){
+      return '<span class="tag">'+esc(EVENTS[t].name)+' × '+(V.eventRemaining[t]||0)+'</span>';}).join("")+'</div>'+
+    (history?'<div style="height:10px"></div>'+history:"")+
     declareBtn;
   var db=$("declareBtn");
   if(db)db.addEventListener("click",openDeclareModal);
@@ -1311,8 +1360,84 @@ function pickCardButtons(cat,attr,selected){
       (disabled?"disabled":"")+'>'+esc(o.name)+(st==="hot"?" <small>introuvable</small>":"")+'</button>';
   }).join("");
 }
+function renderEventPanel(box,me){
+  var ev=V.currentEvent,info=EVENTS[ev.type];
+  var holder=null;V.players.forEach(function(p){if(p.id===ev.pid)holder=p;});
+  if(!holder){box.innerHTML="";return;}
+  if(holder.id!==V.myId){
+    box.innerHTML='<div class="panel"><h3>'+avatarSvg(holder.avatarId,"avatar sm")+' Événement spécial : '+esc(holder.name)+' est le '+esc(info.name)+'</h3>'+
+      '<p class="sub">'+esc(info.desc)+' Les questions de la manche '+ev.manche+' commenceront juste après.</p>'+
+      (role==="host"?'<button class="btn small" id="skipEventBtn" type="button">Hôte : passer cet événement</button>':"")+'</div>';
+    var sk=$("skipEventBtn");if(sk)sk.addEventListener("click",function(){sendAction({kind:"skipEvent"});});
+    return;
+  }
+  var key=ev.manche+":"+ev.type+":"+ev.pid;
+  if(ui.evKey!==key){ui.evKey=key;ui.ev={target:null,ownCard:null,a:null,b:null};}
+  var others=V.players.filter(function(p){return p.id!==V.myId;});
+  var body="",ready=false,summary="";
+  function playerPicks(attr,selected,list){
+    return list.map(function(p){
+      return '<button type="button" class="pick'+(selected===p.id?" on":"")+'" data-'+attr+'="'+p.id+'">'+
+        avatarSvg(p.avatarId,"avatar xs")+' '+esc(p.name)+' <small>'+plural(p.handCount,"carte")+'</small></button>';
+    }).join("");
+  }
+  if(ev.type==="fouineur"){
+    body='<div class="pick-label">Voir toutes les cartes de qui ?</div><div class="pick-grid">'+
+      playerPicks("evtarget",ui.ev.target,others)+'</div>';
+    ready=!!ui.ev.target;
+    var t=null;others.forEach(function(p){if(p.id===ui.ev.target)t=p;});
+    summary=ready?"Vous verrez en secret toutes les cartes de "+t.name+".":"Choisissez le joueur à fouiner.";
+  }else if(ev.type==="voleur"){
+    body='<div class="pick-label">Remplacer une carte avec qui ?</div><div class="pick-grid">'+
+      playerPicks("evtarget",ui.ev.target,others.filter(function(p){return p.handCount>0;}))+'</div>'+
+      '<div class="pick-label">Quelle carte donnez-vous en échange ?</div><div class="pick-grid">'+
+      V.myHand.map(function(cid){
+        return '<button type="button" class="pick'+(ui.ev.ownCard===cid?" on":"")+'" data-evown="'+cid+'">'+
+          esc(cardName(cid))+' <small>'+esc(CATS[cardCat(cid)].one)+'</small></button>';
+      }).join("")+'</div>';
+    ready=!!ui.ev.target&&!!ui.ev.ownCard;
+    var v=null;others.forEach(function(p){if(p.id===ui.ev.target)v=p;});
+    summary=ready?"Vous donnerez « "+cardName(ui.ev.ownCard)+" » à "+v.name+" et recevrez une de ses cartes au hasard."
+      :"Choisissez un joueur et la carte que vous lui donnez.";
+  }else if(ev.type==="melangeur"){
+    var pool=V.players.length>2?others:V.players;
+    body='<div class="pick-label">Mélanger les cartes de quels deux joueurs ? (sans les voir)</div><div class="pick-grid">'+
+      pool.map(function(p){
+        var on=(ui.ev.a===p.id||ui.ev.b===p.id);
+        return '<button type="button" class="pick'+(on?" on":"")+'" data-evmix="'+p.id+'">'+
+          avatarSvg(p.avatarId,"avatar xs")+' '+esc(p.name)+(p.id===V.myId?" (vous)":"")+
+          ' <small>'+plural(p.handCount,"carte")+'</small></button>';
+      }).join("")+'</div>';
+    ready=!!ui.ev.a&&!!ui.ev.b;
+    var A=null,B=null;V.players.forEach(function(p){if(p.id===ui.ev.a)A=p;if(p.id===ui.ev.b)B=p;});
+    summary=ready?(V.players.length>2?"Les cartes de "+A.name+" et de "+B.name+" seront mélangées entre eux, sans que vous les voyiez."
+      :"Vos cartes et celles de "+(A.id===V.myId?B.name:A.name)+" seront mélangées ; vous ne verrez que votre nouvelle main.")
+      :"Choisissez deux joueurs dont les cartes seront mélangées.";
+  }
+  box.innerHTML='<div class="panel"><div class="power-box" style="margin-bottom:0"><b>Événement spécial : vous êtes le '+esc(info.name)+' de la manche '+ev.manche+'.</b>'+
+    '<p>'+esc(info.desc)+'</p>'+body+
+    '<div class="ask-row"><span class="summary">'+esc(summary)+'</span>'+
+    '<button class="btn" id="evDeclineBtn" type="button">Renoncer</button>'+
+    '<button class="btn primary" id="evConfirmBtn" type="button" '+(ready?"":"disabled")+'>Agir en '+esc(info.name)+'</button></div></div></div>';
+  bindAll("[data-evtarget]",function(el){ui.ev.target=el.getAttribute("data-evtarget");renderTurnPanel(me);});
+  bindAll("[data-evown]",function(el){ui.ev.ownCard=el.getAttribute("data-evown");renderTurnPanel(me);});
+  bindAll("[data-evmix]",function(el){
+    var id=el.getAttribute("data-evmix");
+    if(ui.ev.a===id)ui.ev.a=null;
+    else if(ui.ev.b===id)ui.ev.b=null;
+    else if(!ui.ev.a)ui.ev.a=id;
+    else if(!ui.ev.b)ui.ev.b=id;
+    else ui.ev.b=id;
+    renderTurnPanel(me);
+  });
+  $("evDeclineBtn").addEventListener("click",function(){sendAction({kind:"event",decline:true});});
+  $("evConfirmBtn").addEventListener("click",function(){
+    sendAction({kind:"event",targetId:ui.ev.target,ownCard:ui.ev.ownCard,targetA:ui.ev.a,targetB:ui.ev.b});
+  });
+}
 function renderTurnPanel(me){
   var box=$("turnPanel");
+  if(V.phase==="event"){renderEventPanel(box,me);return;}
   if(V.phase==="accusation"){renderAccusation(box,me);return;}
   if(V.phase==="ended"){renderEnded(box,me);return;}
   var cp=V.players[V.turnIdx],myTurn=cp.id===V.myId;
@@ -1324,12 +1449,6 @@ function renderTurnPanel(me){
     var sk=$("skipBtn");if(sk)sk.addEventListener("click",function(){sendAction({kind:"skipTurn"});});
     return;
   }
-  var powerBox="";
-  if(V.myRole&&V.myRole!=="enqueteur"&&!V.myPowerUsed){
-    powerBox='<div class="power-box"><b>Votre pouvoir de '+esc(ROLES[V.myRole].name)+' est disponible.</b>'+
-      '<p>'+esc(ROLES[V.myRole].desc)+' L\'utiliser vous démasque devant toute la table.</p>'+
-      '<button class="btn gold" id="powerBtn" type="button">Utiliser mon pouvoir</button></div>';
-  }
   var types=[
     {id:"verify",t:"Vérifier une carte",d:"Cette carte est-elle dans une main ? Oui : innocente. Non : introuvable, donc sous scellé ou au dossier."},
     {id:"player",t:"Interroger un joueur",d:"Combien de cartes d'une catégorie détient-il ? Utile pour recouper les mains et débusquer les bluffs."},
@@ -1337,7 +1456,6 @@ function renderTurnPanel(me){
   ];
   var html='<div class="panel"><h3>À vous de poser une question</h3>'+
     '<p class="sub">Une seule question, réponse publique et toujours vraie. Choisissez-la pour faire chuter les combinaisons — pas au hasard.</p>'+
-    powerBox+
     '<div class="qtypes">'+types.map(function(t){
       return '<button type="button" class="qtype'+(ui.qtype===t.id?" on":"")+'" data-qtype="'+t.id+'"><b>'+t.t+'</b><span>'+t.d+'</span></button>';
     }).join("")+'</div><div id="qPickers"></div>'+
@@ -1346,7 +1464,6 @@ function renderTurnPanel(me){
   box.innerHTML=html;
   renderQPickers();
   bindAll("[data-qtype]",function(el){ui.qtype=el.getAttribute("data-qtype");renderTurnPanel(me);});
-  var pb=$("powerBtn");if(pb)pb.addEventListener("click",openPowerModal);
   $("askBtn").addEventListener("click",function(){
     if(ui.qtype==="verify"&&ui.card)sendAction({kind:"question",qtype:"verify",card:ui.card});
     else if(ui.qtype==="player"&&ui.target)sendAction({kind:"question",qtype:"player",targetId:ui.target,cat:ui.cat});
@@ -1433,8 +1550,10 @@ function renderEnded(box,me){
   var rows=V.players.slice().sort(function(a,b){return b.score-a.score;}).map(function(p){
     function mark(cat){var ok=p.accusation&&p.accusation[cat]===sol[cat];
       return esc(cardName(cat+":"+p.accusation[cat]))+(ok?" ✓":" ✗");}
+    var evs=(V.eventHistory||[]).filter(function(ev){return ev.pid===p.id;})
+      .map(function(ev){return EVENTS[ev.type].name+" (manche "+ev.manche+")";}).join(", ");
     return '<tr><td>'+avatarSvg(p.avatarId,"avatar sm")+' <b>'+esc(p.name)+'</b>'+(p.id===V.myId?" (vous)":"")+
-      '<br><small>'+esc(ROLES[p.role].name)+(p.powerUsed?", pouvoir utilisé":"")+'</small></td>'+
+      '<br><small>'+esc(evs||"aucun événement")+'</small></td>'+
       '<td>'+mark("s")+'<br>'+mark("w")+'<br>'+mark("r")+'</td>'+
       '<td><b>'+p.score+"/3</b></td>"+
       '<td><small>'+(p.hand.length?p.hand.map(function(c){return esc(cardName(c));}).join(", "):"main vide")+'</small></td></tr>';
@@ -1458,54 +1577,10 @@ function renderEnded(box,me){
   var rb=$("restartBtn");if(rb)rb.addEventListener("click",function(){sendAction({kind:"restart"});});
 }
 
-/* ================= Modales : pouvoir + déclaration ================= */
+/* ================= Modale : déclaration ================= */
 var modalState={};
 function openModal(html){$("modalBox").innerHTML=html;$("overlay").classList.add("show");}
 function closeModal(){$("overlay").classList.remove("show");}
-function openPowerModal(){
-  modalState={target:null,cat:"s"};
-  var r=ROLES[V.myRole];
-  var body="";
-  if(V.myRole==="fouineur"||V.myRole==="voleur"){
-    var targets=V.players.filter(function(p){return p.id!==V.myId&&(V.myRole!=="voleur"||p.handCount>0);});
-    body='<div class="pick-label">'+(V.myRole==="fouineur"?"Fouiner chez qui ?":"Voler qui ?")+'</div><div class="pick-grid">'+
-      targets.map(function(p){return '<button type="button" class="pick" data-ptarget="'+p.id+'">'+esc(p.name)+
-        ' <small>'+plural(p.handCount,"carte")+'</small></button>';}).join("")+'</div>';
-    if(V.myRole==="fouineur"){
-      body+='<div class="pick-label">Chercher une carte de quelle catégorie ?</div><div class="pick-grid">'+
-        ["s","w","r"].map(function(cat){return '<button type="button" class="pick'+(cat==="s"?" on":"")+'" data-pcat="'+cat+'">'+CATS[cat].label+'</button>';}).join("")+'</div>';
-    }
-    if(!targets.length)body='<p class="sub">Aucune cible possible pour le moment.</p>';
-  }else if(V.myRole==="melangeur"){
-    body='<p class="sub">Toutes les mains seront mélangées et redistribuées, à taille égale. '+
-      'Les cartes vues restent innocentes, mais plus personne ne saura qui détient quoi — vous compris.</p>';
-  }
-  openModal("<h2>Pouvoir de "+esc(r.name)+"</h2><p class=\"sub\">"+esc(r.desc)+
-    " L'utiliser vous démasque, et c'est une fois par partie.</p>"+body+
-    '<div class="row" style="margin-top:16px"><button class="btn onpanel" id="modalCancel" type="button">Pas encore</button>'+
-    '<button class="btn primary" id="modalConfirm" type="button">Utiliser le pouvoir</button></div>');
-  bindAll("[data-ptarget]",function(el){
-    modalState.target=el.getAttribute("data-ptarget");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-ptarget]"),function(b){
-      b.classList.toggle("on",b.getAttribute("data-ptarget")===modalState.target);});
-    refreshPowerConfirm();
-  });
-  bindAll("[data-pcat]",function(el){
-    modalState.cat=el.getAttribute("data-pcat");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pcat]"),function(b){
-      b.classList.toggle("on",b.getAttribute("data-pcat")===modalState.cat);});
-  });
-  $("modalCancel").addEventListener("click",closeModal);
-  $("modalConfirm").addEventListener("click",function(){
-    sendAction({kind:"power",targetId:modalState.target,cat:modalState.cat});
-    closeModal();
-  });
-  refreshPowerConfirm();
-}
-function refreshPowerConfirm(){
-  var btn=$("modalConfirm");if(!btn)return;
-  btn.disabled=(V.myRole==="fouineur"||V.myRole==="voleur")&&!modalState.target;
-}
 function openDeclareModal(){
   modalState={card:null};
   openModal("<h2>Déclarer une carte innocente</h2>"+
