@@ -138,12 +138,6 @@
   .panel.light{background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--ink);border-color:#c9b586}
   .panel.light h3{color:var(--wine)}
   .panel.light .sub{color:#6d5c40}
-  .qtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
-  @media(max-width:640px){.qtypes{grid-template-columns:1fr}}
-  .qtype{text-align:left;background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:12px;color:var(--cream);padding:11px 12px}
-  .qtype b{display:block;font-size:.98rem;margin-bottom:3px}
-  .qtype span{color:var(--muted);font-size:.83rem;line-height:1.4;display:block}
-  .qtype.on{border-color:var(--gold2);background:rgba(201,164,92,.18)}
   .pick-label{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:14px 0 7px}
   .pick-grid{display:flex;flex-wrap:wrap;gap:8px}
   .pick{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);border-radius:999px;padding:.45rem .9rem;font-weight:600}
@@ -156,7 +150,7 @@
   .power-box b{color:var(--gold2)}
   .power-box p{margin:4px 0 10px;color:#dfe6d4;font-size:.92rem;line-height:1.5}
   /* deduction board */
-  .board-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .board-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:700px){.board-cols{grid-template-columns:1fr}}
   .board-col h4{margin:0 0 8px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
   .board-col h4 span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:600}
@@ -168,8 +162,6 @@
   .dcard.elim .nm{text-decoration:line-through}
   .dcard.elim .st{color:#0f2417;background:var(--ok);border-color:var(--ok)}
   .dcard.mine .st{color:#33270e;background:var(--gold2);border-color:var(--gold2)}
-  .dcard.hot{border-color:rgba(194,85,106,.7);background:rgba(122,31,43,.3)}
-  .dcard.hot .st{color:#fff;background:var(--wine2);border-color:var(--wine2)}
   .dcard .decl{color:var(--gold2);font-size:.75rem;font-weight:700}
   .combos{margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.5}
   .combos b{color:var(--gold2)}
@@ -189,11 +181,24 @@
   .drawer-body{display:none;padding:2px 16px 18px}
   .secret-drawer.open .drawer-body{display:block}
   .drawer-body .hint{margin:0 0 10px}
-  .hand-cards{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  .gcard{flex:none;width:148px;min-height:172px;scroll-snap-align:start;border-radius:12px;padding:11px 10px;background:linear-gradient(170deg,#fffaf0,#eadfc2);color:var(--ink);border:1.5px solid #c9b586;box-shadow:0 8px 18px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:7px}
+  .hand-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;padding:4px 2px 10px;max-height:56vh;overflow-y:auto;overflow-x:hidden}
+  .gcard{width:auto;min-width:0;min-height:172px;border-radius:12px;padding:11px 10px;background:linear-gradient(170deg,#fffaf0,#eadfc2);color:var(--ink);border:1.5px solid #c9b586;box-shadow:0 8px 18px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:7px}
   .gcard .avatar{width:100%;height:74px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,.25)}
-  .reveal-cards{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-  .reveal-cards .gcard{width:128px;min-height:150px}
+  .reveal-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:12px 0}
+  .reveal-cards .gcard{width:auto;min-height:150px}
+  .gcard.knife{border-color:#9c2b3a;background:linear-gradient(170deg,#fff3f0,#f3d9d2)}
+  .gcard.knife .kind{color:#9c2b3a}
+  .discuss-timer{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2.6rem,9vw,4rem);line-height:1;color:var(--gold2);text-align:center;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .discuss-timer.urgent{color:#f0a3ae}
+  .timer-track{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0 6px}
+  .timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .3s linear}
+  .timer-fill.urgent{background:linear-gradient(90deg,var(--wine2),#e08a8a)}
+  .timer-meta{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:12px;font-variant-numeric:tabular-nums}
+  .knife-note{background:rgba(122,31,43,.35);border:1px solid rgba(194,85,106,.55);border-radius:12px;padding:10px 13px;line-height:1.5;margin:12px 0}
+  .knife-note b{color:#f3c1cb}
+  .action-list{max-height:56vh;overflow:auto;margin:10px 0}
+  .action-item{background:rgba(42,33,24,.06);border:1px solid #d8c69a;border-radius:10px;padding:9px 12px;margin-bottom:8px;line-height:1.5;font-size:.94rem}
+  .action-item .when{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a6d35;margin-bottom:2px}
   /* discussion au centre, journal replié */
   .discuss-panel h3{font-size:1.35rem}
   #chatList{max-height:320px;overflow:auto;padding-right:2px}
@@ -230,7 +235,7 @@
   .myrole .rolename{font-family:"Playfair Display",serif;font-size:1.35rem;font-weight:900;color:var(--gold2)}
   .comp-line{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   /* accusation / end */
-  .accuse-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .accuse-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:700px){.accuse-cols{grid-template-columns:1fr}}
   .score-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
   .score-table th,.score-table td{text-align:left;padding:8px 9px;border-bottom:1px solid rgba(42,33,24,.18);vertical-align:top}
@@ -326,7 +331,7 @@
 </div>
 <div class="wrap">
   <header class="top">
-    <div class="brand">Meurtre au Manoir<small>3 manches · 9 questions · 2 à 8 joueurs</small></div>
+    <div class="brand">Meurtre au Manoir<small>3 manches · discussions de 2 minutes · 2 à 8 joueurs</small></div>
     <div class="spacer"></div>
     <div class="codechip hidden" id="codeChip"><span>Salon</span><b id="codeChipVal"></b>
       <button class="btn small" id="copyCodeBtn" type="button">Copier</button></div>
@@ -337,31 +342,32 @@
   <section id="screen-home">
     <div class="hero">
       <div>
-        <h1>Trois manches. Neuf questions. <em>Un coupable : l'un de vous.</em></h1>
-        <p class="lead">Pas de dés, pas de plateau, pas de personnages inventés : <b>les suspects, ce sont les joueurs</b>, avec leur pseudo. Un joueur coupable, une arme, une pièce — trois cartes sous scellé, les autres réparties entre les joueurs et un dossier secret. À chaque manche, trois questions publiques, un indice d'expertise, et un événement spécial secret qui tombe sur un joueur : fouineur, voleur ou mélangeur, dans un ordre tiré au hasard à chaque partie. Discutez, bluffez, puis accusez.</p>
+        <h1>Trois manches. Trois discussions. <em>Un assassin : l'un de vous.</em></h1>
+        <p class="lead">Pas de dés, pas de plateau, pas de personnages inventés : <b>les suspects, ce sont les joueurs</b>, avec leur pseudo. Au début de la partie, un <b>assassin est désigné en secret</b> et reçoit <b>le couteau, la seule arme du crime</b> — les autres objets sont innocents. Le couteau peut ensuite être volé ou mélangé et changer de main, mais <b>l'assassin reste celui désigné au départ</b>, même s'il ne l'a plus dans son inventaire. À chaque manche : une expertise, un événement spécial secret (fouineur, voleur ou mélangeur, ordre tiré au hasard), puis <b>2 minutes de discussion</b> avec le temps qui s'écoule à l'écran. Bluffez, puis accusez.</p>
         <div class="suspect-strip" id="suspectStrip"></div>
         <div class="role-strip">
           <div class="role-card"><span class="cap">Événement spécial secret · 1 fois par partie</span><h3>Le Fouineur</h3>
             <p>Sur son écran secret, il choisit un joueur et voit <b>toutes ses cartes</b>. Les autres voient seulement « Discutez ».</p></div>
           <div class="role-card"><span class="cap">Événement spécial secret · 1 fois par partie</span><h3>Le Voleur</h3>
-            <p>Il remplace une de ses cartes par celle d'un autre joueur : il choisit la carte qu'il donne et reçoit une carte au hasard de sa cible. Chacun découvre ce qu'il a reçu, la table ne voit rien.</p></div>
+            <p>Il remplace une de ses cartes par celle d'un autre joueur : il choisit la carte qu'il donne et reçoit une carte au hasard de sa cible — <b>le couteau peut ainsi changer de main</b>. Chacun découvre ce qu'il a reçu, la table ne voit rien.</p></div>
           <div class="role-card"><span class="cap">Événement spécial secret · 1 fois par partie</span><h3>Le Mélangeur</h3>
-            <p>Il choisit deux joueurs et mélange leurs cartes entre eux, <b>sans voir leurs cartes</b>. Leurs mains sont redistribuées à taille égale.</p></div>
+            <p>Il choisit deux joueurs et mélange leurs cartes entre eux, <b>sans voir leurs cartes</b> — le couteau peut passer d'un inventaire à l'autre. Leurs mains sont redistribuées à taille égale.</p></div>
         </div>
         <details class="rules">
           <summary>Comment jouer</summary>
           <ul>
-            <li><b>But :</b> trouver quel <b>joueur</b> est le coupable, avec quelle arme, dans quelle pièce. À la fin, chacun accuse en secret : 1 point par élément juste, le meilleur score gagne.</li>
-            <li><b>Cartes :</b> une carte par joueur (à son pseudo), 6 armes, 6 pièces. Trois cartes sous scellé (la solution), trois au <b>dossier</b> secret, le reste distribué. Si vous avez la carte d'un joueur, ce joueur est innocent — et vous seul le savez.</li>
-            <li><b>Vos cartes secrètes :</b> elles s'affichent une fois sur votre écran, puis se rangent dans le <b>tiroir en bas de l'écran</b>. Touchez-le ou glissez vers le haut pour les revoir, refermez-le pour discuter sans rien montrer. Rien de secret ne reste affiché en permanence.</li>
-            <li><b>Manches :</b> 3 manches de 3 questions. Au début de chaque manche, l'expertise innocente publiquement des cartes d'une catégorie.</li>
-            <li><b>Questions :</b> à votre tour, posez-en une, la réponse est publique et toujours vraie : <i>vérifier une carte</i> (est-elle dans une main ?), <i>interroger un joueur</i> (combien de cartes d'une catégorie détient-il ?), ou <i>sonder le dossier</i> (combien de cartes d'une catégorie y dorment ?).</li>
-            <li><b>Ce qu'on sait :</b> le tableau se déplie quand vous voulez. Barré = hors de cause, c'est sûr. Non barré = encore possible. « Introuvable » = personne ne l'a dans sa main : c'est peut-être la réponse, ou elle est cachée au dossier.</li>
-            <li><b>Événements spéciaux secrets :</b> un fouineur, un voleur et un mélangeur par partie, <b>dans un ordre tiré au hasard à chaque partie</b> (par exemple mélangeur, puis voleur, puis fouineur à la dernière manche). Au début de chaque manche, l'événement tombe sur un joueur désigné au hasard : il agit sur un <b>écran secret dédié</b>, pendant que les autres voient seulement « Discutez » — ni qui agit, ni quel événement. <b>Le coupable peut aussi recevoir un événement : même chance que les autres, ni plus ni moins.</b></li>
-            <li><b>Le fouineur</b> voit toutes les cartes d'un joueur de son choix, en secret. <b>Le voleur</b> remplace une de ses cartes par une carte au hasard d'un autre joueur. <b>Le mélangeur</b> mélange les cartes de deux joueurs entre eux sans les voir.</li>
-            <li><b>Question de discussion :</b> entre deux événements, une question est posée à toute la table — par exemple « Qui pourrait cacher l'arme du crime dans une chaussure ? » Chacun désigne un joueur, les réponses sont révélées, puis on débat.</li>
+            <li><b>But :</b> trouver quel <b>joueur</b> est l'assassin désigné au départ, et dans quelle pièce le crime a eu lieu. L'arme est connue : <b>le couteau, la seule arme du crime</b>. À la fin, chacun accuse en secret : 1 point pour l'assassin, 1 point pour la pièce.</li>
+            <li><b>Le couteau :</b> au début de la partie, l'assassin désigné reçoit le couteau dans son inventaire, et lui seul le sait. Les autres objets (montre, clé, lettre…) sont innocents. Le couteau peut ensuite être <b>volé, mélangé, fouiné</b> et passer de main en main : <b>le posséder ne fait pas de vous l'assassin</b>, et <b>l'assassin reste celui désigné au départ même s'il ne possède plus le couteau</b>.</li>
+            <li><b>Cartes et inventaire :</b> une carte par joueur (à son pseudo), 6 objets dont le couteau, 6 pièces. La carte de l'assassin et celle de la pièce du crime sont sous scellé, trois cartes dorment au dossier secret, le reste est distribué — plus le couteau, remis à l'assassin. Si vous avez la carte d'un joueur, ce joueur est innocent, et vous seul le savez.</li>
+            <li><b>Vos cartes secrètes :</b> elles s'affichent une fois sur votre écran ; <b>le premier événement attend que vous les ayez rangées</b> — il ne démarre que lorsque chaque joueur a confirmé. Ensuite, vos cartes vivent dans le <b>tiroir en bas de l'écran</b>, qui les montre toutes sans coupe : touchez-le ou glissez vers le haut pour les revoir, refermez-le pour discuter sans rien montrer.</li>
+            <li><b>Manches et discussion :</b> 3 manches. Au début de chacune, l'expertise innocente publiquement des cartes, puis un événement spécial secret a lieu. Ensuite, <b>2 minutes de discussion</b> : le temps restant s'écoule à l'écran, on débat dans le chat ou à voix haute. Si tout le monde est prêt avant la fin, la discussion peut se terminer plus tôt.</li>
+            <li><b>Actions qui vous concernent :</b> pendant la discussion (et à tout moment), le bouton « Actions qui me concernent » ouvre votre journal privé : tout ce qui vous est arrivé — fouille de vos cartes, échange subi, mélange, couteau reçu ou perdu, déclarations à votre sujet… Personne d'autre ne le voit.</li>
+            <li><b>Ce qu'on sait :</b> le tableau se déplie quand vous voulez. Barré = hors de cause, c'est sûr. Non barré = encore possible. Il se met à jour avec les expertises et ce que vous avez vu.</li>
+            <li><b>Événements spéciaux secrets :</b> un fouineur, un voleur et un mélangeur par partie, <b>dans un ordre tiré au hasard à chaque partie</b>. À chaque manche, l'événement tombe sur un joueur désigné au hasard : il agit sur un <b>écran secret dédié</b>, pendant que les autres voient seulement « Discutez » — <b>ni qui agit, ni quel événement</b>. <b>L'assassin peut aussi recevoir un événement : même chance que les autres, ni plus ni moins.</b></li>
+            <li><b>Le fouineur</b> voit toutes les cartes d'un joueur de son choix, en secret — y compris le couteau s'il est là. <b>Le voleur</b> remplace une de ses cartes par une carte au hasard d'un autre joueur. <b>Le mélangeur</b> mélange les cartes de deux joueurs entre eux sans les voir.</li>
+            <li><b>Question de discussion :</b> entre deux événements, une question est posée à toute la table — par exemple « Qui pourrait cacher le couteau dans une chaussure ? » Chacun désigne un joueur, les réponses sont révélées, puis on débat.</li>
             <li><b>Journal d'action :</b> à la dernière manche, un joueur tiré au hasard peut consulter en secret le journal d'action d'une personne de son choix : a-t-elle fouiné, volé, mélangé… ou rien du tout ?</li>
-            <li><b>Déclarations :</b> une fois par manche, déclarez publiquement quelqu'un hors de cause. Vrai ou bluff : à la table de juger.</li>
+            <li><b>Déclarations :</b> une fois par manche, déclarez publiquement un joueur ou une pièce hors de cause. Vrai ou bluff : à la table de juger.</li>
             <li><b>En ligne :</b> l'hôte crée un salon et partage le code ; les invités rejoignent avec ce code, en ligne. L'hôte doit rester connecté pendant toute la partie.</li>
           </ul>
         </details>
@@ -396,7 +402,7 @@
         <div class="avatar-grid" id="avatarGrid"></div>
         <h3 class="sec">Les événements spéciaux</h3>
         <p class="hint" id="lobbyRoles"></p>
-        <p class="hint">Un fouineur, un voleur, un mélangeur : leur ordre est tiré au hasard à chaque partie et reste secret. Chaque événement tombe sur un joueur au hasard — le coupable aussi, avec la même chance que les autres — qui agit sur un écran secret pendant que les autres discutent.</p>
+        <p class="hint">Un fouineur, un voleur, un mélangeur : leur ordre est tiré au hasard à chaque partie et reste secret. Chaque événement tombe sur un joueur au hasard — l'assassin aussi, avec la même chance que les autres — qui agit sur un écran secret pendant que les autres discutent.</p>
       </div>
       <div class="card">
         <h2>Code du salon</h2>
@@ -425,7 +431,7 @@
       <span class="where" id="statusWhere"></span>
       <span class="turnwho" id="statusTurn"></span>
       <span class="spacer"></span>
-      <span class="qdots" id="qDots" aria-label="Progression des questions"></span>
+      <span class="qdots" id="qDots" aria-label="Progression des manches"></span>
     </div>
     <div class="clue-banner hidden" id="clueBanner"></div>
     <div class="clue-banner hidden" id="debateBanner" style="background:linear-gradient(180deg,rgba(201,164,92,.28),rgba(201,164,92,.14));border-color:rgba(230,201,138,.55)"></div>
@@ -447,7 +453,7 @@
           </form>
         </div>
         <details class="panel journal">
-          <summary>Journal — questions et réponses publiques</summary>
+          <summary>Journal — événements publics</summary>
           <div id="pane-log"></div>
         </details>
       </div>
@@ -460,8 +466,9 @@
         <span class="peek-chev" aria-hidden="true">⌃</span>
       </button>
       <div class="drawer-body">
-        <p class="hint">Glissez les cartes de côté pour les faire défiler. Elles sont innocentes : si vous avez la carte d'un joueur, ce joueur n'est pas le coupable. Refermez le tiroir pour discuter sans les montrer.</p>
+        <p class="hint">Toutes vos cartes sont là, sans coupe. Une carte joueur ou pièce dans votre main est hors de cause ; parmi les objets, seul le couteau est l'arme du crime — et le posséder ne fait pas de vous l'assassin désigné. Refermez le tiroir pour discuter sans les montrer.</p>
         <div class="hand-cards" id="handCards"></div>
+        <button class="btn gold js-my-actions" type="button" style="margin-top:6px">Actions qui me concernent</button>
       </div>
     </div>
   </section>
@@ -476,12 +483,12 @@
 /* Les suspects sont les joueurs eux-mêmes : une carte « joueur » par pseudo,
    générée à partir de la liste des joueurs (voir catList / cardObj). */
 var WEAPONS=[
- {id:"chandelier",name:"Chandelier",   desc:"Lourd, en argent massif"},
- {id:"dague",     name:"Dague",        desc:"Lame courte, silencieuse"},
- {id:"revolver",  name:"Revolver",     desc:"Un bruit sec, entendu de loin"},
- {id:"corde",     name:"Corde",        desc:"Silencieuse, sans trace"},
- {id:"cle",       name:"Clé anglaise", desc:"Outil d'atelier, bien lourd"},
- {id:"poison",    name:"Poison",       desc:"Quelques gouttes suffisent"}
+ {id:"couteau", name:"Couteau",        desc:"L'arme du crime, remise à l'assassin désigné au début de la partie"},
+ {id:"montre",  name:"Montre en or",   desc:"Objet innocent, arrêtée à l'heure du crime"},
+ {id:"cle",     name:"Clé du manoir",  desc:"Objet innocent, elle ouvre presque tout"},
+ {id:"lettre",  name:"Lettre cachetée",desc:"Objet innocent, jamais ouverte"},
+ {id:"parfum",  name:"Flacon de parfum",desc:"Objet innocent, entêtant"},
+ {id:"gant",    name:"Gant de cuir",   desc:"Objet innocent, sans son jumeau"}
 ];
 var ROOMS=[
  {id:"cuisine",   name:"Cuisine",      desc:"Rez-de-chaussée, côté office"},
@@ -492,7 +499,7 @@ var ROOMS=[
  {id:"petitsalon",name:"Petit Salon",  desc:"À l'étage, fauteuils profonds"}
 ];
 var CATS={s:{label:"Joueurs",one:"joueur"},
-          w:{label:"Armes",one:"arme",list:WEAPONS},
+          w:{label:"Objets",one:"objet",list:WEAPONS},
           r:{label:"Pièces",one:"pièce",list:ROOMS}};
 function knownPlayers(){return (typeof G!=="undefined"&&G&&G.players)?G.players:((typeof V!=="undefined"&&V&&V.players)?V.players:[]);}
 function initials(name){return String(name||"?").trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("")||"?";}
@@ -503,9 +510,9 @@ function catList(cat){
   return CATS[cat].list;
 }
 var EVENTS={
- fouineur:{name:"Fouineur",desc:"Choisissez un joueur : vous voyez en secret toutes ses cartes. Les autres voient seulement « Discutez »."},
- voleur:{name:"Voleur",desc:"Remplacez une de vos cartes par celle d'un autre joueur : vous choisissez la carte que vous donnez, vous recevez une carte au hasard de votre cible. La table ne voit rien."},
- melangeur:{name:"Mélangeur",desc:"Choisissez deux joueurs : leurs cartes sont mélangées entre eux et redistribuées à taille égale, sans que vous voyiez leurs cartes."}
+ fouineur:{name:"Fouineur",desc:"Choisissez un joueur : vous voyez en secret toutes ses cartes, y compris le couteau s'il est dans son inventaire. Les autres voient seulement « Discutez »."},
+ voleur:{name:"Voleur",desc:"Remplacez une de vos cartes par celle d'un autre joueur : vous choisissez la carte que vous donnez, vous recevez une carte au hasard de votre cible — le couteau peut ainsi changer de main, sans changer l'assassin désigné. La table ne voit rien."},
+ melangeur:{name:"Mélangeur",desc:"Choisissez deux joueurs : leurs cartes sont mélangées entre eux et redistribuées à taille égale, sans que vous voyiez leurs cartes. Le couteau peut passer d'un inventaire à l'autre ; l'assassin désigné, lui, ne change pas."}
 };
 /* un de chaque, ordre tiré au hasard à chaque partie (ex. mélangeur, voleur, fouineur) */
 function eventDeckComp(){return shuffle(["fouineur","voleur","melangeur"]);}
@@ -536,9 +543,10 @@ var G=null, V=null;
 var pidCounter=0, botCounter=0, noticeSeq=0, lastNoticeId=0, botTimer=null;
 
 function newGameState(){
-  return {phase:"lobby",players:[],solution:null,reserve:[],reserveKnown:{},
-    manche:0,q:0,turnIdx:0,clueOrder:[],clues:[],publicElim:[],introuvable:[],
-    declarations:[],log:[],chat:[],notices:{},winners:[],
+  return {phase:"lobby",players:[],solution:null,reserve:[],
+    manche:0,clueOrder:[],clues:[],publicElim:[],
+    declarations:[],log:[],chat:[],notices:{},winners:[],personal:{},
+    discussionEndsAt:null,discussionReady:{},
     eventDeck:[],currentEvent:null,eventHistory:[],debate:null,lastDebate:null,debateOrder:[],currentJournal:null,journalDone:false};
 }
 function playerById(id){if(!G)return null;for(var i=0;i<G.players.length;i++)if(G.players[i].id===id)return G.players[i];return null;}
@@ -547,7 +555,7 @@ function notify(pid,text){if(!G.notices[pid])G.notices[pid]=[];G.notices[pid].pu
   if(G.notices[pid].length>6)G.notices[pid].shift();}
 function addPlayer(name,isBot){
   var p={id:"p"+(++pidCounter),name:name,isBot:!!isBot,connected:true,avatarId:freeAvatar(),wasFouineur:false,
-    hand:[],known:[],declared:false,accusation:null,score:null};
+    hand:[],known:[],declared:false,accusation:null,score:null,ackedHand:false};
   G.players.push(p);return p;
 }
 var BOT_NAMES=["Nora","Hugo","Inès","Paul","Jade","Louis","Emma"];
@@ -560,8 +568,13 @@ function addBot(){
 }
 function addKnown(p,cid){if(p.known.indexOf(cid)<0)p.known.push(cid);}
 function addPublicElim(cid){if(G.publicElim.indexOf(cid)<0)G.publicElim.push(cid);}
-function currentPlayer(){return G.players[G.turnIdx];}
-function questionsDone(){return (G.manche-1)*3+G.q;}
+/* journal privé : toutes les actions qui concernent un joueur, visible par lui seul */
+function recordAction(pid,text){
+  if(!G.personal)G.personal={};
+  if(!G.personal[pid])G.personal[pid]=[];
+  G.personal[pid].push({manche:G.manche||1,text:text});
+}
+function hasKnife(p){return p.hand.indexOf("w:couteau")>=0;}
 
 /* ================= Vues ================= */
 function eventRemainingCounts(){
@@ -572,10 +585,20 @@ function eventRemainingCounts(){
 function makeView(pid){
   var meP=playerById(pid);
   var ended=G.phase==="ended";
-  var v={phase:G.phase,manche:G.manche,q:G.q,turnIdx:G.turnIdx,myId:pid,code:roomCode,
-    clues:G.clues,publicElim:G.publicElim,introuvable:G.introuvable,reserveKnown:G.reserveKnown,
+  var humans=G.players.filter(function(p){return !p.isBot;});
+  var connectedHumans=humans.filter(function(p){return p.connected;});
+  var v={phase:G.phase,manche:G.manche,myId:pid,code:roomCode,
+    clues:G.clues,publicElim:G.publicElim,
     declarations:G.declarations.map(function(d){return{pid:d.pid,card:d.card,manche:d.manche};}),
     log:G.log,chat:G.chat,notices:G.notices[pid]||[],winners:G.winners,
+    myActions:(G.personal&&G.personal[pid])||[],
+    discussionEndsAt:G.discussionEndsAt||null,
+    discussionReadyCount:connectedHumans.filter(function(p){return G.discussionReady&&G.discussionReady[p.id];}).length,
+    discussionReadyTotal:connectedHumans.length,
+    myDiscussionReady:!!(G.discussionReady&&G.discussionReady[pid]),
+    ackCount:humans.filter(function(p){return p.ackedHand;}).length,
+    ackTotal:humans.length,
+    myAcked:meP?!!meP.ackedHand:false,
     /* secret : les autres ne savent ni qui agit, ni quel événement, ni l'ordre restant */
     currentEvent:G.currentEvent?(G.currentEvent.pid===pid||ended?G.currentEvent:{secret:true,manche:G.currentEvent.manche}):null,
     eventHistory:ended?G.eventHistory:G.eventHistory.filter(function(ev){return ev.pid===pid;}),
@@ -607,31 +630,56 @@ function sendAction(action){
 /* ================= Moteur (hôte) ================= */
 function startGame(){
   var n=G.players.length;if(n<2)return;
-  /* le coupable est l'un des joueurs, désigné par son pseudo */
-  G.solution={s:G.players[Math.floor(Math.random()*n)].id,
-              w:WEAPONS[Math.floor(Math.random()*6)].id,
+  /* l'assassin est désigné au début de la partie, et il le reste quoi qu'il arrive au couteau */
+  var assassin=G.players[Math.floor(Math.random()*n)];
+  G.solution={s:assassin.id,w:"couteau",
               r:ROOMS[Math.floor(Math.random()*6)].id};
+  /* cartes innocentes : joueurs innocents, objets autres que le couteau, pièces innocentes */
   var innocent=allCards().filter(function(c){return c.split(":")[1]!==G.solution[cardCat(c)];});
   shuffle(innocent);
-  var dealtCount=innocent.length-3; /* 3 cartes au dossier, le reste distribué */
-  var dealt=innocent.slice(0,dealtCount);
-  G.reserve=innocent.slice(dealtCount);
-  G.reserveKnown={};G.publicElim=[];G.introuvable=[];G.declarations=[];G.clues=[];G.winners=[];
-  G.log=[];G.notices={};
-  /* événements spéciaux secrets : un de chaque, ordre tiré au hasard à chaque partie */
+  var dealt=innocent.slice(0,innocent.length-3); /* 3 cartes au dossier, le reste distribué */
+  G.reserve=innocent.slice(innocent.length-3);
+  G.publicElim=[];G.declarations=[];G.clues=[];G.winners=[];
+  G.log=[];G.notices={};G.personal={};G.discussionEndsAt=null;G.discussionReady={};
   G.eventDeck=eventDeckComp();
   G.currentEvent=null;G.eventHistory=[];
   G.debate=null;G.lastDebate=null;G.debateOrder=shuffle(DEBATE_QUESTIONS.slice());
   G.currentJournal=null;G.journalDone=false;
   G.players.forEach(function(p){
     p.wasFouineur=false;p.hand=[];p.known=[];p.declared=false;
-    p.accusation=null;p.score=null;
+    p.accusation=null;p.score=null;p.ackedHand=!!p.isBot;
   });
-  dealt.forEach(function(c,i){var p=G.players[i%n];p.hand.push(c);addKnown(p,c);});
-  /* à 2 joueurs, une expertise « joueurs » donnerait le coupable : on expertise armes et pièces */
-  G.clueOrder=n===2?shuffle(["w","r",Math.random()<0.5?"w":"r"]):shuffle(["s","w","r"]);
-  G.manche=1;G.q=0;G.turnIdx=Math.floor(Math.random()*n);G.phase="playing";
-  log("Événements spéciaux secrets : un fouineur, un voleur, un mélangeur, dans un ordre tiré au hasard. À chaque manche, un joueur agit sur son écran secret pendant que les autres discutent.","sys");
+  /* tailles de main équilibrées couteau compris : le nombre de cartes ne désigne pas l'assassin */
+  var totalHands=dealt.length+1,base=Math.floor(totalHands/n),extra=totalHands%n;
+  var order=shuffle(G.players.map(function(p,i){return i;}));
+  var sizes=G.players.map(function(p,i){return base+(order.indexOf(i)<extra?1:0);});
+  var cursor=0;
+  G.players.forEach(function(p,i){
+    var quota=sizes[i]-(p.id===assassin.id?1:0);
+    for(var k=0;k<quota;k++){var c=dealt[cursor++];p.hand.push(c);addKnown(p,c);}
+  });
+  assassin.hand.push("w:couteau");addKnown(assassin,"w:couteau");
+  /* à 2 joueurs, une expertise « joueurs » donnerait l'assassin : on expertise les pièces */
+  G.clueOrder=n===2?["r","r","r"]:shuffle(["s","r","r"]);
+  G.manche=1;G.phase="distribution";
+  G.players.forEach(function(p){
+    if(p.id===assassin.id){
+      var t="Vous êtes l'assassin désigné au début de la partie. Le couteau — la seule arme du crime — est dans votre inventaire. Il peut vous être volé ou mélangé : même sans le couteau, vous restez l'assassin. Bluffez !";
+      notify(p.id,t);recordAction(p.id,t);
+    }else{
+      var t2="Vous n'êtes pas l'assassin désigné : vous n'avez pas reçu le couteau au départ. Il est chez l'assassin… pour l'instant. S'il arrive dans votre inventaire plus tard, cela ne fera pas de vous l'assassin.";
+      notify(p.id,t2);recordAction(p.id,t2);
+    }
+  });
+  log("Les cartes sont distribuées. Chacun regarde les siennes en secret, puis les range en bas de son écran : la partie commence quand tout le monde a confirmé.","sys");
+}
+function checkDistributionDone(){
+  if(!G||G.phase!=="distribution")return false;
+  var waiting=G.players.filter(function(p){return !p.isBot&&p.connected&&!p.ackedHand;});
+  if(waiting.length)return false;
+  startFirstManche();return true;
+}
+function startFirstManche(){
   revealClue();
   triggerEvent();
 }
@@ -640,21 +688,23 @@ function revealClue(){
   var innocent=catList(cat).map(function(o){return cat+":"+o.id;})
     .filter(function(c){return c.split(":")[1]!==G.solution[cat]&&G.publicElim.indexOf(c)<0;});
   var n=G.players.length;
-  var count=cat==="s"?(n<=4?1:2):2;
+  var count=cat==="s"?(n<=4?1:2):(n<=3?1:2);
   var picked=shuffle(innocent.slice()).slice(0,count);
   picked.forEach(addPublicElim);
+  if(cat==="s")picked.forEach(function(c){
+    recordAction(c.split(":")[1],"Expertise de la manche "+G.manche+" : votre alibi a été confirmé publiquement. Vous êtes hors de cause.");
+  });
   var names=picked.map(function(c){return "<b>"+esc(cardName(c))+"</b>";}).join(" et ");
-  var text;
-  if(cat==="s")text="Expertise, manche "+G.manche+" : l'alibi de "+names+" est confirmé. Ce n'est pas le coupable.";
-  else if(cat==="w")text="Expertise, manche "+G.manche+" : "+names+" sont écartées, traces incompatibles avec la scène.";
-  else text="Expertise, manche "+G.manche+" : "+names+" étaient verrouillées de l'extérieur. Le crime n'y a pas eu lieu.";
+  var text=cat==="s"
+    ?"Expertise, manche "+G.manche+" : l'alibi de "+names+" est confirmé. Ce n'est pas l'assassin."
+    :"Expertise, manche "+G.manche+" : "+names+" étaient verrouillées de l'extérieur. Le crime n'y a pas eu lieu.";
   G.clues.push({manche:G.manche,cat:cat,text:text});
   log(text,"big");
 }
 function triggerEvent(){
-  if(!G.eventDeck.length){G.phase="playing";log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");return;}
+  if(!G.eventDeck.length){startDiscussion();return;}
   var type=G.eventDeck.shift();
-  /* tous les joueurs sont éligibles, le coupable aussi : même chance, ni plus ni moins */
+  /* tous les joueurs sont éligibles, l'assassin aussi : même chance, ni plus ni moins */
   var eligible=G.players.filter(function(p){
     if(type==="voleur"&&!p.hand.length)return false;
     return true;
@@ -665,22 +715,20 @@ function triggerEvent(){
   G.currentEvent={type:type,pid:p.id,manche:G.manche};
   G.eventHistory.push({type:type,pid:p.id,manche:G.manche,declined:false});
   G.phase="event";
-  log("Manche "+G.manche+" : un événement spécial secret a lieu. Quelqu'un agit sur son écran secret — les autres, discutez !","big");
+  log("Manche "+G.manche+" sur 3 — discutez !","sys");
 }
 function resolveEvent(){
   G.currentEvent=null;
-  /* dernière manche : après l'événement, un joueur consulte un journal d'action */
   if(G.manche===3&&!G.journalDone){triggerJournal();return;}
-  if(G.phase==="event")G.phase="playing";
-  log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");
+  startDiscussion();
 }
 function triggerJournal(){
   G.journalDone=true;
-  /* tiré au hasard parmi tous les joueurs, coupable compris, même chance pour chacun */
+  /* tiré au hasard parmi tous les joueurs, assassin compris, même chance pour chacun */
   var p=G.players[Math.floor(Math.random()*G.players.length)];
   G.currentJournal={pid:p.id};
   G.phase="journal";
-  log("Dernière manche : un joueur tiré au hasard peut consulter en secret le journal d'action d'une personne de son choix. Les autres, discutez !","big");
+  log("Manche 3 sur 3 — discutez !","sys");
 }
 function journalText(target){
   var lines=[];
@@ -703,19 +751,19 @@ function journalText(target){
 }
 function resolveJournal(){
   G.currentJournal=null;
-  G.phase="playing";
-  log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");
+  startDiscussion();
 }
 function doJournal(p,a){
   if(!G.currentJournal||G.currentJournal.pid!==p.id)return false;
   if(a.decline){
-    log("Le journal d'action n'a pas été consulté.","sys");
+    recordAction(p.id,"Dernière manche : vous avez renoncé à consulter un journal d'action.");
     resolveJournal();return true;
   }
   var target=playerById(a.targetId);
   if(!target)return false;
-  notify(p.id,journalText(target));
-  log("Un journal d'action a été consulté en secret.","sys");
+  var txt=journalText(target);
+  notify(p.id,txt);
+  recordAction(p.id,"Dernière manche : vous avez consulté en secret le journal d'action de "+target.name+". "+txt);
   resolveJournal();return true;
 }
 function doEvent(p,a){
@@ -724,7 +772,7 @@ function doEvent(p,a){
   var hist=G.eventHistory[G.eventHistory.length-1];
   if(a.decline){
     if(hist&&hist.pid===p.id&&hist.manche===ev.manche)hist.declined=true;
-    log("L'action secrète est terminée.","sys");
+    recordAction(p.id,"Manche "+ev.manche+" : vous étiez le "+EVENTS[ev.type].name+", vous avez renoncé à agir.");
     resolveEvent();return true;
   }
   if(ev.type==="fouineur"){
@@ -732,11 +780,17 @@ function doEvent(p,a){
     if(!target||target.id===p.id)return false;
     target.hand.forEach(function(c){addKnown(p,c);});
     if(hist){hist.targetId=target.id;}
-    log("L'action secrète est terminée.","sys");
-    notify(p.id,target.hand.length?
-      "Fouille chez "+target.name+" : ses cartes sont "+target.hand.map(function(c){return "« "+cardName(c)+" » ("+CATS[cardCat(c)].one+")";}).join(", ")+". Elles sont innocentes.":
-      "Fouille chez "+target.name+" : sa main est vide.");
-    notify(target.id,"Quelqu'un a fouiné et vu toutes vos cartes. Qui ? Mystère…");
+    var knifeNote=hasKnife(target)
+      ?" Le couteau est dans son inventaire en ce moment — cela ne prouve pas que "+target.name+" est l'assassin désigné : le couteau a pu changer de main."
+      :" Le couteau n'est pas dans son inventaire en ce moment.";
+    var seen=target.hand.length
+      ?"Fouille chez "+target.name+" : ses cartes sont "+target.hand.map(function(c){return "« "+cardName(c)+" » ("+CATS[cardCat(c)].one+")";}).join(", ")+"."+knifeNote
+      :"Fouille chez "+target.name+" : sa main est vide."+knifeNote;
+    notify(p.id,seen);
+    recordAction(p.id,"Manche "+ev.manche+" : vous étiez le Fouineur. "+seen);
+    /* la cible sait ce qui lui est arrivé, mais ni qui, ni le nom de l'événement */
+    notify(target.id,"Quelqu'un a consulté toutes vos cartes. Qui ? Mystère…");
+    recordAction(target.id,"Manche "+ev.manche+" : quelqu'un a consulté toutes vos cartes, sans que vous sachiez qui.");
     resolveEvent();return true;
   }
   if(ev.type==="voleur"){
@@ -750,98 +804,114 @@ function doEvent(p,a){
     p.hand.push(received);addKnown(p,received);
     victim.hand.push(given);addKnown(victim,given);
     if(hist){hist.targetId=victim.id;}
-    log("L'action secrète est terminée.","sys");
-    notify(p.id,"Échange avec "+victim.name+" : vous avez donné « "+cardName(given)+" » et reçu « "+cardName(received)+" » ("+CATS[cardCat(received)].one+"), innocente.");
-    notify(victim.id,"Un voleur a remplacé votre carte « "+cardName(received)+" » par sa carte « "+cardName(given)+" » ("+CATS[cardCat(given)].one+"), innocente. Qui ? Mystère…");
+    var actorKnife=received==="w:couteau"
+      ?" Vous avez reçu LE COUTEAU, l'arme du crime : il était chez "+victim.name+". Cela ne fait pas de vous l'assassin désigné, et "+victim.name+" ne l'est pas forcément non plus — le couteau a pu déjà circuler."
+      :(given==="w:couteau"?" Vous avez donné LE COUTEAU à "+victim.name+" : il a quitté votre inventaire, mais si vous êtes l'assassin désigné, vous le restez.":"");
+    var actorTxt="Échange avec "+victim.name+" : vous avez donné « "+cardName(given)+" » et reçu « "+cardName(received)+" » ("+CATS[cardCat(received)].one+")."+actorKnife;
+    notify(p.id,actorTxt);
+    recordAction(p.id,"Manche "+ev.manche+" : vous étiez le Voleur. "+actorTxt);
+    var victimKnife=received==="w:couteau"
+      ?" LE COUTEAU a quitté votre inventaire : si vous êtes l'assassin désigné au départ, vous le restez malgré tout."
+      :(given==="w:couteau"?" Vous avez reçu LE COUTEAU, l'arme du crime : le posséder ne fait pas de vous l'assassin désigné.":"");
+    var victimTxt="Une de vos cartes a été remplacée : votre « "+cardName(received)+" » a été échangée contre « "+cardName(given)+" » ("+CATS[cardCat(given)].one+"). Qui a fait ça ? Mystère…"+victimKnife;
+    notify(victim.id,victimTxt);
+    recordAction(victim.id,"Manche "+ev.manche+" : "+victimTxt);
     resolveEvent();return true;
   }
   if(ev.type==="melangeur"){
     var A=playerById(a.targetA),B=playerById(a.targetB);
     if(!A||!B||A.id===B.id)return false;
     if(G.players.length>2&&(A.id===p.id||B.id===p.id))return false; /* il ne doit pas voir les cartes */
+    var aHadKnife=hasKnife(A),bHadKnife=hasKnife(B);
     var sizeA=A.hand.length;
     var pool=shuffle(A.hand.concat(B.hand));
     A.hand=pool.slice(0,sizeA);B.hand=pool.slice(sizeA);
     A.hand.forEach(function(c){addKnown(A,c);});
     B.hand.forEach(function(c){addKnown(B,c);});
     if(hist){hist.targetA=A.id;hist.targetB=B.id;}
-    log("L'action secrète est terminée.","sys");
-    notify(A.id,"Le Mélangeur a mélangé vos cartes avec celles de "+B.name+". Regardez votre nouvelle main.");
-    notify(B.id,"Le Mélangeur a mélangé vos cartes avec celles de "+A.name+". Regardez votre nouvelle main.");
-    notify(p.id,"Vous avez mélangé les cartes de "+A.name+" et de "+B.name+" sans les voir.");
+    var actorTxt2="Vous avez mélangé les cartes de "+A.name+" et de "+B.name+" sans les voir. Si le couteau était chez l'un des deux, il a pu changer d'inventaire — l'assassin désigné, lui, ne change pas.";
+    notify(p.id,actorTxt2);
+    recordAction(p.id,"Manche "+ev.manche+" : vous étiez le Mélangeur. "+actorTxt2);
+    [[A,B,aHadKnife],[B,A,bHadKnife]].forEach(function(trio){
+      var me=trio[0],other=trio[1],had=trio[2],now=hasKnife(me);
+      var knifeTxt=now&&!had?" LE COUTEAU est maintenant dans votre inventaire : le posséder ne fait pas de vous l'assassin désigné."
+        :(!now&&had?" LE COUTEAU a quitté votre inventaire : si vous êtes l'assassin désigné au départ, vous le restez malgré tout.":"");
+      var txt="Vos cartes ont été redistribuées avec celles de "+other.name+". Votre nouvel inventaire : "+
+        (me.hand.length?me.hand.map(function(c){return "« "+cardName(c)+" »";}).join(", "):"vide")+"."+knifeTxt;
+      notify(me.id,txt);
+      recordAction(me.id,"Manche "+ev.manche+" : "+txt);
+    });
     resolveEvent();return true;
   }
   return false;
 }
-function doQuestion(p,a){
-  if(a.qtype==="verify"){
-    if(!cardObj(a.card||""))return false;
-    var held=G.players.some(function(q){return q.hand.indexOf(a.card)>=0;});
-    if(held){
-      addPublicElim(a.card);
-      var ix=G.introuvable.indexOf(a.card);if(ix>=0)G.introuvable.splice(ix,1);
-      log("<b>"+esc(p.name)+"</b> demande : la carte <b>"+esc(cardName(a.card))+"</b> ("+CATS[cardCat(a.card)].one+") est-elle dans une main ? <b>Oui</b> — elle est donc hors de cause.");
-    }else{
-      if(G.introuvable.indexOf(a.card)<0)G.introuvable.push(a.card);
-      log("<b>"+esc(p.name)+"</b> demande : la carte <b>"+esc(cardName(a.card))+"</b> ("+CATS[cardCat(a.card)].one+") est-elle dans une main ? <b>Non, introuvable</b> — c'est peut-être la réponse, ou elle est au dossier…");
-    }
-    return true;
+/* ===== Discussion de 2 minutes (remplace les questions) ===== */
+var DISCUSSION_MS=120000,discussionTimer=null;
+function startDiscussion(){
+  G.phase="discussion";
+  G.discussionEndsAt=Date.now()+DISCUSSION_MS;
+  G.discussionReady={};
+  log("Discussion de <b>2 minutes</b> — manche "+G.manche+" sur 3. Débattez, déclarez, consultez les actions qui vous concernent : le temps s'écoule à l'écran.","big");
+  clearTimeout(discussionTimer);
+  discussionTimer=setTimeout(function(){expireDiscussion();},DISCUSSION_MS+400);
+}
+function expireDiscussion(){
+  if(role!=="host"||!G||G.phase!=="discussion")return;
+  if(Date.now()<G.discussionEndsAt-250)return;
+  endDiscussion();broadcast();
+}
+function checkDiscussionReady(){
+  if(!G||G.phase!=="discussion")return false;
+  var waiting=G.players.filter(function(p){return !p.isBot&&p.connected&&!(G.discussionReady&&G.discussionReady[p.id]);});
+  if(waiting.length)return false;
+  log("Tout le monde est prêt : la discussion se termine avant la fin des 2 minutes.","sys");
+  endDiscussion();return true;
+}
+function endDiscussion(){
+  if(!G||G.phase!=="discussion")return;
+  clearTimeout(discussionTimer);
+  G.discussionEndsAt=null;G.discussionReady={};
+  botDeclarations();
+  if(G.manche>=3){
+    G.phase="accusation";
+    log("Les trois discussions sont terminées. Place aux <b>accusations</b> : chacun désigne en secret l'assassin et la pièce du crime — l'arme est connue, c'est le couteau. Un point par élément juste.","big");
+    G.players.forEach(function(p){
+      if(p.isBot||!p.connected)p.accusation=botGuess(p);
+    });
+    checkAccusationsDone();
+    return;
   }
-  if(a.qtype==="player"){
-    var target=playerById(a.targetId);
-    if(!target||!CATS[a.cat])return false;
-    var count=target.hand.filter(function(c){return cardCat(c)===a.cat;}).length;
-    log("<b>"+esc(p.name)+"</b> interroge <b>"+esc(target.name)+"</b> : combien de cartes « "+CATS[a.cat].one+" » as-tu ? Réponse : <b>"+count+"</b>.");
-    return true;
-  }
-  if(a.qtype==="reserve"){
-    if(!CATS[a.cat])return false;
-    var rc=G.reserve.filter(function(c){return cardCat(c)===a.cat;}).length;
-    G.reserveKnown[a.cat]=rc;
-    log("<b>"+esc(p.name)+"</b> sonde le dossier : combien de cartes « "+CATS[a.cat].one+" » y dorment ? Réponse : <b>"+rc+"</b>.");
-    return true;
-  }
-  return false;
+  /* entre deux événements spéciaux : une question de discussion pour toute la table */
+  startDebate(G.manche+1);
+}
+function doDeclare(p,card){
+  if(p.declared||!cardObj(card||""))return false;
+  var cat=cardCat(card);
+  if(cat!=="s"&&cat!=="r")return false; /* on déclare un joueur ou une pièce, pas un objet */
+  p.declared=true;
+  G.declarations.push({pid:p.id,card:card,manche:G.manche});
+  log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(card))+"</b> est hors de cause. Vrai ou bluff ?","decl");
+  recordAction(p.id,"Manche "+G.manche+" : vous avez déclaré publiquement que "+cardName(card)+" est hors de cause.");
+  if(cat==="s"&&card.split(":")[1]!==p.id)
+    recordAction(card.split(":")[1],"Manche "+G.manche+" : "+p.name+" vous a déclaré publiquement hors de cause. Vrai ou bluff ?");
+  return true;
 }
 function botDeclarations(){
   G.players.forEach(function(p){
     if(!p.isBot||p.declared)return;
-    p.declared=true;
     var card=null;
-    var truthful=p.hand.filter(function(c){return G.publicElim.indexOf(c)<0;});
+    var truthful=p.hand.filter(function(c){return cardCat(c)!=="w"&&G.publicElim.indexOf(c)<0;});
     if(truthful.length&&Math.random()<0.65){
       card=truthful[Math.floor(Math.random()*truthful.length)];
     }else if(Math.random()<0.55){
-      var cat=["s","w","r"][Math.floor(Math.random()*3)];
-      card=cat+":"+G.solution[cat]; /* bluff : accuse le vrai coupable d'être innocent */
+      var cat=Math.random()<0.5?"s":"r";
+      card=cat+":"+G.solution[cat]; /* bluff : déclare l'assassin ou la pièce hors de cause */
     }else{
-      var pool=allCards().filter(function(c){return p.hand.indexOf(c)<0&&G.publicElim.indexOf(c)<0;});
+      var pool=allCards().filter(function(c){return cardCat(c)!=="w"&&p.hand.indexOf(c)<0&&G.publicElim.indexOf(c)<0;});
       card=pool[Math.floor(Math.random()*pool.length)];
     }
-    G.declarations.push({pid:p.id,card:card,manche:G.manche});
-    log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(card))+"</b> est hors de cause. Vrai ou bluff ?","decl");
+    if(card)doDeclare(p,card);
   });
-}
-function advanceTurn(){
-  G.q++;
-  G.turnIdx=(G.turnIdx+1)%G.players.length;
-  if(G.q>=3){
-    botDeclarations();
-    if(G.manche>=3){
-      G.manche=4;G.q=0;
-      G.phase="accusation";
-      log("Les neuf questions sont épuisées. Place aux <b>accusations</b> : chacun désigne en secret un joueur coupable, une arme et une pièce. Un point par élément juste.","big");
-      G.players.forEach(function(p){
-        if(p.isBot||!p.connected)p.accusation=botGuess(p);
-      });
-      checkAccusationsDone();
-      return;
-    }
-    /* entre deux événements spéciaux : une question de discussion pour toute la table */
-    startDebate(G.manche+1);
-    return;
-  }
-  if(G.phase==="playing")log("Au tour de <b>"+esc(currentPlayer().name)+"</b> de poser une question.");
 }
 function botDebateVote(p){
   var cand=candidatesFor(p,"s").map(function(c){return c.split(":")[1];})
@@ -868,12 +938,18 @@ function checkDebateDone(){
     return esc(p.name)+" → <b>"+esc(t?t.name:"?")+"</b>";
   }).join(" · ");
   G.lastDebate={question:question,results:results};
+  G.players.forEach(function(p){
+    var t=playerById(G.debate.votes[p.id]);
+    if(!t)return;
+    recordAction(p.id,"Question de discussion « "+question+" » : vous avez désigné "+t.name+".");
+    if(t.id!==p.id)recordAction(t.id,"Question de discussion « "+question+" » : "+p.name+" vous a désigné.");
+  });
   G.debate=null;
   log("Réponses à « "+esc(question)+" » : "+results+". À vous de débattre !","big");
   startNextManche(nextManche);
 }
 function startNextManche(manche){
-  G.manche=manche;G.q=0;
+  G.manche=manche;
   G.players.forEach(function(p){p.declared=false;});
   log("— Manche "+G.manche+" sur 3 —","sys");
   revealClue();
@@ -885,12 +961,10 @@ function candidatesFor(p,cat){
 }
 function botGuess(p){
   var guess={};
-  ["s","w","r"].forEach(function(cat){
+  ["s","r"].forEach(function(cat){
     var cand=candidatesFor(p,cat);
     if(!cand.length)cand=catList(cat).map(function(o){return cat+":"+o.id;});
-    var hot=cand.filter(function(c){return G.introuvable.indexOf(c)>=0;});
-    var pool=(hot.length&&Math.random()<0.85)?hot:cand;
-    guess[cat]=pool[Math.floor(Math.random()*pool.length)].split(":")[1];
+    guess[cat]=cand[Math.floor(Math.random()*cand.length)].split(":")[1];
   });
   return guess;
 }
@@ -898,16 +972,20 @@ function checkAccusationsDone(){
   if(G.phase!=="accusation")return;
   if(!G.players.every(function(p){return !!p.accusation;}))return;
   G.players.forEach(function(p){
-    p.score=(p.accusation.s===G.solution.s?1:0)+(p.accusation.w===G.solution.w?1:0)+(p.accusation.r===G.solution.r?1:0);
+    p.score=(p.accusation.s===G.solution.s?1:0)+(p.accusation.r===G.solution.r?1:0);
   });
   var best=Math.max.apply(null,G.players.map(function(p){return p.score;}));
   G.winners=G.players.filter(function(p){return p.score===best;}).map(function(p){return p.id;});
   G.phase="ended";
   var names=G.players.filter(function(p){return G.winners.indexOf(p.id)>=0;})
     .map(function(p){return "<b>"+esc(p.name)+"</b>";}).join(" et ");
-  log("Le coupable était <b>"+esc(cardName("s:"+G.solution.s))+"</b>, avec <b>"+esc(cardName("w:"+G.solution.w))+
-      "</b>, dans <b>"+esc(cardName("r:"+G.solution.r))+"</b>.","big");
-  log(names+(G.winners.length>1?" remportent":" remporte")+" l'enquête avec "+plural(best,"point")+" sur 3.","big");
+  var knifeHolder=null;
+  G.players.forEach(function(p){if(hasKnife(p))knifeHolder=p;});
+  log("L'assassin désigné au début de la partie était <b>"+esc(cardName("s:"+G.solution.s))+"</b>, avec le <b>couteau</b>, dans <b>"+esc(cardName("r:"+G.solution.r))+"</b>."+
+      (knifeHolder&&knifeHolder.id!==G.solution.s
+        ?" À la fin, le couteau était chez <b>"+esc(knifeHolder.name)+"</b> — il avait circulé, mais l'assassin restait "+esc(cardName("s:"+G.solution.s))+"."
+        :" Le couteau était toujours chez l'assassin à la fin."),"big");
+  log(names+(G.winners.length>1?" remportent":" remporte")+" l'enquête avec "+plural(best,"point")+" sur 2.","big");
 }
 function handleAction(pid,a){
   if(role!=="host"||!a)return;
@@ -931,39 +1009,53 @@ function handleAction(pid,a){
   }
   if(G.phase==="ended"){
     if(pid===myId&&a.kind==="restart"){
-      G.phase="lobby";G.winners=[];G.currentEvent=null;G.eventHistory=[];G.eventDeck=[];G.debate=null;G.lastDebate=null;G.currentJournal=null;G.journalDone=false;
-      G.players.forEach(function(q){q.hand=[];q.known=[];q.accusation=null;q.score=null;q.wasFouineur=false;});
+      clearTimeout(discussionTimer);
+      G.phase="lobby";G.winners=[];G.currentEvent=null;G.eventHistory=[];G.eventDeck=[];
+      G.debate=null;G.lastDebate=null;G.currentJournal=null;G.journalDone=false;
+      G.personal={};G.discussionEndsAt=null;G.discussionReady={};
+      G.players.forEach(function(q){q.hand=[];q.known=[];q.accusation=null;q.score=null;q.wasFouineur=false;q.ackedHand=false;});
       log("Nouvelle partie en préparation…","sys");
     }
     broadcast();return;
   }
-  if(G.phase==="event"){
-    if(a.kind==="declare"&&!p.declared&&cardObj(a.card||"")){
-      p.declared=true;
-      G.declarations.push({pid:p.id,card:a.card,manche:G.manche});
-      log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(a.card))+"</b> est hors de cause. Vrai ou bluff ?","decl");
-      broadcast();return;
+  if(G.phase==="distribution"){
+    /* le premier événement ne démarre que lorsque chaque joueur a rangé ses cartes */
+    if(a.kind==="ackHand"){p.ackedHand=true;checkDistributionDone();}
+    if(pid===myId&&a.kind==="forceDistribution"){
+      G.players.forEach(function(q){q.ackedHand=true;});
+      checkDistributionDone();
     }
+    broadcast();return;
+  }
+  if(G.phase==="event"){
+    if(a.kind==="declare"){doDeclare(p,a.card);broadcast();return;}
     if(a.kind==="event"){doEvent(p,a);broadcast();return;}
     if(pid===myId&&a.kind==="skipEvent"){
       var hist=G.eventHistory[G.eventHistory.length-1];
       if(hist&&hist.manche===G.manche)hist.declined=true;
-      log("L'hôte passe l'action secrète.","sys");
       resolveEvent();broadcast();return;
     }
     return;
   }
   if(G.phase==="journal"){
-    if(a.kind==="declare"&&!p.declared&&cardObj(a.card||"")){
-      p.declared=true;
-      G.declarations.push({pid:p.id,card:a.card,manche:G.manche});
-      log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(a.card))+"</b> est hors de cause. Vrai ou bluff ?","decl");
-      broadcast();return;
-    }
+    if(a.kind==="declare"){doDeclare(p,a.card);broadcast();return;}
     if(a.kind==="journal"){doJournal(p,a);broadcast();return;}
     if(pid===myId&&a.kind==="skipJournal"){
-      log("L'hôte passe la consultation du journal.","sys");
       resolveJournal();broadcast();return;
+    }
+    return;
+  }
+  if(G.phase==="discussion"){
+    if(a.kind==="declare"){doDeclare(p,a.card);broadcast();return;}
+    if(a.kind==="readyDiscussion"){
+      if(!G.discussionReady)G.discussionReady={};
+      G.discussionReady[p.id]=!G.discussionReady[p.id];
+      checkDiscussionReady();
+      broadcast();return;
+    }
+    if(pid===myId&&a.kind==="endDiscussion"){
+      log("L'hôte met fin à la discussion.","sys");
+      endDiscussion();broadcast();return;
     }
     return;
   }
@@ -979,31 +1071,16 @@ function handleAction(pid,a){
     broadcast();return;
   }
   if(G.phase==="accusation"){
-    if(a.kind==="accuse"&&a.guess&&playerById(a.guess.s)&&byId(WEAPONS,a.guess.w)&&byId(ROOMS,a.guess.r)){
-      p.accusation={s:a.guess.s,w:a.guess.w,r:a.guess.r};
+    if(a.kind==="accuse"&&a.guess&&playerById(a.guess.s)&&byId(ROOMS,a.guess.r)){
+      p.accusation={s:a.guess.s,r:a.guess.r};
       log("<b>"+esc(p.name)+"</b> a déposé son accusation.","sys");
+      recordAction(p.id,"Accusation déposée : "+cardName("s:"+a.guess.s)+", avec le couteau, dans "+cardName("r:"+a.guess.r)+".");
       checkAccusationsDone();
     }
     if(pid===myId&&a.kind==="closeAccusations"){
       G.players.forEach(function(q){if(!q.accusation)q.accusation=botGuess(q);});
       checkAccusationsDone();
     }
-    broadcast();return;
-  }
-  /* playing */
-  if(a.kind==="declare"&&!p.declared&&cardObj(a.card||"")){
-    p.declared=true;
-    G.declarations.push({pid:p.id,card:a.card,manche:G.manche});
-    log("<b>"+esc(p.name)+"</b> déclare que <b>"+esc(cardName(a.card))+"</b> est hors de cause. Vrai ou bluff ?","decl");
-    broadcast();return;
-  }
-  if(pid===myId&&a.kind==="skipTurn"){
-    log("L'hôte passe la question de <b>"+esc(currentPlayer().name)+"</b>.","sys");
-    advanceTurn();broadcast();return;
-  }
-  if(currentPlayer().id!==pid)return;
-  if(a.kind==="question"){
-    if(doQuestion(p,a))advanceTurn();
     broadcast();return;
   }
 }
@@ -1022,11 +1099,6 @@ function scheduleBots(){
     botTimer=setTimeout(botTurn,1600); /* laisse le temps de discuter */
     return;
   }
-  if(G.phase!=="playing")return;
-  var cp=currentPlayer();
-  if(!cp||(!cp.isBot&&cp.connected))return;
-  clearTimeout(botTimer);
-  botTimer=setTimeout(botTurn,1100);
 }
 function botEvent(p){
   var ev=G.currentEvent;if(!ev||ev.pid!==p.id)return;
@@ -1072,31 +1144,6 @@ function botTurn(){
     broadcast();
     return;
   }
-  if(G.phase!=="playing")return;
-  var p=currentPlayer();
-  if(!p||(!p.isBot&&p.connected))return;
-  botQuestion(p);
-}
-function botQuestion(p){
-  var cats=["s","w","r"].map(function(cat){
-    return{cat:cat,cand:candidatesFor(p,cat).filter(function(c){return G.introuvable.indexOf(c)<0;})};
-  }).sort(function(a,b){return b.cand.length-a.cand.length;});
-  var roll=Math.random();
-  var done=false;
-  if(roll<0.62&&cats[0].cand.length){
-    done=doQuestion(p,{qtype:"verify",card:cats[0].cand[Math.floor(Math.random()*cats[0].cand.length)]});
-  }else if(roll<0.82){
-    var unknownCats=["s","w","r"].filter(function(c){return G.reserveKnown[c]===undefined;});
-    if(unknownCats.length)done=doQuestion(p,{qtype:"reserve",cat:unknownCats[Math.floor(Math.random()*unknownCats.length)]});
-  }
-  if(!done){
-    var others=G.players.filter(function(q){return q.id!==p.id;})
-      .sort(function(a,b){return b.hand.length-a.hand.length;});
-    if(others.length)done=doQuestion(p,{qtype:"player",targetId:others[0].id,cat:cats[0].cat});
-  }
-  if(!done&&cats[0].cand.length)done=doQuestion(p,{qtype:"verify",card:cats[0].cand[0]});
-  if(done)advanceTurn();
-  broadcast();
 }
 </script>
 
@@ -1359,7 +1406,7 @@ function startSolo(){
 }
 
 /* ================= Rendu ================= */
-var ui={qtype:"verify",card:null,target:null,cat:"s",accuse:{s:null,w:null,r:null},ev:{target:null,ownCard:null,a:null,b:null},evKey:"",drawerOpen:false,boardOpen:false,secretKey:"",secretDismissed:false,secretOpen:false,journalTarget:null};
+var ui={accuse:{s:null,r:null},ev:{target:null,ownCard:null,a:null,b:null},evKey:"",drawerOpen:false,boardOpen:false,secretKey:"",secretDismissed:false,secretOpen:false,journalTarget:null};
 var lastLogLen=0,lastChatLen=0,lastHandSig="",revealQueue=[],revealShowing=false;
 function showScreen(name){
   ["home","lobby","game"].forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name);});
@@ -1368,7 +1415,7 @@ function showScreen(name){
   if(roomCode)$("codeChipVal").textContent=roomCode;
 }
 function enterLobby(){lastNoticeId=0;lastLogLen=0;lastChatLen=0;lastHandSig="";revealQueue=[];revealShowing=false;
-  ui.accuse={s:null,w:null,r:null};ui.drawerOpen=false;ui.boardOpen=false;ui.secretKey="";ui.secretOpen=false;showScreen("lobby");}
+  ui.accuse={s:null,r:null};ui.drawerOpen=false;ui.boardOpen=false;ui.secretKey="";ui.secretOpen=false;showScreen("lobby");}
 var toastTimer=null;
 function toast(text){
   var t=$("toast");t.textContent=text;t.classList.add("show");
@@ -1379,15 +1426,17 @@ function bindAll(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(
   el.addEventListener("click",function(){fn(el);});});}
 function handCardHtml(cid){
   var o=cardObj(cid),cat=cardCat(cid);if(!o)return"";
+  var knife=cid==="w:couteau";
   var top=(cat==="s"&&o.avatarId)?avatarSvg(o.avatarId,"avatar")
-    :'<span class="swatch" style="background:'+(o.color||(cat==="w"?"#7a1f2b":"#1e7a4c"))+'">'+esc(o.init||o.name.slice(0,2))+'</span>';
-  var note=cat==="s"?(o.id===V.myId?"C'est votre carte : vous êtes innocent.":esc(o.name)+" est innocent.")
-    :esc(o.desc);
-  return '<div class="gcard"><span class="kind">Carte '+CATS[cat].one+'</span>'+top+
+    :'<span class="swatch" style="background:'+(o.color||(knife?"#9c2b3a":cat==="w"?"#8a6d35":"#1e7a4c"))+'">'+esc(o.init||o.name.slice(0,2))+'</span>';
+  var note;
+  if(knife)note="L'arme du crime, remise à l'assassin désigné au départ. La posséder ne fait pas de vous l'assassin.";
+  else if(cat==="s")note=o.id===V.myId?"C'est votre carte : vous êtes innocent.":esc(o.name)+" est innocent.";
+  else if(cat==="w")note=esc(o.desc)+". Seul le couteau est l'arme du crime.";
+  else note=esc(o.desc);
+  return '<div class="gcard'+(knife?" knife":"")+'"><span class="kind">'+(knife?"Objet · arme du crime":"Carte "+CATS[cat].one)+'</span>'+top+
     '<span class="cname">'+esc(o.name)+'</span><small>'+note+'</small></div>';
 }
-/* Info secrète : affichée une fois en plein écran, puis rangée dans le tiroir du bas.
-   Rien de secret ne reste affiché en permanence sur l'écran de discussion. */
 function maybeReveal(){
   if(!V)return;
   var sig=(V.myHand||[]).join(",");
@@ -1414,10 +1463,14 @@ function showNextReveal(){
   openModal("<h2>"+esc(r.title)+"</h2>"+
     (r.text?'<p class="sub">'+esc(r.text)+"</p>":"")+
     (r.cards?'<div class="reveal-cards">'+r.cards.map(handCardHtml).join("")+"</div>"+
-      '<p class="sub">Ces cartes sont hors de cause. Elles se rangent dans le tiroir en bas de l\'écran : touchez-le ou glissez vers le haut pour les revoir, sans les laisser affichées pendant la discussion.</p>':"")+
+      '<p class="sub">Elles se rangent dans le tiroir en bas de l\'écran, qui les montre toutes : touchez-le ou glissez vers le haut pour les revoir, sans les laisser affichées pendant la discussion.'+
+      (V.phase==="distribution"?" <b>Le premier événement ne démarrera que lorsque chaque joueur aura rangé ses cartes.</b>":"")+'</p>':"")+
     '<button class="btn primary" id="revealOkBtn" type="button" style="width:100%">J\'ai vu — ranger en bas</button>');
   $("revealOkBtn").addEventListener("click",function(){
-    revealShowing=false;closeModal();showNextReveal();});
+    var wasDistribution=V&&V.phase==="distribution"&&!V.myAcked;
+    revealShowing=false;closeModal();
+    if(wasDistribution)sendAction({kind:"ackHand"});
+    showNextReveal();});
 }
 function render(){
   if(!V)return;
@@ -1459,36 +1512,34 @@ function renderLobby(){
 function cardState(cid){
   if(V.publicElim.indexOf(cid)>=0)return"elim";
   if(V.myKnown.indexOf(cid)>=0)return"mine";
-  if(V.introuvable.indexOf(cid)>=0)return"hot";
   return"candidate";
 }
 function renderGame(){
   var me=meView();
   /* statut */
   var where,turnTxt="";
-  if(V.phase==="event"){
-    /* écran commun générique : ni qui, ni quel événement */
-    where="Manche "+V.manche+" sur 3 · Moment secret";
-    turnTxt="Discutez : quelqu'un agit en secret, avant les questions de la manche.";
-  }else if(V.phase==="journal"){
-    where="Manche 3 sur 3 · Journal d'action secret";
-    turnTxt="Discutez : un joueur consulte en secret le journal d'action d'une personne.";
+  if(V.phase==="distribution"){
+    where="Manche 1 sur 3";
+    turnTxt=V.myAcked?"Cartes rangées. En attente des autres joueurs…":"Regardez vos cartes en secret, puis rangez-les.";
+  }else if(V.phase==="event"||V.phase==="journal"){
+    /* écran commun : ni l'acteur, ni le type d'événement — seulement « Discutez » */
+    where="Manche "+V.manche+" sur 3";
+    turnTxt="Discutez !";
+  }else if(V.phase==="discussion"){
+    where="Manche "+V.manche+" sur 3 · Discussion";
+    turnTxt="2 minutes pour discuter : le temps s'écoule ci-dessous.";
   }else if(V.phase==="debate"){
     where="Question de discussion";
     turnTxt="Entre deux événements, chacun désigne un joueur. Puis on débat !";
-  }else if(V.phase==="playing"){
-    where="Manche "+V.manche+" sur 3 · Question "+(V.q+1)+" sur 3";
-    var cp=V.players[V.turnIdx];
-    turnTxt=cp.id===V.myId?"À vous de poser une question.":"Au tour de "+cp.name+" de poser une question.";
-  }else if(V.phase==="accusation"){where="Accusations";turnTxt="Chacun désigne le coupable, l'arme et la pièce, en secret.";}
+  }else if(V.phase==="accusation"){where="Accusations";turnTxt="Chacun désigne l'assassin et la pièce, en secret. L'arme : le couteau.";}
   else{where="Enquête terminée";turnTxt="Le scellé est ouvert.";}
   $("statusWhere").textContent=where;
   $("statusTurn").textContent=turnTxt;
-  var done=(V.phase==="accusation"||V.phase==="ended")?9:(V.manche-1)*3+V.q;
   var dots="";
-  for(var i=0;i<9;i++){
-    if(i===3||i===6)dots+='<span class="sep"></span>';
-    dots+='<i class="'+(i<done?"done":(V.phase==="playing"&&i===done?"now":""))+'"></i>';
+  for(var i=0;i<3;i++){
+    var done=(V.phase==="accusation"||V.phase==="ended")||i<V.manche-1;
+    var now=!done&&i===V.manche-1&&V.phase!=="lobby";
+    dots+='<i class="'+(done?"done":now?"now":"")+'"></i>';
   }
   $("qDots").innerHTML=dots;
   /* indice */
@@ -1509,7 +1560,7 @@ function renderGame(){
     var tags=[plural(p.handCount,"carte")];
     if(V.phase==="accusation")tags.push(p.accusationSubmitted?"accusation déposée":"réfléchit…");
     if(!p.connected)tags.push("déconnecté");
-    return '<span class="pchip'+(V.phase==="playing"&&i===V.turnIdx?" turn":"")+'">'+
+    return '<span class="pchip">'+
       avatarSvg(p.avatarId,"avatar sm")+'<span>'+esc(p.name)+(p.id===V.myId?" (vous)":"")+
       '<span class="meta"> · '+esc(tags.join(" · "))+'</span></span></span>';
   }).join("");
@@ -1529,35 +1580,35 @@ function renderGame(){
 }
 function renderBoard(){
   var combos=1,cols="",summary=[];
-  ["s","w","r"].forEach(function(cat){
+  ["s","r"].forEach(function(cat){
     var remaining=0;
     var rows=catList(cat).map(function(o){
       var cid=cat+":"+o.id,st=cardState(cid);
-      if(st==="candidate"||st==="hot")remaining++;
+      if(st==="candidate")remaining++;
       var decl=V.declarations.filter(function(d){return d.card===cid;}).length;
-      var stTxt=st==="elim"?"Hors de cause":st==="mine"?"Hors de cause · vu par vous":st==="hot"?"Introuvable":"Encore possible";
+      var stTxt=st==="elim"?"Hors de cause":st==="mine"?"Hors de cause · vu par vous":"Encore possible";
       var pic=cat==="s"?avatarSvg(o.avatarId,"avatar sm")
-        :'<span class="dot" style="background:'+(cat==="w"?"#7a1f2b":"#1e7a4c")+'">'+esc(o.name.slice(0,1))+'</span>';
-      return '<div class="dcard '+(st==="elim"||st==="mine"?"elim ":"")+(st==="mine"?"mine ":"")+(st==="hot"?"hot":"")+'">'+pic+
+        :'<span class="dot" style="background:#1e7a4c">'+esc(o.name.slice(0,1))+'</span>';
+      return '<div class="dcard '+(st==="elim"||st==="mine"?"elim ":"")+(st==="mine"?"mine":"")+'">'+pic+
         '<span><span class="nm">'+esc(o.name)+(cat==="s"&&o.id===V.myId?" (vous)":"")+'</span>'+
         (decl?'<span class="ds"><span class="decl">déclaré hors de cause ×'+decl+'</span></span>':"")+'</span>'+
         '<span class="st">'+stTxt+'</span></div>';
     }).join("");
     combos*=Math.max(remaining,1);
     summary.push(remaining+" "+CATS[cat].label.toLowerCase()+" encore possible"+(remaining>1?"s":""));
-    var reserveNote=V.reserveKnown[cat]!==undefined?" · "+V.reserveKnown[cat]+" au dossier":"";
-    cols+='<div class="board-col"><h4>'+CATS[cat].label+' <span>— '+remaining+' possible'+(remaining>1?"s":"")+reserveNote+'</span></h4>'+rows+'</div>';
+    cols+='<div class="board-col"><h4>'+CATS[cat].label+' <span>— '+remaining+' possible'+(remaining>1?"s":"")+'</span></h4>'+rows+'</div>';
   });
   $("boardPanel").innerHTML='<details class="board-details" id="boardDetails"'+(ui.boardOpen?" open":"")+'>'+
     '<summary><span class="board-title">Ce qu\'on sait</span>'+
-    '<span class="board-summary">'+esc(summary.join(" · "))+'</span>'+
+    '<span class="board-summary">'+esc(summary.join(" · "))+' · arme : le couteau</span>'+
     '<span class="board-open">'+(ui.boardOpen?"Replier":"Voir le détail")+'</span></summary>'+
+    '<div class="knife-note"><b>Le couteau</b> est la seule arme du crime : il a été remis à l\'assassin désigné au début de la partie, mais il peut être volé ou mélangé et changer d\'inventaire. <b>Son possesseur actuel n\'est pas forcément l\'assassin</b>, et l\'assassin le reste même sans le couteau.</div>'+
     '<p class="sub" style="margin-top:10px">Comment lire ce tableau, tout simplement : <b>barré = hors de cause</b>, c\'est sûr. '+
-    '<b>Non barré = encore possible.</b> <b>Orange « introuvable »</b> = personne ne l\'a dans sa main : c\'est peut-être la réponse, ou la carte est cachée au dossier. '+
-    'Le tableau se met à jour tout seul avec les réponses publiques, les expertises et ce que vous avez vu.</p>'+
+    '<b>Non barré = encore possible.</b> '+
+    'Le tableau se met à jour tout seul avec les expertises et ce que vous avez vu.</p>'+
     '<div class="board-cols">'+cols+'</div>'+
-    '<p class="combos">Il reste <b>'+combos+' possibilité'+(combos>1?"s":"")+'</b> au total (joueur coupable × arme × pièce). '+
-    (combos===1?"Il n'en reste qu'une : vous tenez la solution.":"Chaque question doit faire baisser ce nombre.")+"</p></details>";
+    '<p class="combos">Il reste <b>'+combos+' possibilité'+(combos>1?"s":"")+'</b> au total (assassin × pièce, arme : le couteau). '+
+    (combos===1?"Il n\'en reste qu\'une : vous tenez la solution.":"Chaque manche doit faire baisser ce nombre.")+"</p></details>";
   var bd=$("boardDetails");
   if(bd)bd.addEventListener("toggle",function(){ui.boardOpen=bd.open;
     var lbl=bd.querySelector(".board-open");if(lbl)lbl.textContent=bd.open?"Replier":"Voir le détail";});
@@ -1578,26 +1629,15 @@ function renderHand(){
 }
 function renderDeclareBar(){
   var bar=$("declareBar");
-  if(V.phase!=="playing"&&V.phase!=="event"&&V.phase!=="journal"){bar.innerHTML="";return;}
-  bar.innerHTML='<button class="btn gold" id="declareBtn" type="button" '+(V.myDeclared?"disabled":"")+'>'+
-    (V.myDeclared?"Déclaration déjà faite cette manche":"Déclarer quelqu'un hors de cause")+'</button>'+
-    '<p class="hint">Une fois par manche, publiquement. Vrai ou bluff : à la table de juger pendant la discussion.</p>';
+  if(V.phase==="ended"||V.phase==="lobby"){bar.innerHTML="";return;}
+  var canDeclare=(V.phase==="event"||V.phase==="journal"||V.phase==="discussion");
+  bar.innerHTML='<button class="btn gold js-my-actions" type="button">Actions qui me concernent ('+(V.myActions||[]).length+')</button>'+
+    (canDeclare?'<button class="btn" id="declareBtn" type="button" '+(V.myDeclared?"disabled":"")+'>'+
+      (V.myDeclared?"Déclaration déjà faite cette manche":"Déclarer quelqu'un hors de cause")+'</button>':"")+
+    '<p class="hint">Votre journal privé liste tout ce qui vous est arrivé (fouille, échange, mélange, couteau reçu ou perdu…). '+
+    (canDeclare?"Déclaration : une fois par manche, publiquement, vrai ou bluff.":"")+'</p>';
   var db=$("declareBtn");
   if(db)db.addEventListener("click",openDeclareModal);
-}
-</script>
-
-<script>
-"use strict";
-/* ================= Panneau de tour / accusation / fin ================= */
-function pickCardButtons(cat,attr,selected){
-  return catList(cat).map(function(o){
-    var cid=cat+":"+o.id,st=cardState(cid);
-    var disabled=(st==="elim"||st==="mine"||st==="hot");
-    return '<button type="button" class="pick'+(selected===cid?" on":"")+'" data-'+attr+'="'+cid+'" '+
-      (disabled?"disabled":"")+'>'+(cat==="s"?avatarSvg(o.avatarId,"avatar xs")+" ":"")+esc(o.name)+
-      (cat==="s"&&o.id===V.myId?" (vous)":"")+(st==="hot"?" <small>introuvable</small>":"")+'</button>';
-  }).join("");
 }
 /* ===== Écran secret dédié : événement spécial et journal d'action =====
    Le joueur concerné agit sur cet écran plein écran ; les autres voient
@@ -1725,13 +1765,11 @@ function renderSecretScreen(){
 }
 function renderSecretPlaceholder(box,kind){
   var mine=!!mySecretTask();
+  /* pour les autres : « Discutez », rien de plus — ni acteur, ni type d'événement */
   box.innerHTML='<div class="panel"><h3>Discutez !</h3>'+
-    '<p class="sub">Action en cours : '+(kind==="journal"
-      ?"un joueur consulte en secret le journal d'action d'une personne. Qui, et le journal de qui ? Mystère…"
-      :"quelqu'un agit en secret sur son écran dédié. Qui, et quel événement ? Mystère…")+
-    ' Profitez-en pour débattre dans « Discuter » : qui bluffe, qui est innocent ?</p>'+
+    '<p class="sub">Profitez-en pour débattre dans « Discuter » : qui bluffe, qui est innocent, où est passé le couteau ?</p>'+
     (mine?'<button class="btn gold" id="openSecretBtn" type="button">Ouvrir mon écran secret</button> ':"")+
-    (role==="host"&&!mine?'<button class="btn small" id="skipSecretBtn" type="button">Hôte : passer cette étape secrète</button>':"")+
+    (role==="host"&&!mine?'<button class="btn small" id="skipSecretBtn" type="button">Hôte : passer cette étape</button>':"")+
     '</div>';
   var ob=$("openSecretBtn");if(ob)ob.addEventListener("click",openSecretScreen);
   var sk=$("skipSecretBtn");if(sk)sk.addEventListener("click",function(){
@@ -1760,133 +1798,120 @@ function renderDebatePanel(box,me){
   });
   var cb=$("closeDebateBtn");if(cb)cb.addEventListener("click",function(){sendAction({kind:"closeDebate"});});
 }
+function fmtTime(ms){
+  var sec=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2);
+}
+function updateTimerUI(){
+  var el=$("discussTimer");if(!el||!V||!V.discussionEndsAt)return;
+  var remain=V.discussionEndsAt-Date.now();
+  var elapsed=120000-remain;
+  el.textContent=fmtTime(remain);
+  el.classList.toggle("urgent",remain<=30000);
+  var fill=$("timerFill");
+  if(fill){fill.style.width=Math.max(0,Math.min(100,remain/1200))+"%";
+    fill.classList.toggle("urgent",remain<=30000);}
+  var meta=$("timerMeta");
+  if(meta)meta.textContent="Temps écoulé : "+fmtTime(Math.max(0,elapsed))+" / 2:00 · il reste "+fmtTime(remain);
+}
+function renderDistributionPanel(box,me){
+  box.innerHTML='<div class="panel"><h3>'+(V.myAcked?"Discutez !":"Vos cartes secrètes")+'</h3>'+
+    '<p class="sub">'+(V.myAcked
+      ?"Vos cartes sont rangées dans le tiroir du bas. Le premier événement ne démarrera que lorsque chaque joueur aura rangé les siennes : "+V.ackCount+"/"+V.ackTotal+" joueurs prêts. Discutez en attendant !"
+      :"Regardez vos cartes, puis rangez-les en bas de l'écran. Le premier événement attendra que chaque joueur ait confirmé : "+V.ackCount+"/"+V.ackTotal+" joueurs prêts.")+'</p>'+
+    (!V.myAcked?'<button class="btn gold" id="viewHandBtn" type="button">Voir mes cartes</button> ':"")+
+    (role==="host"?'<button class="btn small" id="forceDistBtn" type="button">Hôte : commencer sans attendre</button>':"")+
+    '</div>';
+  var vb=$("viewHandBtn");if(vb)vb.addEventListener("click",function(){
+    var isAssassin=V.myHand.indexOf("w:couteau")>=0;
+    revealQueue.push({title:"Vos cartes secrètes",
+      text:isAssassin?"Vous êtes l'assassin désigné au début de la partie, et le couteau est dans votre inventaire. Même si on vous le vole ou le mélange, vous restez l'assassin."
+                     :"Vous n'êtes pas l'assassin désigné : vous n'avez pas reçu le couteau au départ.",
+      cards:V.myHand.slice()});
+    showNextReveal();});
+  var fb=$("forceDistBtn");if(fb)fb.addEventListener("click",function(){sendAction({kind:"forceDistribution"});});
+}
+function renderDiscussionPanel(box,me){
+  box.innerHTML='<div class="panel"><h3>Discussion — manche '+V.manche+' sur 3</h3>'+
+    '<div class="discuss-timer" id="discussTimer">2:00</div>'+
+    '<div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>'+
+    '<div class="timer-meta" id="timerMeta">Temps écoulé : 0:00 / 2:00</div>'+
+    '<p class="sub">Deux minutes pour débattre, à voix haute ou dans « Discuter » : qui est l\'assassin désigné, où est passé le couteau, qui bluffe ? '+
+    'Consultez les actions qui vous concernent, faites votre déclaration de la manche, ouvrez le tiroir du bas pour revoir vos cartes.</p>'+
+    '<div class="ask-row"><button class="btn gold js-my-actions" type="button">Actions qui me concernent ('+(V.myActions||[]).length+')</button>'+
+    '<button class="btn primary" id="readyBtn" type="button">'+
+      (V.myDiscussionReady?"Prêt ✓ — en attente des autres ("+V.discussionReadyCount+"/"+V.discussionReadyTotal+")"
+                            :"Je suis prêt à continuer ("+V.discussionReadyCount+"/"+V.discussionReadyTotal+")")+'</button>'+
+    (role==="host"?'<button class="btn small" id="endDiscussBtn" type="button">Hôte : terminer la discussion</button>':"")+
+    '</div></div>';
+  updateTimerUI();
+  $("readyBtn").addEventListener("click",function(){sendAction({kind:"readyDiscussion"});});
+  var eb=$("endDiscussBtn");if(eb)eb.addEventListener("click",function(){sendAction({kind:"endDiscussion"});});
+}
 function renderTurnPanel(me){
   var box=$("turnPanel");
   if(ui.secretOpen&&!mySecretTask()){ui.secretOpen=false;closeModal();}
+  if(V.phase==="distribution"){renderDistributionPanel(box,me);return;}
   if(V.phase==="event"){renderSecretPlaceholder(box,"event");return;}
   if(V.phase==="journal"){renderSecretPlaceholder(box,"journal");return;}
+  if(V.phase==="discussion"){renderDiscussionPanel(box,me);return;}
   if(V.phase==="debate"){renderDebatePanel(box,me);return;}
   if(V.phase==="accusation"){renderAccusation(box,me);return;}
   if(V.phase==="ended"){renderEnded(box,me);return;}
-  var cp=V.players[V.turnIdx],myTurn=cp.id===V.myId;
-  if(!myTurn){
-    box.innerHTML='<div class="panel"><h3>Discutez !</h3>'+
-      '<p class="sub">Action en cours : '+avatarSvg(cp.avatarId,"avatar xs")+' <b>'+esc(cp.name)+'</b> réfléchit à sa question. '+
-      'Profitez-en pour débattre dans « Discuter » — qui bluffe, qui est innocent ? — ou faites votre déclaration de la manche. '+
-      'Sa question et la réponse seront publiques.</p>'+
-      (role==="host"?'<button class="btn small" id="skipBtn" type="button">Hôte : passer cette question</button>':"")+'</div>';
-    var sk=$("skipBtn");if(sk)sk.addEventListener("click",function(){sendAction({kind:"skipTurn"});});
-    return;
-  }
-  var types=[
-    {id:"verify",t:"Vérifier une carte",d:"Un joueur, une arme ou une pièce : sa carte est-elle dans une main ? Oui : hors de cause. Non : introuvable, donc peut-être la réponse, ou au dossier."},
-    {id:"player",t:"Interroger un joueur",d:"Combien de cartes joueur, arme ou pièce a-t-il ? Utile pour recouper les mains et débusquer les bluffs."},
-    {id:"reserve",t:"Sonder le dossier",d:"Combien de cartes joueur, arme ou pièce dorment au dossier ? Si c'est zéro, toute carte introuvable de cette sorte est la réponse."}
-  ];
-  var html='<div class="panel"><h3>À vous de poser une question</h3>'+
-    '<p class="sub">Action en cours, pour toute la table : une seule question, réponse publique et toujours vraie.</p>'+
-    '<div class="qtypes">'+types.map(function(t){
-      return '<button type="button" class="qtype'+(ui.qtype===t.id?" on":"")+'" data-qtype="'+t.id+'"><b>'+t.t+'</b><span>'+t.d+'</span></button>';
-    }).join("")+'</div><div id="qPickers"></div>'+
-    '<div class="ask-row"><span class="summary" id="qSummary"></span>'+
-    '<button class="btn primary" id="askBtn" type="button">Poser la question</button></div></div>';
-  box.innerHTML=html;
-  renderQPickers();
-  bindAll("[data-qtype]",function(el){ui.qtype=el.getAttribute("data-qtype");renderTurnPanel(me);});
-  $("askBtn").addEventListener("click",function(){
-    if(ui.qtype==="verify"&&ui.card)sendAction({kind:"question",qtype:"verify",card:ui.card});
-    else if(ui.qtype==="player"&&ui.target)sendAction({kind:"question",qtype:"player",targetId:ui.target,cat:ui.cat});
-    else if(ui.qtype==="reserve")sendAction({kind:"question",qtype:"reserve",cat:ui.cat});
-  });
-}
-function renderQPickers(){
-  var box=$("qPickers");if(!box)return;
-  var summary="",ready=false;
-  if(ui.qtype==="verify"){
-    box.innerHTML=["s","w","r"].map(function(cat){
-      return '<div class="pick-label">'+CATS[cat].label+'</div><div class="pick-grid">'+pickCardButtons(cat,"qcard",ui.card)+'</div>';
-    }).join("");
-    bindAll("[data-qcard]",function(el){ui.card=el.getAttribute("data-qcard");renderQPickers();});
-    ready=!!ui.card&&cardState(ui.card)==="candidate";
-    summary=ready?"« La carte "+cardName(ui.card)+" est-elle dans une main ? »":"Choisissez une carte encore possible à vérifier.";
-  }else if(ui.qtype==="player"){
-    box.innerHTML='<div class="pick-label">Joueur à interroger</div><div class="pick-grid">'+
-      V.players.filter(function(p){return p.id!==V.myId;}).map(function(p){
-        return '<button type="button" class="pick'+(ui.target===p.id?" on":"")+'" data-qtarget="'+p.id+'">'+
-          avatarSvg(p.avatarId,"avatar xs")+' '+esc(p.name)+' <small>'+plural(p.handCount,"carte")+'</small></button>';
-      }).join("")+'</div>'+
-      '<div class="pick-label">Catégorie</div><div class="pick-grid">'+
-      ["s","w","r"].map(function(cat){
-        return '<button type="button" class="pick'+(ui.cat===cat?" on":"")+'" data-qcat="'+cat+'">'+CATS[cat].label+'</button>';
-      }).join("")+'</div>';
-    bindAll("[data-qtarget]",function(el){ui.target=el.getAttribute("data-qtarget");renderQPickers();});
-    bindAll("[data-qcat]",function(el){ui.cat=el.getAttribute("data-qcat");renderQPickers();});
-    var t=null;V.players.forEach(function(p){if(p.id===ui.target)t=p;});
-    ready=!!t;
-    summary=ready?"« "+t.name+", combien de cartes « "+CATS[ui.cat].one+" » as-tu ? »":"Choisissez un joueur et une catégorie.";
-  }else{
-    box.innerHTML='<div class="pick-label">Catégorie à sonder au dossier</div><div class="pick-grid">'+
-      ["s","w","r"].map(function(cat){
-        var known=V.reserveKnown[cat]!==undefined;
-        return '<button type="button" class="pick'+(ui.cat===cat?" on":"")+'" data-qcat="'+cat+'" '+(known?"disabled":"")+'>'+
-          CATS[cat].label+(known?" <small>déjà sondé : "+V.reserveKnown[cat]+"</small>":"")+'</button>';
-      }).join("")+'</div>';
-    bindAll("[data-qcat]",function(el){ui.cat=el.getAttribute("data-qcat");renderQPickers();});
-    ready=V.reserveKnown[ui.cat]===undefined;
-    summary=ready?"« Combien de cartes « "+CATS[ui.cat].label+" » dorment au dossier ? »":"Cette catégorie a déjà été sondée, choisissez-en une autre.";
-  }
-  $("qSummary").textContent=summary;
-  $("askBtn").disabled=!ready;
+  box.innerHTML='<div class="panel"><h3>Discutez !</h3></div>';
 }
 function renderAccusation(box,me){
   if(V.myAccusation){
     var waiting=V.players.filter(function(p){return !p.accusationSubmitted;});
     box.innerHTML='<div class="panel light"><h3>Accusation déposée</h3>'+
-      '<p class="solution-line">Vous accusez <b>'+esc(cardName("s:"+V.myAccusation.s))+'</b>, avec <b>'+
-      esc(cardName("w:"+V.myAccusation.w))+'</b>, dans <b>'+esc(cardName("r:"+V.myAccusation.r))+'</b>.</p>'+
+      '<p class="solution-line">Vous accusez <b>'+esc(cardName("s:"+V.myAccusation.s))+'</b>, avec le <b>couteau</b>, dans <b>'+esc(cardName("r:"+V.myAccusation.r))+'</b>.</p>'+
       '<p class="sub">'+(waiting.length?"En attente de : "+waiting.map(function(p){return esc(p.name);}).join(", ")+".":"Révélation…")+'</p>'+
       (role==="host"&&waiting.length?'<button class="btn primary" id="closeAccBtn" type="button">Hôte : clore les accusations</button>':"")+'</div>';
     var cb=$("closeAccBtn");if(cb)cb.addEventListener("click",function(){sendAction({kind:"closeAccusations"});});
     return;
   }
-  var cols=["s","w","r"].map(function(cat){
-    var colLabel=cat==="s"?"Joueur coupable":cat==="w"?"Arme":"Pièce";
+  var cols=["s","r"].map(function(cat){
+    var colLabel=cat==="s"?"Assassin désigné":"Pièce du crime";
     return '<div><div class="pick-label" style="color:#7a6438">'+colLabel+'</div><div class="pick-grid">'+
       catList(cat).map(function(o){
         var cid=cat+":"+o.id,st=cardState(cid);
         var disabled=(st==="elim"||st==="mine");
         return '<button type="button" class="pick'+(ui.accuse[cat]===o.id?" on":"")+'" data-accuse="'+cid+'" '+
           (disabled?"disabled":"")+' style="border-color:#c4ad77;background:rgba(255,255,255,.55);color:var(--ink)">'+
-          (cat==="s"?avatarSvg(o.avatarId,"avatar xs")+" ":"")+esc(o.name)+(cat==="s"&&o.id===V.myId?" (vous)":"")+
-          (st==="hot"?" <small>introuvable</small>":"")+'</button>';
+          (cat==="s"?avatarSvg(o.avatarId,"avatar xs")+" ":"")+esc(o.name)+(cat==="s"&&o.id===V.myId?" (vous)":"")+'</button>';
       }).join("")+'</div></div>';
   }).join("");
-  var ready=ui.accuse.s&&ui.accuse.w&&ui.accuse.r;
+  var ready=ui.accuse.s&&ui.accuse.r;
   box.innerHTML='<div class="panel light"><h3>À vous d\'accuser</h3>'+
-    '<p class="sub">Neuf questions, trois expertises, vos cartes, vos fouilles et le débat : tout doit converger. '+
-    'Un point par élément juste. Ceux que vous savez hors de cause sont grisés ; les « introuvables » sont les principaux suspects.</p>'+
+    '<p class="sub">Trois manches, trois discussions, vos cartes, vos fouilles et le parcours du couteau : tout doit converger. '+
+    'L\'arme est connue — <b>le couteau</b> — mais son possesseur actuel n\'est pas forcément l\'assassin désigné au départ. '+
+    'Un point pour l\'assassin, un point pour la pièce. Ceux que vous savez hors de cause sont grisés.</p>'+
     '<div class="accuse-cols">'+cols+'</div>'+
     '<div class="ask-row"><span class="summary" style="color:var(--ink)">'+
-    (ready?"Vous accusez "+esc(cardName("s:"+ui.accuse.s))+", avec "+esc(cardName("w:"+ui.accuse.w))+", dans "+esc(cardName("r:"+ui.accuse.r))+"."
-          :"Choisissez un joueur, une arme et une pièce.")+'</span>'+
+    (ready?"Vous accusez "+esc(cardName("s:"+ui.accuse.s))+", avec le couteau, dans "+esc(cardName("r:"+ui.accuse.r))+"."
+          :"Choisissez un assassin et une pièce.")+'</span>'+
     '<button class="btn primary" id="accuseBtn" type="button" '+(ready?"":"disabled")+'>Déposer mon accusation</button></div></div>';
   bindAll("[data-accuse]",function(el){
     var cid=el.getAttribute("data-accuse");ui.accuse[cardCat(cid)]=cid.split(":")[1];renderTurnPanel(me);});
   $("accuseBtn").addEventListener("click",function(){
-    sendAction({kind:"accuse",guess:{s:ui.accuse.s,w:ui.accuse.w,r:ui.accuse.r}});});
+    sendAction({kind:"accuse",guess:{s:ui.accuse.s,r:ui.accuse.r}});});
 }
 function renderEnded(box,me){
   var winners=V.players.filter(function(p){return V.winners.indexOf(p.id)>=0;});
   var sol=V.solution;
+  var knifeHolder=null;
+  V.players.forEach(function(p){if(p.hand&&p.hand.indexOf("w:couteau")>=0)knifeHolder=p;});
   var rows=V.players.slice().sort(function(a,b){return b.score-a.score;}).map(function(p){
     function mark(cat){var ok=p.accusation&&p.accusation[cat]===sol[cat];
       return esc(cardName(cat+":"+p.accusation[cat]))+(ok?" ✓":" ✗");}
     var evs=(V.eventHistory||[]).filter(function(ev){return ev.pid===p.id;})
       .map(function(ev){return EVENTS[ev.type].name+" (manche "+ev.manche+(ev.declined?", renoncé":"")+")";}).join(", ");
     return '<tr><td>'+avatarSvg(p.avatarId,"avatar sm")+' <b>'+esc(p.name)+'</b>'+(p.id===V.myId?" (vous)":"")+
+      (p.id===sol.s?'<br><small><b>Assassin désigné au départ</b></small>':"")+
+      (knifeHolder&&p.id===knifeHolder.id?'<br><small>Couteau dans son inventaire à la fin</small>':"")+
       '<br><small>'+esc(evs||"aucun événement")+'</small></td>'+
-      '<td>'+mark("s")+'<br>'+mark("w")+'<br>'+mark("r")+'</td>'+
-      '<td><b>'+p.score+"/3</b></td>"+
+      '<td>'+mark("s")+'<br>couteau<br>'+mark("r")+'</td>'+
+      '<td><b>'+p.score+"/2</b></td>"+
       '<td><small>'+(p.hand.length?p.hand.map(function(c){return esc(cardName(c));}).join(", "):"main vide")+'</small></td></tr>';
   }).join("");
   var decl=V.declarations.map(function(d){
@@ -1897,8 +1922,10 @@ function renderEnded(box,me){
   }).join("");
   box.innerHTML='<div class="panel light"><div class="winner-line">'+
     winners.map(function(p){return esc(p.name);}).join(" et ")+(winners.length>1?" remportent":" remporte")+' l\'enquête</div>'+
-    '<p class="solution-line">Le coupable était <b>'+esc(cardName("s:"+sol.s))+'</b>, avec <b>'+
-    esc(cardName("w:"+sol.w))+'</b>, dans <b>'+esc(cardName("r:"+sol.r))+'</b>.<br>'+
+    '<p class="solution-line">L\'assassin désigné au début de la partie était <b>'+esc(cardName("s:"+sol.s))+'</b>, avec le <b>couteau</b>, dans <b>'+esc(cardName("r:"+sol.r))+'</b>.<br>'+
+    (knifeHolder&&knifeHolder.id!==sol.s
+      ?'À la fin, le couteau était chez <b>'+esc(knifeHolder.name)+'</b> : il avait circulé, mais l\'assassin restait '+esc(cardName("s:"+sol.s))+'.<br>'
+      :'Le couteau était toujours chez l\'assassin à la fin.<br>')+
     'Au dossier dormaient : '+V.reserve.map(function(c){return esc(cardName(c));}).join(", ")+'.</p>'+
     '<table class="score-table"><thead><tr><th>Joueur</th><th>Accusation</th><th>Score</th><th>Main finale</th></tr></thead>'+
     '<tbody>'+rows+'</tbody></table>'+
@@ -1908,15 +1935,27 @@ function renderEnded(box,me){
   var rb=$("restartBtn");if(rb)rb.addEventListener("click",function(){sendAction({kind:"restart"});});
 }
 
-/* ================= Modale : déclaration ================= */
+/* ================= Modales ================= */
 var modalState={};
 function openModal(html){$("modalBox").innerHTML=html;$("overlay").classList.add("show");}
 function closeModal(){$("overlay").classList.remove("show");setTimeout(showNextReveal,0);}
+/* ================= Modale : actions qui me concernent ================= */
+function openMyActions(){
+  if(!V||revealShowing||ui.secretOpen)return;
+  var items=(V.myActions||[]).slice().reverse();
+  openModal("<h2>Actions qui me concernent</h2>"+
+    '<p class="sub">Votre journal privé, visible par vous seul : tout ce qui vous est arrivé depuis le début de la partie, du plus récent au plus ancien.</p>'+
+    '<div class="action-list">'+(items.length?items.map(function(a){
+      return '<div class="action-item"><span class="when">Manche '+a.manche+'</span>'+esc(a.text)+'</div>';
+    }).join(""):'<div class="action-item">Rien pour l\'instant.</div>')+'</div>'+
+    '<button class="btn primary" id="actionsCloseBtn" type="button" style="width:100%">Fermer</button>');
+  $("actionsCloseBtn").addEventListener("click",closeModal);
+}
 function openDeclareModal(){
   modalState={card:null};
   openModal("<h2>Déclarer quelqu'un hors de cause</h2>"+
     '<p class="sub">Votre déclaration sera publique. Dites vrai pour faire avancer la table — ou bluffez pour égarer vos rivaux. Une seule déclaration par manche.</p>'+
-    ["s","w","r"].map(function(cat){
+    ["s","r"].map(function(cat){
       return '<div class="pick-label">'+CATS[cat].label+'</div><div class="pick-grid">'+
         catList(cat).map(function(o){
           var cid=cat+":"+o.id;
@@ -1953,7 +1992,7 @@ $("joinCode").addEventListener("keydown",function(e){if(e.key==="Enter")joinRoom
 $("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")createRoom();});
 $("addBotBtn").addEventListener("click",function(){sendAction({kind:"addBot"});});
 $("removeBotBtn").addEventListener("click",function(){sendAction({kind:"removeBot"});});
-$("startBtn").addEventListener("click",function(){ui.card=null;ui.target=null;sendAction({kind:"start"});});
+$("startBtn").addEventListener("click",function(){sendAction({kind:"start"});});
 $("leaveBtn").addEventListener("click",cleanupNet);
 function copyCode(){
   var done=function(){toast("Code du salon copié : "+roomCode);};
@@ -1979,6 +2018,17 @@ $("overlay").addEventListener("click",function(e){
     else if(dy>28){swipedAt=Date.now();setDrawer(false);}
   },{passive:true});
 })();
+document.addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==document){if(t.classList&&t.classList.contains("js-my-actions")){openMyActions();return;}t=t.parentNode;}
+});
+function tickDiscussion(){
+  updateTimerUI();
+  if(role==="host"&&G&&G.phase==="discussion"&&G.discussionEndsAt&&Date.now()>=G.discussionEndsAt)expireDiscussion();
+}
+setInterval(tickDiscussion,250);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tickDiscussion();});
+window.addEventListener("focus",tickDiscussion);
 $("chatForm").addEventListener("submit",function(e){
   e.preventDefault();
   var txt=$("chatInput").value.trim();if(!txt)return;
