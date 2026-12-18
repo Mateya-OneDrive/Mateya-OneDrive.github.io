@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
   :root{
     --bg:#0d1f17; --bg2:#12291e; --panel:#f4ead3; --panel2:#eadfc2; --ink:#2a2118;
@@ -201,7 +201,7 @@
             <li><b>Hypothèse :</b> si vous terminez dans une pièce, annoncez un suspect et une arme pour cette pièce. Le suspect et l'arme sont déplacés dans la pièce. En commençant par le joueur à votre gauche, le premier qui possède une des 3 cartes doit vous en montrer une, en secret.</li>
             <li><b>Passages secrets :</b> les pièces d'angle sont reliées en diagonale (Cuisine ↔ Petit Salon, Véranda ↔ Bureau). Empruntez-les au lieu de lancer les dés.</li>
             <li><b>Accusation :</b> à votre tour, vous pouvez accuser. Juste : vous gagnez. Faux : vous êtes éliminé (vous continuez à réfuter les hypothèses des autres).</li>
-            <li><b>En ligne :</b> l'hôte crée un salon et partage le code ; les invités rejoignent avec ce code, en pair-à-pair. L'hôte doit rester connecté pendant toute la partie.</li>
+            <li><b>En ligne :</b> l'hôte crée un salon et partage le code ; les invités rejoignent avec ce code. L'hôte doit rester connecté pendant toute la partie.</li>
           </ul>
         </details>
       </div>
@@ -687,20 +687,23 @@ function botStep(){
   }
 }
 
-/* ================= Réseau pair-à-pair (PeerJS) ================= */
-var PEER_PREFIX="manoir-enquete-";
-var PEER_CONFIG={config:{iceServers:[
- {urls:"stun:stun.l.google.com:19302"},
- {urls:"stun:stun.cloudflare.com:3478"},
- {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
- {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
- {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
-]}};
+/* ================= Réseau en ligne (relais MQTT) =================
+   L'hôte fait autorité sur la partie. Les messages passent par un relais
+   public MQTT en WebSocket sécurisé, sur des sujets dérivés du code du
+   salon : ne partagez le code qu'avec vos joueurs. */
+var MQTT_BROKERS=[
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt"
+];
+var myClientId="", guestClients={}, guestLastSeen={}, netTimers=[];
 function genCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
   for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
   return c;
 }
+function randId(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36);}
+function topicBase(){return "manoir-enquete/v1/"+roomCode;}
 function homeError(msg){var e=$("homeErr");e.textContent=msg;e.classList.add("show");}
 function clearHomeError(){$("homeErr").classList.remove("show");}
 function setBusy(busy,label){
@@ -713,111 +716,176 @@ function readName(){
   if(!n){homeError("Choisissez d'abord un nom d'enquêteur.");$("nameInput").focus();return null;}
   return n.slice(0,20);
 }
+function mqttConnect(onOk,onFail){
+  if(typeof mqtt==="undefined"){onFail();return;}
+  myClientId="manoir-"+randId();
+  var idx=0,tried=false;
+  function attempt(){
+    if(idx>=MQTT_BROKERS.length){onFail();return;}
+    var client=mqtt.connect(MQTT_BROKERS[idx],{
+      clientId:myClientId,clean:true,connectTimeout:7000,reconnectPeriod:0,keepalive:30});
+    var settled=false;
+    var timer=setTimeout(function(){fail();},9000);
+    function fail(){
+      if(settled)return;settled=true;clearTimeout(timer);
+      try{client.end(true);}catch(e){}
+      idx++;attempt();
+    }
+    client.on("connect",function(){
+      if(settled)return;settled=true;clearTimeout(timer);
+      client.options.reconnectPeriod=2500;
+      peer=client;tried=true;onOk(client);
+    });
+    client.on("error",function(){if(!settled)fail();});
+  }
+  attempt();
+}
+function publish(topic,obj){
+  if(peer&&peer.connected)peer.publish(topic,JSON.stringify(obj),{qos:1});
+}
 function createRoom(){
   clearHomeError();
   var name=readName();if(!name)return;
-  if(typeof Peer==="undefined"){homeError("La connexion pair-à-pair n'a pas pu se charger. Vérifiez votre connexion, ou jouez en solo contre des IA.");return;}
   myName=name;soloMode=false;setBusy(true,"Création du salon…");
-  roomCode=genCode();
   G=newGameState();role="host";
   var me=addPlayer(myName,false,true);myId=me.id;
-  peer=new Peer(PEER_PREFIX+roomCode.toLowerCase(),PEER_CONFIG);
-  var opened=false;
-  peer.on("open",function(){opened=true;setBusy(false);enterLobby();broadcast();});
-  peer.on("connection",function(conn){hostAccept(conn);});
-  peer.on("error",function(err){
-    if(err&&err.type==="unavailable-id"&&!opened){ /* code déjà pris : on réessaie */
-      try{peer.destroy();}catch(e){}
-      roomCode=genCode();
-      peer=new Peer(PEER_PREFIX+roomCode.toLowerCase(),PEER_CONFIG);
-      peer.on("open",function(){opened=true;setBusy(false);enterLobby();broadcast();});
-      peer.on("connection",function(conn){hostAccept(conn);});
-      peer.on("error",function(e2){peerFatal(e2);});
+  roomCode=genCode();
+  mqttConnect(function(client){hostSubscribe(client,true);},
+    function(){setBusy(false);homeError("Impossible de créer le salon (réseau). Réessayez, ou jouez en solo.");});
+}
+function hostSubscribe(client,probe){
+  var base=topicBase();
+  client.subscribe([base+"/to-host",base+"/probe/"+myClientId],{qos:1});
+  client.removeAllListeners("message");
+  var probing=probe,probeTimer=null;
+  client.on("message",function(topic,payload){
+    var data;try{data=JSON.parse(payload.toString());}catch(e){return;}
+    if(!data||data.from===myClientId)return;
+    if(topic===base+"/probe/"+myClientId&&data.msg&&data.msg.type==="host-exists"&&probing){
+      /* code déjà pris : nouvel essai avec un autre code */
+      probing=false;clearTimeout(probeTimer);
+      try{client.unsubscribe([base+"/to-host",base+"/probe/"+myClientId]);}catch(e){}
+      roomCode=genCode();hostSubscribe(client,true);return;
+    }
+    if(topic!==base+"/to-host"||!data.msg)return;
+    if(data.msg.type==="host-probe"){
+      publish(base+"/probe/"+data.from,{from:myClientId,msg:{type:"host-exists"}});return;
+    }
+    hostMessage(data.from,data.msg);
+  });
+  if(probe){
+    setTimeout(function(){publish(base+"/to-host",{from:myClientId,msg:{type:"host-probe"}});},500);
+    probeTimer=setTimeout(function(){
+      if(!probing)return;probing=false;
+      setBusy(false);enterLobby();broadcast();
+    },2200);
+  }
+  /* présence : un invité silencieux depuis 40 s est marqué déconnecté */
+  netTimers.push(setInterval(function(){
+    if(role!=="host"||!G)return;
+    var now=Date.now(),changed=false;
+    Object.keys(guestLastSeen).forEach(function(cid){
+      var gid=guestClients[cid];
+      if(gid&&now-guestLastSeen[cid]>40000&&conns[gid]){guestGone(gid);changed=true;}
+    });
+    if(changed)broadcast();
+  },10000));
+}
+function guestGone(guestId){
+  delete conns[guestId];
+  var p=playerById(guestId);
+  if(p&&p.connected){p.connected=false;log("<b>"+esc(p.name)+"</b> s'est déconnecté.","sys");
+    if(G.phase==="lobby")G.players=G.players.filter(function(q){return q.id!==guestId;});}
+}
+function hostMessage(clientId,msg){
+  if(!msg)return;
+  guestLastSeen[clientId]=Date.now();
+  var reply=function(m){publish(topicBase()+"/to-guest/"+clientId,{from:myClientId,msg:m});};
+  if(msg.type==="ping")return;
+  if(msg.type==="bye"){
+    var gid0=guestClients[clientId];
+    if(gid0){guestGone(gid0);broadcast();}
+    return;
+  }
+  if(msg.type==="hello"){
+    var name=String(msg.name||"Invité").slice(0,20);
+    var guestId=guestClients[clientId]||null;
+    var existing=guestId?playerById(guestId):null;
+    if(!existing){
+      G.players.forEach(function(p){if(!p.isBot&&!p.connected&&p.name.toLowerCase()===name.toLowerCase())existing=p;});
+    }
+    if(existing){guestId=existing.id;existing.connected=true;existing.isBot=false;
+      log("<b>"+esc(existing.name)+"</b> s'est reconnecté.","sys");}
+    else if(G.phase!=="lobby"){
+      reply({type:"refused",reason:"La partie a déjà commencé. Demandez à l'hôte de revenir au salon, ou rejoignez avec le même nom qu'un joueur déconnecté."});
       return;
     }
-    peerFatal(err);
-  });
-  setTimeout(function(){if(!opened&&role==="host"&&!V){setBusy(false);homeError("Impossible de créer le salon (réseau). Réessayez, ou jouez en solo.");}},15000);
-}
-function peerFatal(err){
-  setBusy(false);
-  if(!V)homeError("Connexion impossible ("+(err&&err.type?err.type:"réseau")+"). Réessayez dans un instant.");
-  else toast("Problème de connexion réseau.");
-}
-function hostAccept(conn){
-  var guestId=null;
-  conn.on("data",function(msg){
-    if(!msg)return;
-    if(msg.type==="hello"){
-      var name=String(msg.name||"Invité").slice(0,20);
-      /* reconnexion : même nom qu'un joueur déconnecté */
-      var existing=null;
-      G.players.forEach(function(p){if(!p.isBot&&!p.connected&&p.name.toLowerCase()===name.toLowerCase())existing=p;});
-      if(existing){guestId=existing.id;existing.connected=true;existing.isBot=false;
-        log("<b>"+esc(existing.name)+"</b> s'est reconnecté.","sys");}
-      else if(G.phase!=="lobby"){
-        conn.send({type:"refused",reason:"La partie a déjà commencé. Demandez à l'hôte de revenir au salon, ou rejoignez avec le même nom qu'un joueur déconnecté."});
-        setTimeout(function(){try{conn.close();}catch(e){}},400);return;
-      }
-      else if(G.players.length>=8){
-        conn.send({type:"refused",reason:"Le salon est plein (8 joueurs maximum)."});
-        setTimeout(function(){try{conn.close();}catch(e){}},400);return;
-      }
-      else{var np=addPlayer(name,false,true);guestId=np.id;
-        log("<b>"+esc(name)+"</b> a rejoint le manoir.","sys");}
-      conns[guestId]=conn;
-      conn.send({type:"welcome",id:guestId,code:roomCode});
-      broadcast();
+    else if(G.players.length>=8){
+      reply({type:"refused",reason:"Le salon est plein (8 joueurs maximum)."});
+      return;
     }
-    else if(msg.type==="action"&&guestId){
-      handleAction(guestId,msg.action);
-    }
-  });
-  conn.on("close",function(){
-    if(guestId&&conns[guestId]===conn){
-      delete conns[guestId];
-      var p=playerById(guestId);
-      if(p){p.connected=false;log("<b>"+esc(p.name)+"</b> s'est déconnecté.","sys");
-        if(G.phase==="lobby"){G.players=G.players.filter(function(q){return q.id!==guestId;});}
-      }
-      broadcast();
-    }
-  });
+    else{var np=addPlayer(name,false,true);guestId=np.id;
+      log("<b>"+esc(name)+"</b> a rejoint le manoir.","sys");}
+    guestClients[clientId]=guestId;
+    conns[guestId]={open:true,send:function(m){reply(m);},close:function(){}};
+    reply({type:"welcome",id:guestId,code:roomCode});
+    broadcast();
+  }
+  else if(msg.type==="action"){
+    var gid=guestClients[clientId];
+    if(gid)handleAction(gid,msg.action);
+  }
 }
 function joinRoom(){
   clearHomeError();
   var name=readName();if(!name)return;
   var code=$("joinCode").value.trim().toUpperCase();
   if(code.length!==6){homeError("Le code du salon compte 6 caractères.");$("joinCode").focus();return;}
-  if(typeof Peer==="undefined"){homeError("La connexion pair-à-pair n'a pas pu se charger. Vérifiez votre connexion.");return;}
   myName=name;soloMode=false;roomCode=code;role="guest";
   setBusy(true);$("joinBtn").textContent="Connexion à l'hôte…";
-  peer=new Peer(PEER_CONFIG);
   var done=false;
-  peer.on("open",function(){
-    hostConn=peer.connect(PEER_PREFIX+code.toLowerCase(),{reliable:true});
-    hostConn.on("open",function(){hostConn.send({type:"hello",name:myName});});
-    hostConn.on("data",function(msg){
-      if(!msg)return;
-      if(msg.type==="welcome"){done=true;myId=msg.id;setBusy(false);$("joinBtn").textContent="Rejoindre la partie";enterLobby();}
+  mqttConnect(function(client){
+    var base=topicBase();
+    hostConn={open:true,
+      send:function(m){publish(base+"/to-host",{from:myClientId,msg:m});},
+      close:function(){}};
+    client.subscribe(base+"/to-guest/"+myClientId,{qos:1},function(){
+      hostConn.send({type:"hello",name:myName});
+    });
+    client.on("message",function(topic,payload){
+      if(topic!==base+"/to-guest/"+myClientId)return;
+      var data;try{data=JSON.parse(payload.toString());}catch(e){return;}
+      var msg=data&&data.msg;if(!msg)return;
+      if(msg.type==="welcome"){done=true;myId=msg.id;setBusy(false);
+        $("joinBtn").textContent="Rejoindre la partie";enterLobby();}
       else if(msg.type==="view"){V=msg.view;render();}
       else if(msg.type==="refused"){homeError(msg.reason);cleanupNet();}
     });
-    hostConn.on("close",function(){
-      if(done)toast("Connexion à l'hôte perdue. Rejoignez avec le même nom et le même code pour reprendre votre place.");
-      else{homeError("Salon introuvable ou hôte déconnecté. Vérifiez le code.");cleanupNet();}
+    client.on("connect",function(){ /* reconnexion au relais */
+      client.subscribe(base+"/to-guest/"+myClientId,{qos:1},function(){
+        hostConn.send({type:"hello",name:myName});
+      });
     });
-    hostConn.on("error",function(){if(!done){homeError("Connexion à l'hôte impossible. Vérifiez le code et que l'hôte est toujours connecté.");cleanupNet();}});
+    netTimers.push(setInterval(function(){
+      if(role==="guest")hostConn.send({type:"ping"});
+    },10000));
+    setTimeout(function(){
+      if(!done&&role==="guest"){
+        homeError("L'hôte ne répond pas. Vérifiez le code et qu'il garde la page ouverte.");
+        cleanupNet();
+      }
+    },15000);
+  },function(){
+    setBusy(false);$("joinBtn").textContent="Rejoindre la partie";
+    homeError("Connexion impossible (réseau). Réessayez dans un instant.");
   });
-  peer.on("error",function(err){
-    if(err&&err.type==="peer-unavailable"){homeError("Aucun salon avec ce code : l'hôte est peut-être déconnecté.");cleanupNet();}
-    else if(!done){homeError("Connexion impossible ("+(err&&err.type?err.type:"réseau")+").");cleanupNet();}
-  });
-  setTimeout(function(){if(!done&&role==="guest"){homeError("L'hôte ne répond pas. Vérifiez le code et qu'il garde la page ouverte.");cleanupNet();}},25000);
 }
 function cleanupNet(){
-  try{if(peer)peer.destroy();}catch(e){}
-  peer=null;hostConn=null;conns={};role=null;V=null;G=null;myId=null;
+  if(role==="guest"&&hostConn){try{hostConn.send({type:"bye"});}catch(e){}}
+  netTimers.forEach(function(t){clearInterval(t);});netTimers=[];
+  try{if(peer)peer.end(true);}catch(e){}
+  peer=null;hostConn=null;conns={};guestClients={};guestLastSeen={};
+  role=null;V=null;G=null;myId=null;
   setBusy(false);$("joinBtn").textContent="Rejoindre la partie";
   showScreen("home");
 }
