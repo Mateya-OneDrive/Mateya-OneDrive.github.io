@@ -692,7 +692,7 @@ function botStep(){
    public MQTT en WebSocket sécurisé, sur des sujets dérivés du code du
    salon : ne partagez le code qu'avec vos joueurs. */
 /* Un seul relais : hôte et invités doivent se retrouver au même endroit. */
-var MQTT_BROKERS=["wss://broker.hivemq.com:8884/mqtt"];
+var MQTT_BROKERS=["wss://broker.emqx.io:8084/mqtt"];
 var myClientId="", guestClients={}, guestLastSeen={}, netTimers=[];
 function genCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
