@@ -689,6 +689,13 @@ function botStep(){
 
 /* ================= Réseau pair-à-pair (PeerJS) ================= */
 var PEER_PREFIX="manoir-enquete-";
+var PEER_CONFIG={config:{iceServers:[
+ {urls:"stun:stun.l.google.com:19302"},
+ {urls:"stun:stun.cloudflare.com:3478"},
+ {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+ {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+ {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+]}};
 function genCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
   for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
@@ -714,7 +721,7 @@ function createRoom(){
   roomCode=genCode();
   G=newGameState();role="host";
   var me=addPlayer(myName,false,true);myId=me.id;
-  peer=new Peer(PEER_PREFIX+roomCode.toLowerCase());
+  peer=new Peer(PEER_PREFIX+roomCode.toLowerCase(),PEER_CONFIG);
   var opened=false;
   peer.on("open",function(){opened=true;setBusy(false);enterLobby();broadcast();});
   peer.on("connection",function(conn){hostAccept(conn);});
@@ -722,7 +729,7 @@ function createRoom(){
     if(err&&err.type==="unavailable-id"&&!opened){ /* code déjà pris : on réessaie */
       try{peer.destroy();}catch(e){}
       roomCode=genCode();
-      peer=new Peer(PEER_PREFIX+roomCode.toLowerCase());
+      peer=new Peer(PEER_PREFIX+roomCode.toLowerCase(),PEER_CONFIG);
       peer.on("open",function(){opened=true;setBusy(false);enterLobby();broadcast();});
       peer.on("connection",function(conn){hostAccept(conn);});
       peer.on("error",function(e2){peerFatal(e2);});
@@ -785,7 +792,7 @@ function joinRoom(){
   if(typeof Peer==="undefined"){homeError("La connexion pair-à-pair n'a pas pu se charger. Vérifiez votre connexion.");return;}
   myName=name;soloMode=false;roomCode=code;role="guest";
   setBusy(true);$("joinBtn").textContent="Connexion à l'hôte…";
-  peer=new Peer();
+  peer=new Peer(PEER_CONFIG);
   var done=false;
   peer.on("open",function(){
     hostConn=peer.connect(PEER_PREFIX+code.toLowerCase(),{reliable:true});
@@ -806,7 +813,7 @@ function joinRoom(){
     if(err&&err.type==="peer-unavailable"){homeError("Aucun salon avec ce code : l'hôte est peut-être déconnecté.");cleanupNet();}
     else if(!done){homeError("Connexion impossible ("+(err&&err.type?err.type:"réseau")+").");cleanupNet();}
   });
-  setTimeout(function(){if(!done&&role==="guest"){homeError("L'hôte ne répond pas. Vérifiez le code et qu'il garde la page ouverte.");cleanupNet();}},15000);
+  setTimeout(function(){if(!done&&role==="guest"){homeError("L'hôte ne répond pas. Vérifiez le code et qu'il garde la page ouverte.");cleanupNet();}},25000);
 }
 function cleanupNet(){
   try{if(peer)peer.destroy();}catch(e){}
