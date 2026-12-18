@@ -231,6 +231,28 @@
   .score-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
   .score-table th,.score-table td{text-align:left;padding:8px 9px;border-bottom:1px solid rgba(42,33,24,.18);vertical-align:top}
   .score-table th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7a6438}
+  .seg-row{display:flex;gap:8px}
+  .seg-row .btn{flex:1}
+  .seg-row .btn.on{background:linear-gradient(180deg,var(--wine2),var(--wine));border-color:#c2556a;color:#fff}
+  /* récapitulatif de fin de partie, avant le dévoilement */
+  .recap-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+  .recap-item{display:flex;gap:12px;align-items:flex-start;background:rgba(42,33,24,.055);
+    border:1px solid #d8c69a;border-radius:13px;padding:11px 13px;animation:event-rise .45s ease both}
+  .recap-item:nth-child(2){animation-delay:.05s}.recap-item:nth-child(3){animation-delay:.1s}
+  .recap-item:nth-child(4){animation-delay:.15s}.recap-item:nth-child(5){animation-delay:.2s}
+  .recap-item:nth-child(6){animation-delay:.25s}.recap-item:nth-child(7){animation-delay:.3s}
+  .recap-item:nth-child(8){animation-delay:.35s}.recap-item:nth-child(n+9){animation-delay:.4s}
+  .recap-icon{width:46px;height:46px;flex:none}
+  .recap-icon svg{display:block;width:100%;height:100%}
+  .recap-dot{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(201,164,92,.25);border:1.5px solid var(--gold);color:#7a5a1e;
+    font-family:"Playfair Display",serif;font-weight:900;font-size:1.05rem}
+  .recap-body{min-width:0;line-height:1.5}
+  .recap-when{display:block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6d35}
+  .recap-title{font-weight:800;color:var(--wine)}
+  .recap-text{color:var(--ink)}
+  .recap-text .knife{font-weight:800;color:var(--wine2)}
+  @media(prefers-reduced-motion:reduce){.recap-item{animation:none}}
   .winner-line{font-family:"Playfair Display",serif;font-size:1.6rem;font-weight:900;color:var(--wine);line-height:1.25}
   .solution-line{font-size:1.05rem;line-height:1.6}
   .overlay{position:fixed;inset:0;background:rgba(5,10,7,.72);display:none;place-items:center;z-index:50;padding:16px}
@@ -255,6 +277,73 @@
   .avatar-pick.mine .astate{color:var(--gold2);font-weight:700}
   .avatar-pick.taken{opacity:.42}
   .avatar-pick.taken .avatar{filter:grayscale(1)}
+  /* ===== annonce animée d'un événement spécial (écran secret du joueur concerné) ===== */
+  .event-intro{position:relative;text-align:center;padding:10px 4px 4px;overflow:hidden}
+  .event-intro::before{content:"";position:absolute;left:50%;top:158px;width:360px;height:360px;
+    transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(201,164,92,.20) 0deg 7deg,transparent 7deg 16deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 68%);
+    mask-image:radial-gradient(circle,#000 0%,transparent 68%);
+    animation:event-rays 22s linear infinite}
+  @keyframes event-rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .event-kicker{position:relative;margin:0 0 4px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+    font-size:.78rem;color:#8a6d35;animation:event-rise .5s ease both}
+  .event-emblem{position:relative;width:min(196px,58vw);height:min(196px,58vw);margin:8px auto 2px;
+    filter:drop-shadow(0 16px 26px rgba(42,33,24,.4));
+    animation:event-pop .75s cubic-bezier(.2,1.45,.35,1) both}
+  .event-emblem::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+    border:2px solid rgba(201,164,92,.75);animation:event-ring 1.8s ease-out .45s infinite}
+  @keyframes event-pop{0%{opacity:0;transform:scale(.35) rotate(-14deg)}
+    60%{opacity:1;transform:scale(1.09) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes event-ring{0%{opacity:.85;transform:scale(.96)}100%{opacity:0;transform:scale(1.22)}}
+  .event-emblem svg,.secret-emblem svg{display:block;width:100%;height:100%}
+  .emblem-orbit{transform-box:fill-box;transform-origin:center;animation:sp 18s linear infinite}
+  .emblem-bob{transform-box:fill-box;transform-origin:center;animation:emblem-bob 2.3s ease-in-out infinite alternate}
+  @keyframes emblem-bob{from{transform:translateY(2.5px) rotate(-1.6deg)}to{transform:translateY(-3.5px) rotate(1.6deg)}}
+  .emblem-shuffle-l{transform-box:fill-box;transform-origin:center;animation:shuffle-l 1.15s ease-in-out infinite alternate}
+  .emblem-shuffle-r{transform-box:fill-box;transform-origin:center;animation:shuffle-r 1.15s ease-in-out infinite alternate}
+  @keyframes shuffle-l{from{transform:rotate(-13deg) translateY(3px)}to{transform:rotate(-4deg) translateY(-5px)}}
+  @keyframes shuffle-r{from{transform:rotate(4deg) translateY(-5px)}to{transform:rotate(13deg) translateY(3px)}}
+  .emblem-twinkle{transform-box:fill-box;transform-origin:center;animation:emblem-twinkle 1.5s ease-in-out infinite alternate}
+  @keyframes emblem-twinkle{from{opacity:.25;transform:scale(.65) rotate(0deg)}to{opacity:1;transform:scale(1.15) rotate(35deg)}}
+  .event-you{position:relative;margin:10px 0 0;font-family:"Playfair Display",serif;font-style:italic;
+    font-size:1.15rem;color:#6d5c40;animation:event-rise .55s ease .35s both}
+  .event-name{position:relative;margin:0;font-family:"Playfair Display",serif;font-weight:900;
+    font-size:clamp(2.3rem,9vw,3.1rem);line-height:1.08;color:var(--wine);
+    animation:event-rise .6s cubic-bezier(.2,1.3,.35,1) .48s both}
+  .event-desc{position:relative;margin:8px auto 16px;max-width:360px;color:#6d5c40;line-height:1.5;
+    animation:event-rise .55s ease .68s both}
+  .event-go{position:relative;min-width:min(260px,100%);animation:event-rise .55s ease .9s both}
+  @keyframes event-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .intro-spark{position:absolute;color:var(--gold);font-size:1.15rem;pointer-events:none;z-index:1;
+    animation:intro-spark 1.6s ease-in-out infinite alternate}
+  .intro-spark.s1{left:9%;top:16%}.intro-spark.s2{right:11%;top:12%;animation-delay:.35s}
+  .intro-spark.s3{left:15%;top:52%;animation-delay:.7s;font-size:.9rem}
+  .intro-spark.s4{right:14%;top:50%;animation-delay:.2s}
+  .intro-spark.s5{left:24%;top:7%;animation-delay:.95s;font-size:.85rem}
+  .intro-spark.s6{right:25%;top:66%;animation-delay:.55s;font-size:.9rem}
+  @keyframes intro-spark{from{opacity:.15;transform:scale(.6) rotate(0deg)}
+    to{opacity:1;transform:scale(1.25) rotate(45deg)}}
+  /* après l'annonce : le médaillon reste en petit, les choix arrivent en fondu */
+  .secret-head{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+  .secret-emblem{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 12px rgba(42,33,24,.35));
+    animation:event-pop .5s cubic-bezier(.2,1.45,.35,1) both}
+  .secret-head h2{margin:0}
+  .secret-head .sub{margin:2px 0 0}
+  .secret-choices{animation:event-rise .5s ease both}
+  .secret-choices .pick{animation:event-rise .45s ease both}
+  .secret-choices .pick:nth-child(2){animation-delay:.05s}
+  .secret-choices .pick:nth-child(3){animation-delay:.1s}
+  .secret-choices .pick:nth-child(4){animation-delay:.15s}
+  .secret-choices .pick:nth-child(5){animation-delay:.2s}
+  .secret-choices .pick:nth-child(6){animation-delay:.25s}
+  .secret-choices .pick:nth-child(7){animation-delay:.3s}
+  .secret-choices .pick:nth-child(8){animation-delay:.35s}
+  @media(prefers-reduced-motion:reduce){
+    .event-intro::before,.event-emblem,.event-emblem::after,.emblem-orbit,.emblem-bob,
+    .emblem-shuffle-l,.emblem-shuffle-r,.emblem-twinkle,.event-kicker,.event-you,.event-name,
+    .event-desc,.event-go,.intro-spark,.secret-emblem,.secret-choices,.secret-choices .pick{animation:none}
+  }
   .hidden{display:none!important}
   .spin{display:inline-block;width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--gold2);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -334,15 +423,15 @@
     <div class="hero">
       <div>
         <h1>Un assassin <em>parmi vous.</em></h1>
-        <p class="lead">3 manches, 2 minutes de discussion à chaque fois.<br>Trouvez l'assassin et la pièce. L'arme : le couteau.</p>
+        <p class="lead">3 manches, 2 minutes de discussion à chaque fois.<br>Trouvez le ou les assassins et la pièce. L'arme : le couteau.</p>
         <details class="rules">
           <summary>Règles en bref</summary>
           <ul>
-            <li><b>Départ :</b> un joueur est désigné assassin en secret, il reçoit le couteau.</li>
+            <li><b>Départ :</b> l'hôte choisit le nombre d'assassins (1 à 3) dans le salon. Ils sont désignés en secret, l'un d'eux reçoit le couteau.</li>
             <li><b>Chaque manche :</b> une expertise innocente des cartes, un événement secret (fouineur, voleur ou mélangeur), puis 2 min de discussion.</li>
             <li><b>Le couteau</b> peut changer de main : son possesseur n'est pas forcément l'assassin.</li>
             <li><b>Vos cartes</b> restent cachées dans le tiroir du bas. Une carte en main = hors de cause.</li>
-            <li><b>Fin :</b> chacun accuse un joueur et une pièce. 1 point par bonne réponse.</li>
+            <li><b>Fin :</b> vote final pour désigner le ou les assassins et la pièce, puis récapitulatif de tout ce qui s'est passé, et seulement ensuite le dévoilement. 1 point par bonne réponse.</li>
           </ul>
         </details>
       </div>
@@ -377,7 +466,14 @@
         <h2>Code du salon</h2>
         <div class="bigcode" id="lobbyCode">------</div>
         <button class="btn gold" id="copyCodeBtn2" type="button" style="width:100%">Copier</button>
+        <p class="sub" id="assassinInfo" style="margin-top:14px;text-align:center;font-weight:700"></p>
         <div id="hostControls">
+          <label class="f" style="margin-top:2px">Nombre d'assassins</label>
+          <div class="seg-row" id="assassinBtns">
+            <button class="btn onpanel" type="button" data-assassins="1">1</button>
+            <button class="btn onpanel" type="button" data-assassins="2">2</button>
+            <button class="btn onpanel" type="button" data-assassins="3">3</button>
+          </div>
           <div style="height:12px"></div>
           <div class="row">
             <button class="btn onpanel" id="addBotBtn" type="button">+ IA</button>
@@ -507,11 +603,12 @@ var G=null, V=null;
 var pidCounter=0, botCounter=0, noticeSeq=0, lastNoticeId=0, botTimer=null;
 
 function newGameState(){
-  return {phase:"lobby",players:[],solution:null,reserve:[],
+  return {phase:"lobby",players:[],solution:null,reserve:[],assassinCount:1,
     manche:0,clueOrder:[],clues:[],publicElim:[],
     declarations:[],log:[],chat:[],notices:{},winners:[],personal:{},
-    discussionEndsAt:null,discussionReady:{},
-    eventDeck:[],currentEvent:null,eventHistory:[],debate:null,lastDebate:null,debateOrder:[],currentJournal:null,journalDone:false};
+    discussionEndsAt:null,discussionReady:{},recapReady:{},
+    eventDeck:[],currentEvent:null,eventHistory:[],debate:null,lastDebate:null,debateOrder:[],debateHistory:[],
+    currentJournal:null,journalDone:false,journalHistory:[]};
 }
 function playerById(id){if(!G)return null;for(var i=0;i<G.players.length;i++)if(G.players[i].id===id)return G.players[i];return null;}
 function log(text,kind){G.log.push({text:text,kind:kind||""});if(G.log.length>140)G.log.shift();}
@@ -539,6 +636,12 @@ function recordAction(pid,text){
   G.personal[pid].push({manche:G.manche||1,text:text});
 }
 function hasKnife(p){return p.hand.indexOf("w:couteau")>=0;}
+function assassinIds(){return (G&&G.solution&&G.solution.assassins)||[];}
+function isAssassinId(id){return assassinIds().indexOf(id)>=0;}
+function effectiveAssassinCount(){
+  var max=Math.max(1,Math.min(3,(G?G.players.length:2)-1));
+  return Math.max(1,Math.min(max,(G&&G.assassinCount)||1));
+}
 
 /* ================= Vues ================= */
 function eventRemainingCounts(){
@@ -549,12 +652,18 @@ function eventRemainingCounts(){
 function makeView(pid){
   var meP=playerById(pid);
   var ended=G.phase==="ended";
+  var recapPhase=G.phase==="recap"||ended;
   var humans=G.players.filter(function(p){return !p.isBot;});
   var connectedHumans=humans.filter(function(p){return p.connected;});
   var v={phase:G.phase,manche:G.manche,myId:pid,code:roomCode,
     clues:G.clues,publicElim:G.publicElim,
     declarations:G.declarations.map(function(d){return{pid:d.pid,card:d.card,manche:d.manche};}),
-    log:G.log,chat:G.chat,notices:G.notices[pid]||[],winners:G.winners,
+    log:G.log,chat:G.chat,notices:G.notices[pid]||[],winners:ended?G.winners:[],
+    assassinCount:effectiveAssassinCount(),amAssassin:isAssassinId(pid),
+    recap:recapPhase?buildRecap():null,
+    recapReadyCount:connectedHumans.filter(function(p){return G.recapReady&&G.recapReady[p.id];}).length,
+    recapReadyTotal:connectedHumans.length,
+    myRecapReady:!!(G.recapReady&&G.recapReady[pid]),
     myActions:(G.personal&&G.personal[pid])||[],
     discussionEndsAt:G.discussionEndsAt||null,
     discussionReadyCount:connectedHumans.filter(function(p){return G.discussionReady&&G.discussionReady[p.id];}).length,
@@ -594,21 +703,28 @@ function sendAction(action){
 /* ================= Moteur (hôte) ================= */
 function startGame(){
   var n=G.players.length;if(n<2)return;
-  /* l'assassin est désigné au début de la partie, et il le reste quoi qu'il arrive au couteau */
-  var assassin=G.players[Math.floor(Math.random()*n)];
-  G.solution={s:assassin.id,w:"couteau",
+  /* le ou les assassins sont désignés au début, et ils le restent quoi qu'il arrive au couteau */
+  G.assassinCount=effectiveAssassinCount();
+  var assassins=shuffle(G.players.slice()).slice(0,G.assassinCount);
+  var assassinIdsList=assassins.map(function(p){return p.id;});
+  var knifeAssassin=assassins[Math.floor(Math.random()*assassins.length)];
+  G.solution={s:assassinIdsList[0],assassins:assassinIdsList,w:"couteau",
               r:ROOMS[Math.floor(Math.random()*6)].id};
   /* cartes innocentes : joueurs innocents, objets autres que le couteau, pièces innocentes */
-  var innocent=allCards().filter(function(c){return c.split(":")[1]!==G.solution[cardCat(c)];});
+  var innocent=allCards().filter(function(c){
+    var cat=cardCat(c),id=c.split(":")[1];
+    if(cat==="s")return assassinIdsList.indexOf(id)<0;
+    return id!==G.solution[cat];
+  });
   shuffle(innocent);
   var dealt=innocent.slice(0,innocent.length-3); /* 3 cartes au dossier, le reste distribué */
   G.reserve=innocent.slice(innocent.length-3);
   G.publicElim=[];G.declarations=[];G.clues=[];G.winners=[];
   G.log=[];G.notices={};G.personal={};G.discussionEndsAt=null;G.discussionReady={};
   G.eventDeck=eventDeckComp();
-  G.currentEvent=null;G.eventHistory=[];
-  G.debate=null;G.lastDebate=null;G.debateOrder=shuffle(DEBATE_QUESTIONS.slice());
-  G.currentJournal=null;G.journalDone=false;
+  G.currentEvent=null;G.eventHistory=[];G.recapReady={};
+  G.debate=null;G.lastDebate=null;G.debateOrder=shuffle(DEBATE_QUESTIONS.slice());G.debateHistory=[];
+  G.currentJournal=null;G.journalDone=false;G.journalHistory=[];
   G.players.forEach(function(p){
     p.wasFouineur=false;p.hand=[];p.known=[];p.declared=false;
     p.accusation=null;p.score=null;p.ackedHand=!!p.isBot;
@@ -619,19 +735,21 @@ function startGame(){
   var sizes=G.players.map(function(p,i){return base+(order.indexOf(i)<extra?1:0);});
   var cursor=0;
   G.players.forEach(function(p,i){
-    var quota=sizes[i]-(p.id===assassin.id?1:0);
+    var quota=sizes[i]-(p.id===knifeAssassin.id?1:0);
     for(var k=0;k<quota;k++){var c=dealt[cursor++];p.hand.push(c);addKnown(p,c);}
   });
-  assassin.hand.push("w:couteau");addKnown(assassin,"w:couteau");
-  /* à 2 joueurs, une expertise « joueurs » donnerait l'assassin : on expertise les pièces */
-  G.clueOrder=n===2?["r","r","r"]:shuffle(["s","r","r"]);
+  knifeAssassin.hand.push("w:couteau");addKnown(knifeAssassin,"w:couteau");
+  /* expertise « joueurs » seulement s'il reste assez d'innocents pour garder le doute */
+  G.clueOrder=(n-G.assassinCount>=3)?shuffle(["s","r","r"]):["r","r","r"];
   G.manche=1;G.phase="distribution";
   G.players.forEach(function(p){
-    if(p.id===assassin.id){
-      var t="Tu es l'assassin. Tu as le couteau. Même si on te le prend, tu restes l'assassin.";
+    if(isAssassinId(p.id)){
+      var t=(G.assassinCount>1?"Tu es l'un des "+G.assassinCount+" assassins.":"Tu es l'assassin.")+
+        (p.id===knifeAssassin.id?" Tu as le couteau.":" Le couteau est chez un autre assassin.")+
+        " Même sans couteau, tu restes assassin.";
       notify(p.id,t);recordAction(p.id,t);
     }else{
-      var t2="Tu n'es pas l'assassin. Le couteau est chez lui… pour l'instant.";
+      var t2="Tu n'es pas assassin. Le couteau est chez l'un d'eux… pour l'instant.";
       notify(p.id,t2);recordAction(p.id,t2);
     }
   });
@@ -650,9 +768,14 @@ function startFirstManche(){
 function revealClue(){
   var cat=G.clueOrder[G.manche-1];
   var innocent=catList(cat).map(function(o){return cat+":"+o.id;})
-    .filter(function(c){return c.split(":")[1]!==G.solution[cat]&&G.publicElim.indexOf(c)<0;});
+    .filter(function(c){
+      var id=c.split(":")[1];
+      if(cat==="s"&&isAssassinId(id))return false;
+      return id!==G.solution[cat]&&G.publicElim.indexOf(c)<0;
+    });
   var n=G.players.length;
   var count=cat==="s"?(n<=4?1:2):(n<=3?1:2);
+  if(cat==="s")count=Math.min(count,Math.max(1,innocent.length-2));
   var picked=shuffle(innocent.slice()).slice(0,count);
   picked.forEach(addPublicElim);
   if(cat==="s")picked.forEach(function(c){
@@ -720,11 +843,15 @@ function resolveJournal(){
 function doJournal(p,a){
   if(!G.currentJournal||G.currentJournal.pid!==p.id)return false;
   if(a.decline){
+    if(!G.journalHistory)G.journalHistory=[];
+    G.journalHistory.push({pid:p.id,declined:true});
     recordAction(p.id,"Journal : renoncé.");
     resolveJournal();return true;
   }
   var target=playerById(a.targetId);
   if(!target)return false;
+  if(!G.journalHistory)G.journalHistory=[];
+  G.journalHistory.push({pid:p.id,targetId:target.id,declined:false});
   var txt=journalText(target);
   notify(p.id,txt);
   recordAction(p.id,"Journal consulté : "+txt);
@@ -743,7 +870,7 @@ function doEvent(p,a){
     var target=playerById(a.targetId);
     if(!target||target.id===p.id)return false;
     target.hand.forEach(function(c){addKnown(p,c);});
-    if(hist){hist.targetId=target.id;}
+    if(hist){hist.targetId=target.id;hist.seenCards=target.hand.slice();hist.knifeSeen=hasKnife(target);}
     var knifeNote=hasKnife(target)?" Il a le couteau !":" Pas de couteau.";
     var seen=target.name+" : "+(target.hand.length?target.hand.map(function(c){return cardName(c);}).join(", "):"main vide")+"."+knifeNote;
     notify(p.id,seen);
@@ -763,7 +890,7 @@ function doEvent(p,a){
     var received=victim.hand.splice(takeIdx,1)[0];
     p.hand.push(received);addKnown(p,received);
     victim.hand.push(given);addKnown(victim,given);
-    if(hist){hist.targetId=victim.id;}
+    if(hist){hist.targetId=victim.id;hist.given=given;hist.received=received;}
     var actorKnife=received==="w:couteau"?" Tu as pris le couteau !"
       :(given==="w:couteau"?" Tu as donné le couteau.":"");
     var actorTxt="Donné "+cardName(given)+", reçu "+cardName(received)+" ("+victim.name+")."+actorKnife;
@@ -781,12 +908,15 @@ function doEvent(p,a){
     if(!A||!B||A.id===B.id)return false;
     if(G.players.length>2&&(A.id===p.id||B.id===p.id))return false; /* il ne doit pas voir les cartes */
     var aHadKnife=hasKnife(A),bHadKnife=hasKnife(B);
+    var beforeA=A.hand.slice(),beforeB=B.hand.slice();
     var sizeA=A.hand.length;
     var pool=shuffle(A.hand.concat(B.hand));
     A.hand=pool.slice(0,sizeA);B.hand=pool.slice(sizeA);
     A.hand.forEach(function(c){addKnown(A,c);});
     B.hand.forEach(function(c){addKnown(B,c);});
-    if(hist){hist.targetA=A.id;hist.targetB=B.id;}
+    if(hist){hist.targetA=A.id;hist.targetB=B.id;
+      hist.beforeA=beforeA;hist.beforeB=beforeB;
+      hist.afterA=A.hand.slice();hist.afterB=B.hand.slice();}
     var actorTxt2="Mélangé "+A.name+" et "+B.name+".";
     notify(p.id,actorTxt2);
     recordAction(p.id,"Mélangeur — "+actorTxt2);
@@ -832,7 +962,7 @@ function endDiscussion(){
   botDeclarations();
   if(G.manche>=3){
     G.phase="accusation";
-    log("<b>Accusations.</b>","big");
+    log("<b>Vote final.</b>","big");
     G.players.forEach(function(p){
       if(p.isBot||!p.connected)p.accusation=botGuess(p);
     });
@@ -863,7 +993,9 @@ function botDeclarations(){
       card=truthful[Math.floor(Math.random()*truthful.length)];
     }else if(Math.random()<0.55){
       var cat=Math.random()<0.5?"s":"r";
-      card=cat+":"+G.solution[cat]; /* bluff : déclare l'assassin ou la pièce hors de cause */
+      /* bluff : déclare un assassin ou la pièce hors de cause */
+      card=cat==="s"?"s:"+assassinIds()[Math.floor(Math.random()*assassinIds().length)]
+                    :"r:"+G.solution.r;
     }else{
       var pool=allCards().filter(function(c){return cardCat(c)!=="w"&&p.hand.indexOf(c)<0&&G.publicElim.indexOf(c)<0;});
       card=pool[Math.floor(Math.random()*pool.length)];
@@ -896,6 +1028,12 @@ function checkDebateDone(){
     return esc(p.name)+" → <b>"+esc(t?t.name:"?")+"</b>";
   }).join(" · ");
   G.lastDebate={question:question,results:results};
+  if(!G.debateHistory)G.debateHistory=[];
+  G.debateHistory.push({manche:nextManche-1,question:question,
+    resultsText:G.players.map(function(p){
+      var t=playerById(G.debate.votes[p.id]);
+      return p.name+" → "+(t?t.name:"?");
+    }).join(" · ")});
   G.players.forEach(function(p){
     var t=playerById(G.debate.votes[p.id]);
     if(!t)return;
@@ -918,30 +1056,102 @@ function candidatesFor(p,cat){
     .filter(function(c){return G.publicElim.indexOf(c)<0&&(!p||p.known.indexOf(c)<0);});
 }
 function botGuess(p){
-  var guess={};
-  ["s","r"].forEach(function(cat){
-    var cand=candidatesFor(p,cat);
-    if(!cand.length)cand=catList(cat).map(function(o){return cat+":"+o.id;});
-    guess[cat]=cand[Math.floor(Math.random()*cand.length)].split(":")[1];
-  });
-  return guess;
+  var k=effectiveAssassinCount();
+  var cand=candidatesFor(p,"s").map(function(c){return c.split(":")[1];});
+  if(cand.length<k)cand=G.players.map(function(q){return q.id;});
+  var picks=shuffle(cand.slice()).slice(0,k);
+  var rooms=candidatesFor(p,"r");
+  if(!rooms.length)rooms=catList("r").map(function(o){return "r:"+o.id;});
+  return {s:picks,r:rooms[Math.floor(Math.random()*rooms.length)].split(":")[1]};
 }
 function checkAccusationsDone(){
   if(G.phase!=="accusation")return;
   if(!G.players.every(function(p){return !!p.accusation;}))return;
   G.players.forEach(function(p){
-    p.score=(p.accusation.s===G.solution.s?1:0)+(p.accusation.r===G.solution.r?1:0);
+    var hits=(p.accusation.s||[]).filter(function(id){return isAssassinId(id);}).length;
+    p.score=hits+(p.accusation.r===G.solution.r?1:0);
   });
   var best=Math.max.apply(null,G.players.map(function(p){return p.score;}));
   G.winners=G.players.filter(function(p){return p.score===best;}).map(function(p){return p.id;});
+  /* d'abord le récapitulatif de tout ce qui s'est passé, l'assassin n'est dévoilé qu'après */
+  G.phase="recap";G.recapReady={};
+  log("<b>Récapitulatif.</b>","big");
+}
+function checkRecapReady(){
+  if(!G||G.phase!=="recap")return false;
+  var waiting=G.players.filter(function(p){return !p.isBot&&p.connected&&!(G.recapReady&&G.recapReady[p.id]);});
+  if(waiting.length)return false;
+  revealAssassins();return true;
+}
+function revealAssassins(){
+  if(!G||G.phase!=="recap")return;
   G.phase="ended";
+  var best=Math.max.apply(null,G.players.map(function(p){return p.score||0;}));
   var names=G.players.filter(function(p){return G.winners.indexOf(p.id)>=0;})
     .map(function(p){return "<b>"+esc(p.name)+"</b>";}).join(" et ");
   var knifeHolder=null;
   G.players.forEach(function(p){if(hasKnife(p))knifeHolder=p;});
-  log("Assassin : <b>"+esc(cardName("s:"+G.solution.s))+"</b> · couteau · <b>"+esc(cardName("r:"+G.solution.r))+"</b>"+
-      (knifeHolder&&knifeHolder.id!==G.solution.s?" (couteau chez "+esc(knifeHolder.name)+")":""),"big");
-  log(names+" : "+best+"/2.","big");
+  var assassinNames=assassinIds().map(function(id){return "<b>"+esc(cardName("s:"+id))+"</b>";}).join(" et ");
+  log((assassinIds().length>1?"Assassins : ":"Assassin : ")+assassinNames+
+      " · couteau · <b>"+esc(cardName("r:"+G.solution.r))+"</b>"+
+      (knifeHolder&&!isAssassinId(knifeHolder.id)?" (couteau chez "+esc(knifeHolder.name)+")":""),"big");
+  log(names+" : "+best+"/"+(effectiveAssassinCount()+1)+".","big");
+}
+/* récapitulatif complet, sans dévoiler l'assassin : expertise, événements en détail,
+   journal, déclarations, questions de discussion et vote final, manche par manche */
+function buildRecap(){
+  if(!G)return[];
+  function pname(id){var p=playerById(id);return p?p.name:"?";}
+  function cardsText(list){
+    if(!list||!list.length)return"main vide";
+    return list.map(function(c){return cardName(c);}).join(", ");
+  }
+  var items=[];
+  for(var m=1;m<=3;m++){
+    (G.clues||[]).filter(function(c){return c.manche===m;}).forEach(function(c){
+      items.push({manche:m,kind:"clue",title:"Expertise",
+        text:c.text.replace(/<[^>]+>/g,"").replace(/^Expertise : /,"")});
+    });
+    (G.eventHistory||[]).filter(function(ev){return ev.manche===m;}).forEach(function(ev){
+      var actor=pname(ev.pid),title=EVENTS[ev.type].name,text="";
+      if(ev.declined){
+        text=actor+" était le "+title.toLowerCase()+", mais a renoncé.";
+      }else if(ev.type==="fouineur"){
+        text=actor+" a fouiné chez "+pname(ev.targetId)+" : "+cardsText(ev.seenCards)+"."+
+          (ev.knifeSeen?" Il avait le couteau !":" Pas de couteau.");
+      }else if(ev.type==="voleur"){
+        text=actor+" a échangé avec "+pname(ev.targetId)+" : donné "+cardName(ev.given||"")+
+          ", reçu "+cardName(ev.received||"")+"."+
+          (ev.received==="w:couteau"?" "+actor+" a pris le couteau !":
+           ev.given==="w:couteau"?" "+actor+" a donné le couteau à "+pname(ev.targetId)+" !":"");
+      }else{
+        text=actor+" a mélangé les cartes de "+pname(ev.targetA)+" et "+pname(ev.targetB)+". "+
+          pname(ev.targetA)+" : "+cardsText(ev.beforeA)+" → "+cardsText(ev.afterA)+". "+
+          pname(ev.targetB)+" : "+cardsText(ev.beforeB)+" → "+cardsText(ev.afterB)+".";
+      }
+      items.push({manche:m,kind:ev.type,title:title+" — "+actor,text:text});
+    });
+    if(m===3)(G.journalHistory||[]).forEach(function(j){
+      items.push({manche:3,kind:"journal",title:"Journal — "+pname(j.pid),
+        text:j.declined?pname(j.pid)+" pouvait consulter un journal, mais a renoncé."
+                       :pname(j.pid)+" a consulté le journal d'actions de "+pname(j.targetId)+"."});
+    });
+    (G.declarations||[]).filter(function(d){return d.manche===m;}).forEach(function(d){
+      items.push({manche:m,kind:"declare",title:"Déclaration — "+pname(d.pid),
+        text:pname(d.pid)+" a déclaré "+cardName(d.card)+" innocent."});
+    });
+    (G.debateHistory||[]).filter(function(d){return d.manche===m;}).forEach(function(d){
+      items.push({manche:m,kind:"debate",title:"Question de discussion",
+        text:"« "+d.question+" » "+d.resultsText});
+    });
+  }
+  G.players.forEach(function(p){
+    if(!p.accusation)return;
+    var picks=(p.accusation.s||[]).map(function(id){return pname(id);}).join(", ");
+    items.push({manche:3,kind:"vote",title:"Vote final — "+p.name,
+      text:p.name+" a désigné "+picks+" · "+cardName("r:"+p.accusation.r)+"."});
+  });
+  return items;
 }
 function handleAction(pid,a){
   if(role!=="host"||!a)return;
@@ -957,6 +1167,10 @@ function handleAction(pid,a){
       if(!taken)p.avatarId=a.avatarId;
     }
     if(pid===myId){
+      if(a.kind==="setAssassinCount"){
+        var wanted=parseInt(a.count,10);
+        if(wanted>=1&&wanted<=3)G.assassinCount=wanted;
+      }
       if(a.kind==="addBot")addBot();
       if(a.kind==="removeBot"){for(var i=G.players.length-1;i>=0;i--)if(G.players[i].isBot){G.players.splice(i,1);break;}}
       if(a.kind==="start")startGame();
@@ -967,8 +1181,8 @@ function handleAction(pid,a){
     if(pid===myId&&a.kind==="restart"){
       clearTimeout(discussionTimer);
       G.phase="lobby";G.winners=[];G.currentEvent=null;G.eventHistory=[];G.eventDeck=[];
-      G.debate=null;G.lastDebate=null;G.currentJournal=null;G.journalDone=false;
-      G.personal={};G.discussionEndsAt=null;G.discussionReady={};
+      G.debate=null;G.lastDebate=null;G.debateHistory=[];G.currentJournal=null;G.journalDone=false;G.journalHistory=[];
+      G.personal={};G.discussionEndsAt=null;G.discussionReady={};G.recapReady={};G.solution=null;
       G.players.forEach(function(q){q.hand=[];q.known=[];q.accusation=null;q.score=null;q.wasFouineur=false;q.ackedHand=false;});
       log("Nouvelle partie.","sys");
     }
@@ -1027,16 +1241,31 @@ function handleAction(pid,a){
     broadcast();return;
   }
   if(G.phase==="accusation"){
-    if(a.kind==="accuse"&&a.guess&&playerById(a.guess.s)&&byId(ROOMS,a.guess.r)){
-      p.accusation={s:a.guess.s,r:a.guess.r};
-      log("<b>"+esc(p.name)+"</b> a accusé.","sys");
-      recordAction(p.id,"Accusation : "+cardName("s:"+a.guess.s)+" · "+cardName("r:"+a.guess.r)+".");
-      checkAccusationsDone();
+    if(a.kind==="accuse"&&a.guess&&byId(ROOMS,a.guess.r)){
+      var picks=Array.isArray(a.guess.s)?a.guess.s:[a.guess.s];
+      var valid=picks.length===effectiveAssassinCount()&&
+        picks.every(function(id,i){return playerById(id)&&picks.indexOf(id)===i;});
+      if(valid){
+        p.accusation={s:picks.slice(),r:a.guess.r};
+        log("<b>"+esc(p.name)+"</b> a voté.","sys");
+        recordAction(p.id,"Vote final : "+picks.map(function(id){return cardName("s:"+id);}).join(", ")+
+          " · "+cardName("r:"+a.guess.r)+".");
+        checkAccusationsDone();
+      }
     }
     if(pid===myId&&a.kind==="closeAccusations"){
       G.players.forEach(function(q){if(!q.accusation)q.accusation=botGuess(q);});
       checkAccusationsDone();
     }
+    broadcast();return;
+  }
+  if(G.phase==="recap"){
+    if(a.kind==="readyRecap"){
+      if(!G.recapReady)G.recapReady={};
+      G.recapReady[p.id]=!G.recapReady[p.id];
+      checkRecapReady();
+    }
+    if(pid===myId&&a.kind==="revealAssassins")revealAssassins();
     broadcast();return;
   }
 }
@@ -1362,7 +1591,7 @@ function startSolo(){
 }
 
 /* ================= Rendu ================= */
-var ui={accuse:{s:null,r:null},ev:{target:null,ownCard:null,a:null,b:null},evKey:"",drawerOpen:false,boardOpen:false,secretKey:"",secretDismissed:false,secretOpen:false,journalTarget:null};
+var ui={accuse:{s:[],r:null},ev:{target:null,ownCard:null,a:null,b:null},evKey:"",drawerOpen:false,boardOpen:false,secretKey:"",secretIntroKey:"",secretDismissed:false,secretOpen:false,journalTarget:null};
 var lastLogLen=0,lastChatLen=0,lastHandSig="",revealQueue=[],revealShowing=false;
 function showScreen(name){
   ["home","lobby","game"].forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name);});
@@ -1371,7 +1600,7 @@ function showScreen(name){
   if(roomCode)$("codeChipVal").textContent=roomCode;
 }
 function enterLobby(){lastNoticeId=0;lastLogLen=0;lastChatLen=0;lastHandSig="";revealQueue=[];revealShowing=false;
-  ui.accuse={s:null,r:null};ui.drawerOpen=false;ui.boardOpen=false;ui.secretKey="";ui.secretOpen=false;showScreen("lobby");}
+  ui.accuse={s:[],r:null};ui.drawerOpen=false;ui.boardOpen=false;ui.secretKey="";ui.secretIntroKey="";ui.secretOpen=false;showScreen("lobby");}
 var toastTimer=null;
 function toast(text){
   var t=$("toast");t.textContent=text;t.classList.add("show");
@@ -1425,7 +1654,7 @@ function showNextReveal(){
 }
 function render(){
   if(!V)return;
-  if(V.phase==="lobby"){showScreen("lobby");renderLobby();}
+  if(V.phase==="lobby"){ui.secretKey="";ui.secretIntroKey="";showScreen("lobby");renderLobby();}
   else{showScreen("game");renderGame();}
   maybeReveal();
 }
@@ -1442,6 +1671,14 @@ function renderLobby(){
   $("startBtn").textContent=V.players.length<2?"2 joueurs minimum":"Lancer ("+V.players.length+")";
   $("addBotBtn").disabled=V.players.length>=8;
   $("removeBotBtn").disabled=!V.players.some(function(p){return p.isBot;});
+  var ac=V.assassinCount||1;
+  $("assassinInfo").textContent=ac>1?ac+" assassins dans la partie":"1 assassin dans la partie";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-assassins]"),function(b){
+    var c=parseInt(b.getAttribute("data-assassins"),10);
+    b.classList.toggle("on",c===ac);
+    b.disabled=c>V.players.length-1;
+    b.onclick=function(){sendAction({kind:"setAssassinCount",count:c});};
+  });
   $("lobbyPlayers").innerHTML=V.players.map(function(p){
     return '<div class="prow">'+avatarSvg(p.avatarId,"avatar sm")+
       '<span class="nm">'+esc(p.name)+(p.id===V.myId?" (toi)":"")+'</span>'+
@@ -1478,26 +1715,27 @@ function renderGame(){
     where="Manche "+V.manche+"/3 · Discussion"; turnTxt="";
   }else if(V.phase==="debate"){
     where="Question"; turnTxt="";
-  }else if(V.phase==="accusation"){where="Accusations";turnTxt="";}
+  }else if(V.phase==="accusation"){where="Vote final";turnTxt="";}
+  else if(V.phase==="recap"){where="Récapitulatif";turnTxt="";}
   else{where="Terminé";turnTxt="";}
   $("statusWhere").textContent=where;
   $("statusTurn").textContent=turnTxt;
   var dots="";
   for(var i=0;i<3;i++){
-    var done=(V.phase==="accusation"||V.phase==="ended")||i<V.manche-1;
+    var done=(V.phase==="accusation"||V.phase==="recap"||V.phase==="ended")||i<V.manche-1;
     var now=!done&&i===V.manche-1&&V.phase!=="lobby";
     dots+='<i class="'+(done?"done":now?"now":"")+'"></i>';
   }
   $("qDots").innerHTML=dots;
   /* indice */
   var cb=$("clueBanner");
-  if(V.clues.length){
+  if(V.clues.length&&V.phase!=="recap"&&V.phase!=="ended"){
     var last=V.clues[V.clues.length-1];
     cb.innerHTML=last.text;
     cb.classList.remove("hidden");
   }else cb.classList.add("hidden");
   var db=$("debateBanner");
-  if(V.lastDebate&&V.phase!=="debate"){
+  if(V.lastDebate&&V.phase!=="debate"&&V.phase!=="recap"&&V.phase!=="ended"){
     db.innerHTML="<b>"+esc(V.lastDebate.question)+"</b><br>"+V.lastDebate.results;
     db.classList.remove("hidden");
   }else db.classList.add("hidden");
@@ -1523,7 +1761,7 @@ function renderGame(){
   if(V.chat.length!==lastChatLen){lastChatLen=V.chat.length;$("chatList").scrollTop=$("chatList").scrollHeight;}
 }
 function renderBoard(){
-  var combos=1,cols="",summary=[];
+  var combos=1,cols="",summary=[],remainingByCat={};
   ["s","r"].forEach(function(cat){
     var remaining=0;
     var rows=catList(cat).map(function(o){
@@ -1538,10 +1776,14 @@ function renderBoard(){
         (decl?'<span class="ds"><span class="decl">déclaré ×'+decl+'</span></span>':"")+'</span>'+
         '<span class="st">'+stTxt+'</span></div>';
     }).join("");
-    combos*=Math.max(remaining,1);
+    remainingByCat[cat]=remaining;
     summary.push(remaining+" "+CATS[cat].label.toLowerCase());
     cols+='<div class="board-col"><h4>'+CATS[cat].label+' <span>· '+remaining+'</span></h4>'+rows+'</div>';
   });
+  /* combinaisons : choisir les assassins parmi les joueurs possibles, × les pièces possibles */
+  var k=V.assassinCount||1,nS=remainingByCat.s||0,choose=1;
+  if(nS>=k){for(var ci=0;ci<k;ci++)choose=choose*(nS-ci)/(ci+1);}
+  combos=Math.round(choose)*Math.max(remainingByCat.r||0,1);
   $("boardPanel").innerHTML='<details class="board-details" id="boardDetails"'+(ui.boardOpen?" open":"")+'>'+
     '<summary><span class="board-title">Ce qu\'on sait</span>'+
     '<span class="board-summary">'+esc(summary.join(" · "))+' possibles</span>'+
@@ -1555,8 +1797,8 @@ function renderBoard(){
 }
 function renderHand(){
   var drawer=$("secretDrawer");
-  drawer.classList.toggle("hidden",V.phase==="ended");
-  drawer.classList.toggle("open",ui.drawerOpen&&V.phase!=="ended");
+  drawer.classList.toggle("hidden",V.phase==="ended"||V.phase==="recap");
+  drawer.classList.toggle("open",ui.drawerOpen&&V.phase!=="ended"&&V.phase!=="recap");
   $("drawerToggle").setAttribute("aria-expanded",ui.drawerOpen?"true":"false");
   $("drawerTitle").textContent="Mes cartes ("+V.myHand.length+")";
   var box=$("handCards");
@@ -1566,7 +1808,7 @@ function renderHand(){
 }
 function renderDeclareBar(){
   var bar=$("declareBar");
-  if(V.phase==="ended"||V.phase==="lobby"){bar.innerHTML="";return;}
+  if(V.phase==="ended"||V.phase==="recap"||V.phase==="lobby"){bar.innerHTML="";return;}
   var canDeclare=(V.phase==="event"||V.phase==="journal"||V.phase==="discussion");
   bar.innerHTML='<button class="btn gold js-my-actions" type="button">Mes actions ('+(V.myActions||[]).length+')</button>'+
     (canDeclare?'<button class="btn" id="declareBtn" type="button" '+(V.myDeclared?"disabled":"")+'>'+
@@ -1601,22 +1843,110 @@ function openSecretScreen(){
   ui.secretOpen=true;ui.secretDismissed=false;
   renderSecretScreen();
 }
+var secretIntroTimer=null;
+function clearSecretIntroTimer(){if(secretIntroTimer){clearTimeout(secretIntroTimer);secretIntroTimer=null;}}
 function maskSecretScreen(){
+  clearSecretIntroTimer();
   ui.secretOpen=false;ui.secretDismissed=true;closeModal();
 }
 function finishSecret(action){
+  clearSecretIntroTimer();
   ui.secretOpen=false;ui.secretDismissed=true;closeModal();
   sendAction(action);
 }
+/* image du rôle : un médaillon illustré par événement spécial */
+function eventEmblem(type){
+  var spark=function(x,y,s,d){
+    return '<path class="emblem-twinkle" style="animation-delay:'+d+'s" fill="#e6c98a" d="M'+x+' '+(y-s)+' L'+(x+s*.28)+' '+(y-s*.28)+' L'+(x+s)+' '+y+' L'+(x+s*.28)+' '+(y+s*.28)+' L'+x+' '+(y+s)+' L'+(x-s*.28)+' '+(y+s*.28)+' L'+(x-s)+' '+y+' L'+(x-s*.28)+' '+(y-s*.28)+' Z"/>';
+  };
+  var art="",bg="",label="";
+  if(type==="fouineur"){
+    bg="#173d2c";label="Fouineur : un œil sous une loupe";
+    art='<path d="M34 102 Q100 44 166 102 Q100 158 34 102Z" fill="#fff7e6" stroke="#c9a45c" stroke-width="4"/>'+
+      '<circle cx="100" cy="101" r="27" fill="#c9930a"/><circle cx="100" cy="101" r="12" fill="#201408"/>'+
+      '<circle cx="91" cy="92" r="5" fill="#fff7e6"/>'+
+      '<path d="M52 74 L44 60 M82 60 L78 45 M118 60 L122 45 M148 74 L156 60" stroke="#e6c98a" stroke-width="5" stroke-linecap="round"/>'+
+      '<g class="emblem-bob"><circle cx="140" cy="134" r="31" fill="rgba(255,255,255,.16)" stroke="#e6c98a" stroke-width="9"/>'+
+      '<path d="M162 156 L184 178" stroke="#8a5a2b" stroke-width="13" stroke-linecap="round"/>'+
+      '<path d="M122 118 Q130 108 142 107" fill="none" stroke="#fff7e6" stroke-width="5" stroke-linecap="round"/></g>';
+  }else if(type==="voleur"){
+    bg="#4a1420";label="Voleur : un masque et des pièces d'or";
+    art='<rect x="46" y="42" width="60" height="86" rx="9" transform="rotate(-15 76 85)" fill="#f4ead3" stroke="#c9a45c" stroke-width="3"/>'+
+      '<rect x="94" y="42" width="60" height="86" rx="9" transform="rotate(15 124 85)" fill="#eadfc2" stroke="#c9a45c" stroke-width="3"/>'+
+      '<path d="M30 92 L8 80 M170 92 L192 80" stroke="#c9a45c" stroke-width="5" stroke-linecap="round"/>'+
+      '<g class="emblem-bob"><path d="M36 88 Q68 60 100 78 Q132 60 164 88 Q158 124 124 119 Q108 113 100 102 Q92 113 76 119 Q42 124 36 88Z" '+
+      'fill="#191410" stroke="#e6c98a" stroke-width="4"/>'+
+      '<ellipse cx="71" cy="93" rx="14" ry="7.5" transform="rotate(-7 71 93)" fill="#f7efdb"/>'+
+      '<ellipse cx="129" cy="93" rx="14" ry="7.5" transform="rotate(7 129 93)" fill="#f7efdb"/></g>'+
+      '<g fill="#e6c98a" stroke="#a8823f" stroke-width="3"><circle cx="66" cy="152" r="15"/>'+
+      '<circle cx="100" cy="162" r="17"/><circle cx="134" cy="152" r="15"/></g>'+
+      '<g fill="none" stroke="#a8823f" stroke-width="2.5"><circle cx="66" cy="152" r="8"/>'+
+      '<circle cx="100" cy="162" r="9.5"/><circle cx="134" cy="152" r="8"/></g>';
+  }else if(type==="melangeur"){
+    bg="#26355c";label="Mélangeur : deux cartes qui se mélangent";
+    art='<path d="M48 52 A66 66 0 0 1 146 40" fill="none" stroke="#e6c98a" stroke-width="6" stroke-linecap="round"/>'+
+      '<polygon points="146,26 160,44 138,50" fill="#e6c98a"/>'+
+      '<path d="M152 150 A66 66 0 0 1 54 162" fill="none" stroke="#e6c98a" stroke-width="6" stroke-linecap="round"/>'+
+      '<polygon points="54,176 40,158 62,152" fill="#e6c98a"/>'+
+      '<g class="emblem-shuffle-l"><rect x="46" y="58" width="58" height="84" rx="9" fill="#f4ead3" stroke="#c9a45c" stroke-width="3"/>'+
+      '<polygon points="75,80 92,100 75,120 58,100" fill="#7a1f2b"/></g>'+
+      '<g class="emblem-shuffle-r"><rect x="96" y="58" width="58" height="84" rx="9" fill="#eadfc2" stroke="#c9a45c" stroke-width="3"/>'+
+      '<polygon points="125,80 142,100 125,120 108,100" fill="#1e7a4c"/></g>';
+  }else{
+    bg="#4a3418";label="Journal : un livre ouvert";
+    art='<path d="M100 58 Q70 42 38 52 L38 146 Q70 136 100 152 Q130 136 162 146 L162 52 Q130 42 100 58Z" fill="#7a1f2b"/>'+
+      '<path d="M100 64 Q73 50 46 59 L46 140 Q73 131 100 145 Q127 131 154 140 L154 59 Q127 50 100 64Z" fill="#f7efdb"/>'+
+      '<path d="M100 64 L100 145" stroke="#c9b586" stroke-width="3"/>'+
+      '<g stroke="#8a744a" stroke-width="4" stroke-linecap="round">'+
+      '<path d="M58 78 Q74 72 90 79 M58 94 Q74 88 90 95 M58 110 Q74 104 90 111"/>'+
+      '<path d="M110 79 Q126 72 142 78 M110 95 Q126 88 142 94 M110 111 Q126 104 142 110"/></g>'+
+      '<polygon points="92,140 108,140 108,172 100,162 92,172" fill="#9c2b3a"/>';
+  }
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="'+esc(label)+'">'+
+    '<circle cx="100" cy="100" r="93" fill="'+bg+'"/>'+
+    '<circle cx="100" cy="100" r="93" fill="none" stroke="#c9a45c" stroke-width="4"/>'+
+    '<circle class="emblem-orbit" cx="100" cy="100" r="82" fill="none" stroke="rgba(230,201,138,.55)" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>'+
+    art+spark(34,36,10,0)+spark(168,30,8,.5)+spark(178,104,7,.9)+'</svg>';
+}
+function secretHeadHtml(type,title,sub){
+  return '<div class="secret-head"><div class="secret-emblem">'+eventEmblem(type)+'</div>'+
+    '<div><h2>'+esc(title)+'</h2><p class="sub">'+esc(sub)+'</p></div></div>';
+}
+/* petite animation d'annonce, puis l'écran de choix des joueurs */
+function renderEventIntro(task){
+  var isJournal=task.kind==="journal";
+  var type=isJournal?"journal":V.currentEvent.type;
+  var name=isJournal?"Le Journal":EVENTS[type].name;
+  var desc=isJournal?"Vois ce qu'un joueur a fait : fouiné, volé, mélangé… ou rien.":EVENTS[type].desc;
+  openModal('<div class="event-intro">'+
+    '<span class="intro-spark s1" aria-hidden="true">✦</span><span class="intro-spark s2" aria-hidden="true">✦</span>'+
+    '<span class="intro-spark s3" aria-hidden="true">✦</span><span class="intro-spark s4" aria-hidden="true">✦</span>'+
+    '<span class="intro-spark s5" aria-hidden="true">✦</span><span class="intro-spark s6" aria-hidden="true">✦</span>'+
+    '<p class="event-kicker">✦ Événement spécial ✦</p>'+
+    '<div class="event-emblem">'+eventEmblem(type)+'</div>'+
+    '<p class="event-you">'+(isJournal?"À toi de consulter":"Tu es le")+'</p>'+
+    '<h2 class="event-name">'+esc(name)+'</h2>'+
+    '<p class="event-desc">'+esc(desc)+'</p>'+
+    '<button class="btn primary event-go" id="eventIntroBtn" type="button">Choisir</button></div>');
+  function advance(){
+    clearSecretIntroTimer();
+    var t=mySecretTask();
+    if(ui.secretOpen&&t&&t.key===task.key)renderSecretScreen();
+  }
+  $("eventIntroBtn").addEventListener("click",advance);
+  clearSecretIntroTimer();
+  if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))
+    secretIntroTimer=setTimeout(advance,3400);
+}
 function renderSecretScreen(){
   var task=mySecretTask();if(!task)return;
+  if(ui.secretIntroKey!==task.key){ui.secretIntroKey=task.key;renderEventIntro(task);return;}
   var me=meView();
   if(task.kind==="journal"){
     var ready=!!ui.journalTarget;
     var t=null;V.players.forEach(function(p){if(p.id===ui.journalTarget)t=p;});
-    openModal("<h2>Journal d'un joueur</h2>"+
-      '<p class="sub">Secret. Fouiné, volé, mélangé… ou rien.</p>'+
-      '<div class="pick-label">Qui ?</div><div class="pick-grid">'+
+    openModal(secretHeadHtml("journal","Journal d'un joueur","Secret. Fouiné, volé, mélangé… ou rien.")+
+      '<div class="secret-choices"><div class="pick-label">Qui ?</div><div class="pick-grid">'+
       V.players.map(function(p){
         return '<button type="button" class="pick'+(ui.journalTarget===p.id?" on":"")+'" data-jtarget="'+p.id+'">'+
           avatarSvg(p.avatarId,"avatar xs")+' '+esc(p.name)+(p.id===V.myId?" (toi)":"")+'</button>';
@@ -1625,7 +1955,7 @@ function renderSecretScreen(){
       (ready?"Journal de "+esc(t.name)+".":"Choisis un joueur.")+'</span>'+
       '<button class="btn onpanel" id="secretMaskBtn" type="button" style="width:auto">Masquer</button>'+
       '<button class="btn" id="journalDeclineBtn" type="button" style="background:rgba(42,33,24,.08);color:var(--ink);border-color:#c4ad77">Renoncer</button>'+
-      '<button class="btn primary" id="journalConfirmBtn" type="button" '+(ready?"":"disabled")+'>Voir</button></div>');
+      '<button class="btn primary" id="journalConfirmBtn" type="button" '+(ready?"":"disabled")+'>Voir</button></div></div>');
     bindAll("[data-jtarget]",function(el){ui.journalTarget=el.getAttribute("data-jtarget");renderSecretScreen();});
     $("secretMaskBtn").addEventListener("click",maskSecretScreen);
     $("journalDeclineBtn").addEventListener("click",function(){finishSecret({kind:"journal",decline:true});});
@@ -1672,13 +2002,12 @@ function renderSecretScreen(){
     var A=null,B=null;V.players.forEach(function(p){if(p.id===ui.ev.a)A=p;if(p.id===ui.ev.b)B=p;});
     summary=ready?"Mélanger "+A.name+" et "+B.name+".":"Choisis deux joueurs.";
   }
-  openModal("<h2>Tu es le "+esc(info.name)+"</h2>"+
-    '<p class="sub">Secret. '+esc(info.desc)+'</p>'+
-    body+
+  openModal(secretHeadHtml(ev.type,"Tu es le "+info.name,"Secret. "+info.desc)+
+    '<div class="secret-choices">'+body+
     '<div class="ask-row"><span class="summary" style="color:var(--ink)">'+esc(summary)+'</span>'+
     '<button class="btn onpanel" id="secretMaskBtn" type="button" style="width:auto">Masquer</button>'+
     '<button class="btn" id="evDeclineBtn" type="button" style="background:rgba(42,33,24,.08);color:var(--ink);border-color:#c4ad77">Renoncer</button>'+
-    '<button class="btn primary" id="evConfirmBtn" type="button" '+(ready?"":"disabled")+'>Confirmer</button></div>');
+    '<button class="btn primary" id="evConfirmBtn" type="button" '+(ready?"":"disabled")+'>Confirmer</button></div></div>');
   bindAll("[data-evtarget]",function(el){ui.ev.target=el.getAttribute("data-evtarget");renderSecretScreen();});
   bindAll("[data-evown]",function(el){ui.ev.ownCard=el.getAttribute("data-evown");renderSecretScreen();});
   bindAll("[data-evmix]",function(el){
@@ -1753,10 +2082,12 @@ function renderDistributionPanel(box,me){
     (role==="host"?'<button class="btn small" id="forceDistBtn" type="button">Commencer sans attendre</button>':"")+
     '</div>';
   var vb=$("viewHandBtn");if(vb)vb.addEventListener("click",function(){
-    var isAssassin=V.myHand.indexOf("w:couteau")>=0;
-    revealQueue.push({title:"Tes cartes",
-      text:isAssassin?"Tu es l'assassin. Tu as le couteau.":"Tu n'es pas l'assassin.",
-      cards:V.myHand.slice()});
+    var hasKnifeNow=V.myHand.indexOf("w:couteau")>=0;
+    var txt=V.amAssassin
+      ?((V.assassinCount>1?"Tu es l'un des "+V.assassinCount+" assassins.":"Tu es l'assassin.")+
+        (hasKnifeNow?" Tu as le couteau.":" Le couteau est chez un autre assassin."))
+      :"Tu n'es pas assassin.";
+    revealQueue.push({title:"Tes cartes",text:txt,cards:V.myHand.slice()});
     showNextReveal();});
   var fb=$("forceDistBtn");if(fb)fb.addEventListener("click",function(){sendAction({kind:"forceDistribution"});});
 }
@@ -1787,61 +2118,122 @@ function renderTurnPanel(me){
   if(V.phase==="discussion"){renderDiscussionPanel(box,me);return;}
   if(V.phase==="debate"){renderDebatePanel(box,me);return;}
   if(V.phase==="accusation"){renderAccusation(box,me);return;}
+  if(V.phase==="recap"){renderRecap(box,me);return;}
   if(V.phase==="ended"){renderEnded(box,me);return;}
   box.innerHTML='<div class="panel"><h3>Discutez !</h3></div>';
 }
 
 function renderAccusation(box,me){
+  var k=V.assassinCount||1;
   if(V.myAccusation){
     var waiting=V.players.filter(function(p){return !p.accusationSubmitted;});
-    box.innerHTML='<div class="panel light"><h3>Accusation déposée</h3>'+
-      '<p class="solution-line"><b>'+esc(cardName("s:"+V.myAccusation.s))+'</b> · couteau · <b>'+esc(cardName("r:"+V.myAccusation.r))+'</b></p>'+
+    var myPicks=(V.myAccusation.s||[]).map(function(id){return esc(cardName("s:"+id));}).join(", ");
+    box.innerHTML='<div class="panel light"><h3>Vote déposé</h3>'+
+      '<p class="solution-line"><b>'+myPicks+'</b> · couteau · <b>'+esc(cardName("r:"+V.myAccusation.r))+'</b></p>'+
       (waiting.length?'<p class="sub">En attente : '+waiting.map(function(p){return esc(p.name);}).join(", ")+'</p>':"")+
-      (role==="host"&&waiting.length?'<button class="btn primary" id="closeAccBtn" type="button">Clore</button>':"")+'</div>';
+      (role==="host"&&waiting.length?'<button class="btn primary" id="closeAccBtn" type="button">Clore le vote</button>':"")+'</div>';
     var cb=$("closeAccBtn");if(cb)cb.addEventListener("click",function(){sendAction({kind:"closeAccusations"});});
     return;
   }
+  if(!Array.isArray(ui.accuse.s))ui.accuse.s=[];
   var cols=["s","r"].map(function(cat){
-    return '<div><div class="pick-label" style="color:#7a6438">'+(cat==="s"?"Assassin":"Pièce")+'</div><div class="pick-grid">'+
+    var label=cat==="s"?(k>1?"Assassins ("+ui.accuse.s.length+"/"+k+")":"Assassin"):"Pièce";
+    return '<div><div class="pick-label" style="color:#7a6438">'+label+'</div><div class="pick-grid">'+
       catList(cat).map(function(o){
         var cid=cat+":"+o.id,st=cardState(cid);
         var disabled=(st==="elim"||st==="mine");
-        return '<button type="button" class="pick'+(ui.accuse[cat]===o.id?" on":"")+'" data-accuse="'+cid+'" '+
+        var on=cat==="s"?ui.accuse.s.indexOf(o.id)>=0:ui.accuse.r===o.id;
+        return '<button type="button" class="pick'+(on?" on":"")+'" data-accuse="'+cid+'" '+
           (disabled?"disabled":"")+' style="border-color:#c4ad77;background:rgba(255,255,255,.55);color:var(--ink)">'+
           (cat==="s"?avatarSvg(o.avatarId,"avatar xs")+" ":"")+esc(o.name)+(cat==="s"&&o.id===V.myId?" (toi)":"")+'</button>';
       }).join("")+'</div></div>';
   }).join("");
-  var ready=ui.accuse.s&&ui.accuse.r;
-  box.innerHTML='<div class="panel light"><h3>Accuse</h3>'+
+  var ready=ui.accuse.s.length===k&&ui.accuse.r;
+  var summary=ui.accuse.s.length||ui.accuse.r
+    ?ui.accuse.s.map(function(id){return cardName("s:"+id);}).join(", ")+
+      (ui.accuse.r?" · couteau · "+cardName("r:"+ui.accuse.r):"")
+    :(k>1?"Choisis "+k+" assassins et une pièce.":"Choisis un assassin et une pièce.");
+  box.innerHTML='<div class="panel light"><h3>Vote final</h3>'+
+    '<p class="sub">Qui '+(k>1?"sont les "+k+" assassins":"est l'assassin")+' ?</p>'+
     '<div class="accuse-cols">'+cols+'</div>'+
-    '<div class="ask-row"><span class="summary" style="color:var(--ink)">'+
-    (ready?esc(cardName("s:"+ui.accuse.s))+" · couteau · "+esc(cardName("r:"+ui.accuse.r)):"")+'</span>'+
-    '<button class="btn primary" id="accuseBtn" type="button" '+(ready?"":"disabled")+'>Accuser</button></div></div>';
+    '<div class="ask-row"><span class="summary" style="color:var(--ink)">'+esc(summary)+'</span>'+
+    '<button class="btn primary" id="accuseBtn" type="button" '+(ready?"":"disabled")+'>Voter</button></div></div>';
   bindAll("[data-accuse]",function(el){
-    var cid=el.getAttribute("data-accuse");ui.accuse[cardCat(cid)]=cid.split(":")[1];renderTurnPanel(me);});
+    var cid=el.getAttribute("data-accuse"),cat=cardCat(cid),id=cid.split(":")[1];
+    if(cat==="r")ui.accuse.r=id;
+    else if(k===1)ui.accuse.s=[id];
+    else{
+      var i=ui.accuse.s.indexOf(id);
+      if(i>=0)ui.accuse.s.splice(i,1);
+      else if(ui.accuse.s.length<k)ui.accuse.s.push(id);
+      else ui.accuse.s[k-1]=id;
+    }
+    renderTurnPanel(me);});
   $("accuseBtn").addEventListener("click",function(){
-    sendAction({kind:"accuse",guess:{s:ui.accuse.s,r:ui.accuse.r}});});
+    sendAction({kind:"accuse",guess:{s:ui.accuse.s.slice(),r:ui.accuse.r}});});
 }
 
+/* récapitulatif de tout ce qui s'est passé, avant de dévoiler le ou les assassins */
+function renderRecap(box,me){
+  var items=V.recap||[];
+  var icons={clue:"✦",declare:"✎",debate:"?",vote:"✓"};
+  var list=items.map(function(it){
+    var icon=(it.kind==="fouineur"||it.kind==="voleur"||it.kind==="melangeur"||it.kind==="journal")
+      ?'<div class="recap-icon">'+eventEmblem(it.kind)+'</div>'
+      :'<div class="recap-dot" aria-hidden="true">'+(icons[it.kind]||"•")+'</div>';
+    var text=esc(it.text).replace(/couteau/g,'<span class="knife">couteau</span>');
+    return '<div class="recap-item">'+icon+'<div class="recap-body">'+
+      '<span class="recap-when">Manche '+it.manche+'</span>'+
+      '<span class="recap-title">'+esc(it.title)+'</span><br>'+
+      '<span class="recap-text">'+text+'</span></div></div>';
+  }).join("");
+  box.innerHTML='<div class="panel light"><h3>Récapitulatif</h3>'+
+    '<p class="sub">Tout ce qui s\'est passé. '+
+    ((V.assassinCount||1)>1?"Les assassins ne sont":"L'assassin n'est")+' pas encore dévoilé'+
+    ((V.assassinCount||1)>1?"s":"")+'.</p>'+
+    '<div class="recap-list">'+(list||'<p class="sub">Rien à raconter.</p>')+'</div>'+
+    '<div class="ask-row"><button class="btn primary" id="recapReadyBtn" type="button">'+
+      (V.myRecapReady?"Prêt ✓ ("+V.recapReadyCount+"/"+V.recapReadyTotal+")"
+                      :"J'ai lu, dévoiler ("+V.recapReadyCount+"/"+V.recapReadyTotal+")")+'</button>'+
+    (role==="host"?'<button class="btn" id="recapRevealBtn" type="button" '+
+      'style="background:rgba(42,33,24,.08);color:var(--ink);border-color:#c4ad77">Dévoiler sans attendre</button>':"")+
+    '</div></div>';
+  $("recapReadyBtn").addEventListener("click",function(){sendAction({kind:"readyRecap"});});
+  var rb=$("recapRevealBtn");if(rb)rb.addEventListener("click",function(){sendAction({kind:"revealAssassins"});});
+}
 
 function renderEnded(box,me){
   var winners=V.players.filter(function(p){return V.winners.indexOf(p.id)>=0;});
   var sol=V.solution;
+  var assassins=(sol&&sol.assassins)||[];
+  var maxScore=(V.assassinCount||1)+1;
   var knifeHolder=null;
   V.players.forEach(function(p){if(p.hand&&p.hand.indexOf("w:couteau")>=0)knifeHolder=p;});
   var rows=V.players.slice().sort(function(a,b){return b.score-a.score;}).map(function(p){
-    function mark(cat){var ok=p.accusation&&p.accusation[cat]===sol[cat];
-      return esc(cardName(cat+":"+p.accusation[cat]))+(ok?" ✓":" ✗");}
+    var picks=((p.accusation&&p.accusation.s)||[]).map(function(id){
+      return esc(cardName("s:"+id))+(assassins.indexOf(id)>=0?" ✓":" ✗");
+    }).join(", ");
+    var roomOk=p.accusation&&p.accusation.r===sol.r;
     return '<tr><td>'+avatarSvg(p.avatarId,"avatar sm")+' <b>'+esc(p.name)+'</b>'+(p.id===V.myId?" (toi)":"")+
-      (p.id===sol.s?' <small>· assassin</small>':"")+'</td>'+
-      '<td>'+mark("s")+' · '+mark("r")+'</td>'+
-      '<td><b>'+p.score+"/2</b></td></tr>";
+      (assassins.indexOf(p.id)>=0?' <small>· assassin</small>':"")+'</td>'+
+      '<td>'+picks+' · '+esc(cardName("r:"+p.accusation.r))+(roomOk?" ✓":" ✗")+'</td>'+
+      '<td><b>'+p.score+"/"+maxScore+'</b></td></tr>';
+  }).join("");
+  var recapList=(V.recap||[]).map(function(it){
+    return '<div class="recap-item"><div class="recap-body">'+
+      '<span class="recap-when">Manche '+it.manche+'</span>'+
+      '<span class="recap-title">'+esc(it.title)+'</span><br>'+
+      '<span class="recap-text">'+esc(it.text)+'</span></div></div>';
   }).join("");
   box.innerHTML='<div class="panel light"><div class="winner-line">'+
     winners.map(function(p){return esc(p.name);}).join(" et ")+(winners.length>1?" gagnent":" gagne")+'</div>'+
-    '<p class="solution-line">Assassin : <b>'+esc(cardName("s:"+sol.s))+'</b> · couteau · <b>'+esc(cardName("r:"+sol.r))+'</b>'+
-    (knifeHolder&&knifeHolder.id!==sol.s?'<br>Couteau à la fin chez <b>'+esc(knifeHolder.name)+'</b>.':"")+'</p>'+
+    '<p class="solution-line">'+(assassins.length>1?"Assassins : ":"Assassin : ")+'<b>'+
+    assassins.map(function(id){return esc(cardName("s:"+id));}).join(" et ")+'</b> · couteau · <b>'+
+    esc(cardName("r:"+sol.r))+'</b>'+
+    (knifeHolder&&assassins.indexOf(knifeHolder.id)<0?'<br>Couteau à la fin chez <b>'+esc(knifeHolder.name)+'</b>.':"")+'</p>'+
     '<table class="score-table"><tbody>'+rows+'</tbody></table>'+
+    (recapList?'<details class="rules" style="background:rgba(42,33,24,.05);border-color:#d8c69a;margin-top:16px">'+
+      '<summary style="color:var(--wine)">Récapitulatif</summary><div class="recap-list">'+recapList+'</div></details>':"")+
     (role==="host"?'<div style="height:14px"></div><button class="btn primary" id="restartBtn" type="button">Rejouer</button>'
                   :'<p class="sub" style="margin-top:12px">En attente de l\'hôte…</p>')+'</div>';
   var rb=$("restartBtn");if(rb)rb.addEventListener("click",function(){sendAction({kind:"restart"});});
