@@ -28,9 +28,32 @@
     min-height:100vh;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
+  /* grandes ombres animées dans le fond vert */
+  .shadow-figures{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .shadow-figure{position:absolute;bottom:-4vh;width:clamp(330px,34vw,520px);height:min(98vh,900px);opacity:.62;filter:blur(.7px) drop-shadow(0 0 26px rgba(0,0,0,.75));transform-origin:50% 100%;animation:shadow-sway 9s ease-in-out infinite alternate}
+  .shadow-figure.left{left:-96px}
+  .shadow-figure.right{right:-102px;opacity:.46;animation-duration:11.5s;animation-delay:-4s}
+  .shadow-figure svg{display:block;width:100%;height:100%}
+  .shadow-figure.right svg{transform:scaleX(-1)}
+  .shadow-figure .knife-arm{transform-box:fill-box;transform-origin:12% 10%;animation:knife-raise 5.6s ease-in-out infinite alternate}
+  .shadow-figure.right .knife-arm{animation-duration:7.2s;animation-delay:-2.6s}
+  .shadow-figure .shadow-eyes{animation:eyes-glow 4.8s ease-in-out infinite alternate}
+  .shadow-figure .blade-glint{animation:blade-glint 3.8s ease-in-out infinite alternate}
+  @keyframes shadow-sway{from{transform:translate(0,10px) rotate(-1.15deg)}to{transform:translate(20px,-8px) rotate(1.25deg)}}
+  @keyframes knife-raise{from{transform:rotate(4deg)}to{transform:rotate(-13deg) translateY(-4px)}}
+  @keyframes eyes-glow{from{opacity:.35}to{opacity:.95}}
+  @keyframes blade-glint{from{opacity:.28}to{opacity:.85}}
+  @media(max-width:700px){
+    .shadow-figure{width:80vw;height:84vh;opacity:.42}
+    .shadow-figure.left{left:-40vw}
+    .shadow-figure.right{right:-41vw;opacity:.32}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .shadow-figure,.shadow-figure .knife-arm,.shadow-figure .shadow-eyes,.shadow-figure .blade-glint{animation:none}
+  }
   button,input,select{font:inherit}
   button{min-height:2.5rem;cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 28px}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 28px}
   header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 2px 12px;border-bottom:1px solid var(--line)}
   .brand{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(1.25rem,3.4vw,1.8rem);letter-spacing:.02em;color:var(--gold2)}
   .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
@@ -213,6 +236,64 @@
 </style>
 </head>
 <body>
+<div class="shadow-figures" aria-hidden="true">
+  <div class="shadow-figure left">
+    <svg viewBox="0 0 320 600" preserveAspectRatio="xMidYMax meet" focusable="false">
+      <g fill="#030806">
+        <path d="M112 258 Q64 322 46 416 L82 430 Q96 352 130 300 Z"/>
+        <path d="M50 420 L28 478 L58 438 L52 492 L76 440 L86 486 L90 430 Z"/>
+        <path d="M102 250 Q160 226 218 250 L240 562 L214 532 L196 576 L172 540 L150 586 L128 542 L104 572 L84 536 L68 564 Z"/>
+        <path d="M118 152 L88 136 L112 180 Z"/>
+        <path d="M202 152 L232 136 L208 180 Z"/>
+        <path d="M118 122 Q114 178 136 208 L160 246 L184 208 Q206 178 202 122 Q160 140 118 122 Z"/>
+        <path d="M110 120 L126 26 Q160 6 194 26 L210 120 Q160 102 110 120 Z"/>
+        <ellipse cx="160" cy="124" rx="114" ry="20" transform="rotate(-4 160 124)"/>
+        <path d="M116 238 L160 282 L132 252 L160 316 L188 252 L204 238 L176 224 L144 224 Z"/>
+      </g>
+      <path d="M160 156 L178 192 L156 196 Z" fill="#0b1a11"/>
+      <g class="shadow-eyes" fill="#a8e6b0">
+        <polygon points="126,158 150,151 148,162 128,167"/>
+        <polygon points="194,158 170,151 172,162 192,167"/>
+      </g>
+      <path d="M134 208 Q160 224 188 206 Q174 232 160 230 Q145 230 134 208 Z" fill="#07130c"/>
+      <g class="knife-arm">
+        <path d="M206 256 Q260 308 274 382 L238 398 Q224 338 192 298 Z" fill="#030806"/>
+        <circle cx="262" cy="392" r="17" fill="#030806"/>
+        <polygon points="256,384 274,376 288,402 270,412" fill="#030806"/>
+        <polygon class="blade-glint" points="284,398 320,456 292,460 268,414" fill="#cfe3d2"/>
+        <path d="M284 402 L312 450" stroke="#7fa58a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <div class="shadow-figure right">
+    <svg viewBox="0 0 320 600" preserveAspectRatio="xMidYMax meet" focusable="false">
+      <g fill="#030806">
+        <path d="M112 258 Q64 322 46 416 L82 430 Q96 352 130 300 Z"/>
+        <path d="M50 420 L28 478 L58 438 L52 492 L76 440 L86 486 L90 430 Z"/>
+        <path d="M102 250 Q160 226 218 250 L240 562 L214 532 L196 576 L172 540 L150 586 L128 542 L104 572 L84 536 L68 564 Z"/>
+        <path d="M118 152 L88 136 L112 180 Z"/>
+        <path d="M202 152 L232 136 L208 180 Z"/>
+        <path d="M118 122 Q114 178 136 208 L160 246 L184 208 Q206 178 202 122 Q160 140 118 122 Z"/>
+        <path d="M110 120 L126 26 Q160 6 194 26 L210 120 Q160 102 110 120 Z"/>
+        <ellipse cx="160" cy="124" rx="114" ry="20" transform="rotate(-4 160 124)"/>
+        <path d="M116 238 L160 282 L132 252 L160 316 L188 252 L204 238 L176 224 L144 224 Z"/>
+      </g>
+      <path d="M160 156 L178 192 L156 196 Z" fill="#0b1a11"/>
+      <g class="shadow-eyes" fill="#a8e6b0">
+        <polygon points="126,158 150,151 148,162 128,167"/>
+        <polygon points="194,158 170,151 172,162 192,167"/>
+      </g>
+      <path d="M134 208 Q160 224 188 206 Q174 232 160 230 Q145 230 134 208 Z" fill="#07130c"/>
+      <g class="knife-arm">
+        <path d="M206 256 Q260 308 274 382 L238 398 Q224 338 192 298 Z" fill="#030806"/>
+        <circle cx="262" cy="392" r="17" fill="#030806"/>
+        <polygon points="256,384 274,376 288,402 270,412" fill="#030806"/>
+        <polygon class="blade-glint" points="284,398 320,456 292,460 268,414" fill="#cfe3d2"/>
+        <path d="M284 402 L312 450" stroke="#7fa58a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <div class="brand">Meurtre au Manoir<small>3 manches · 9 questions · 2 à 8 joueurs</small></div>
